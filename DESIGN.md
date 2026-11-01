@@ -7,13 +7,13 @@ Ce qui distingue Théo d'un autre élève ingénieur énergie :
 | Élément | Pourquoi c'est différenciant |
 |---|---|
 | 73 postes sources audités (Enedis) | Infrastructure critique, terrain, données : l'industrie réelle |
-| 8ᵉ sur 45 écuries (Formula Student) | Classement international mesurable, dès la 1ʳᵉ participation |
-| Porteur et chef de projet d'AdviCEMS, équipe de 6 | Initiative, PMO, direction technique : la trajectoire « chef de projet » |
+| Premier bilan carbone d'une monoplace (Formula Student) | 229 kg CO₂e analysés, écurie 8ᵉ sur 41 en Concept Class |
+| Fondateur, chef de projet et directeur technique d'AdviCEMS, 5 élèves-ingénieurs encadrés | Initiative, direction technique : la trajectoire « chef de projet » |
 | Bourse UMN + Passeport nucléaire | Ouverture vers le nucléaire et les grands projets scientifiques |
 | NTNU Ålesund (Norvège) | International, smart buildings, stockage, appels d'offres |
 | G2E ING : audits, DPE, chiffrage, client | Double compétence technique et affaires |
 
-**Storytelling** : « du modèle au terrain ». Théo modélise des systèmes (microgrid, ACV, thermique),
+**Storytelling** : « du modèle au terrain ». Théo modélise des systèmes (bâtiment, ACV, thermique),
 les confronte au réel (postes sources, visites de bâtiments) et organise les équipes qui les font
 exister. Le site ne le dit jamais en slogan : il le montre par la forme d'un **dossier d'ingénierie**.
 
@@ -28,7 +28,7 @@ détournées en langage graphique :
 - **Cotes** : les lignes de cotation mesurent les chiffres clés au lieu de les décorer.
 - **Nomenclature** : la liste des pièces d'un plan devient la matrice des compétences.
 - **Gantt** : le parcours est présenté comme un planning de projet, l'outil de pilotage que Théo utilise.
-- **Le chiffre devient la quantité dessinée** : 73 postes, ce sont 73 carrés ; 8ᵉ sur 45, ce sont 45 traits dont un rempli.
+- **Le chiffre devient la quantité dessinée** : 73 postes, ce sont 73 carrés ; 229 kg CO₂e, c'est une barre découpée par poste. Un chiffre sans contexte n'a pas sa place.
 
 ## 3. Tokens
 
@@ -65,7 +65,9 @@ Ensuite, uniquement :
 - lettres du nom qui s'épaississent sous le curseur, ou dérivent très lentement (14 s) au repos ;
 - cotes qui se tracent quand un chiffre entre à l'écran ;
 - balayage jaune au survol des dossiers ;
-- transition de page native (View Transitions) entre les dossiers.
+- transition de page native (View Transitions) entre les dossiers ;
+- sur un dossier : le titre monte de son masque et réagit au curseur comme FAGET, un trait jaune suit la lecture sur le bord du cadre, et les images se révèlent une fois ;
+- partout : rideau jaune entre les pages, réticule de dessin avec coordonnées, règle graduée sur le cadre, mots qui montent de leur masque, numéros qui se remplissent de jaune, axe de largeur d'Archivo au survol, ligne « Aujourd'hui » sur le Gantt, aperçu d'image sur la liste des dossiers, bandeau lié à la vitesse de défilement.
 Courbe unique `cubic-bezier(.2,.7,0,1)`, durées 0,6 à 1,2 s. `prefers-reduced-motion` coupe tout.
 
 ## 4. Les 3 composants
@@ -81,18 +83,42 @@ Courbe unique `cubic-bezier(.2,.7,0,1)`, durées 0,6 à 1,2 s. `prefers-reduced-
 ```
 index.html
  01 Accueil      affiche : phrase serif, portrait, FAGET monumental, cartouche, bandeau de coordonnées
- 02 Profil       split : numéro collant / 3 phrases courtes + ce que je cherche
- 03 Missions     narration collante : à gauche la cote change (56 → 73), à droite les missions G2E puis Enedis
- 04 Projets      section encre : AdviCEMS en panneau vedette + dossiers Formula Student et ce site
+ 02 Profil       synoptique (css/profil.css, js/profil.js) : qui je suis, ce qui m'alimente en dehors de l'école, plan « Où trouver quoi »
+ 03 Stages       narration collante : à gauche la cote change (B à A, puis 73 postes), à droite les missions et leurs livrables
+ 04 Projets      section encre : ADVICEMS en panneau vedette + dossiers Formula Student et ce site
  05 Parcours     Gantt 2022–2027
  06 Compétences  nomenclature : matrice compétences × missions (uniquement les liens établis)
  07 Contact      adresse e-mail monumentale, copier, CV, LinkedIn
-dossiers/*.html  études de cas : Contexte → Problème → Rôle → Méthode → Décisions → Résultats
+dossiers/*.html  fiches courtes : couverture, essentiel, 2 à 4 actions, planche, phrase à retenir
 ```
 
+Une fiche se comprend en moins d'une minute. L'essentiel (contexte, rôle, résultat) arrive dès le deuxième écran,
+sur fond encre. Chaque action tient en deux ou trois lignes, à côté d'une image qui reste à l'écran le temps de la lire.
+
 Mobile (pensé à part, pas en version dégradée) : FAGET passe à la verticale le long du bord droit,
-le Gantt devient une pile de pistes, la narration collante laisse place à une figure par mission,
-et l'index latéral devient un menu plein écran numéroté.
+le Gantt devient une pile de pistes, et une barre fixe garde le CV, l'e-mail et l'appel sous le pouce.
+
+### Refonte du 1er novembre 2026 : cette organisation remplace le schéma ci-dessus
+
+```
+index.html
+ Accueil       phrase, 3 compétences, 2 boutons, portrait, FAGET, cartouche
+ 01 Projets    panneau CEA avec faisceaux, puis 4 cartes identiques (type, nom, mon rôle, résultat)
+ 02 Compétences 5 domaines, chacun relié aux projets qui le prouvent
+ 03 Profil     qui je suis, Gantt du parcours, ce qui m'alimente, après le stage
+ 04 Contact    e-mail, téléphone, CV, LinkedIn
+dossiers/*.html  couverture, contexte / mon rôle / résultat, ce que j'ai fait, photos, aller plus loin
+dossiers/cea-lmj.html  couverture, tir du laser au défilement, puis le même plan
+```
+
+Navigation unique : Projets, Profil, CV (téléchargement direct), Contact. L'index latéral, le menu plein écran,
+le bandeau et le plan « Où trouver quoi » sont supprimés.
+
+**Le hall noir** : la page CEA passe entière sur fond encre. Deux couleurs n'existent que là, dans le dessin du laser :
+infrarouge `#FF4A2A` et ultraviolet `#A78BFF`. Ces lumières étant invisibles, ces couleurs sont une convention, indiquée sur la page.
+Le jaune signal reste l'unique accent de l'interface.
+
+**Lenis** rend le défilement fluide sur tout le site, sauf au tactile et si le visiteur préfère moins de mouvement.
 
 ## 6. Revue contre les poncifs
 
