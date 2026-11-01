@@ -1,26 +1,33 @@
 # Portfolio Théo Faget
 
-Site statique HTML / CSS / JavaScript, sans framework ni dépendance.
+Site statique HTML / CSS / JavaScript, sans framework ni étape de compilation.
+GSAP, ScrollTrigger, SplitText et Lenis arrivent par CDN ; sans eux, tout reste lisible.
 Direction artistique « planche technique » : voir `DESIGN.md`.
 
 ## Structure
 
 ```
 portfolio/
-├── index.html              Page principale, 7 planches : accueil → contact
-├── dossiers/               Une page par étude de cas
-│   ├── g2e.html            M-01  Mission G2E ING
-│   ├── enedis.html         M-02  Mission Enedis
-│   ├── advicems.html       D-01  Projet AdviCEMS
-│   ├── formula-student.html D-02 Projet Formula Student
-│   └── ce-site.html        D-03  Ce portfolio
+├── index.html              Accueil court : accueil, projets, compétences, profil, contact
+├── lab.html, lab/          Le Lab « Z = 90 », indépendant du reste : voir LAB-NOTES.md
+├── dossiers/               Une page par projet, toujours le même plan
+│   ├── cea-lmj.html        Stage prévu au CEA/CESTA, avec le tir du laser
+│   ├── advicems.html       Projet AdviCEMS
+│   ├── g2e.html            Stage G2E Ingénierie
+│   ├── enedis.html         Stage Enedis
+│   ├── formula-student.html Projet Formula Student
+│   └── ce-site.html        Ce portfolio (lien discret dans le pied de page)
 ├── css/
 │   ├── tokens.css          LE design system : couleurs, typo, grille, mouvement
 │   ├── fonts.css           Déclaration des polices
-│   └── main.css            Composants et mises en page (sommaire en tête de fichier)
-├── js/main.js              Interactions (commentées, numérotées)
+│   ├── main.css            Composants et mises en page
+│   ├── profil.css          Section Profil uniquement
+│   └── laser.css           Page CEA uniquement
+├── js/main.js              Interactions, Lenis, faisceaux de l'accueil
+├── js/profil.js            Section Profil uniquement
+├── js/laser.js             Le tir dessiné au défilement (rythme : tableau T en tête de fichier)
 ├── fonts/                  Archivo + Newsreader, auto-hébergées (licence OFL)
-├── images/                 theo.jpg + un dossier de photos par étude de cas
+├── images/                 theo.jpg + un dossier de photos par projet
 ├── cv/CV-Theo-Faget.pdf
 ├── favicon.svg, apple-touch-icon.png, og.jpg (aperçu de partage)
 └── DESIGN.md               Analyse, concept, tokens, composants
@@ -30,34 +37,47 @@ portfolio/
 
 1. Fichier → Ouvrir le dossier… → `portfolio`.
 2. Installer l'extension **Live Server**, puis clic droit sur `index.html` → « Open with Live Server ».
-   Utilise Live Server plutôt qu'un double-clic sur le fichier : les polices et la galerie fonctionnent mieux avec une vraie adresse.
+   Utilise Live Server plutôt qu'un double-clic sur le fichier : les polices fonctionnent mieux avec une vraie adresse.
 3. Pour changer une couleur, une taille ou un espacement partout : `css/tokens.css`.
+
+## Modifier le contenu
+
+- **Une carte de projet** : section `id="projets"` de `index.html` (type, nom, mon rôle, résultat).
+- **Une page projet** : même plan partout. Contexte, mon rôle, résultat, puis « Ce que j'ai fait », puis les photos.
+- **La roue des logiciels** : section `id="competences"` de `index.html`, un `<li>` par logiciel. `data-name` et `data-use` remplissent le centre de la roue. Logos dans `images/logos/`.
+- **Les captures du portfolio** : `images/ce-site/`, bandeaux `.shots-row` dans `dossiers/ce-site.html`.
+- **Le tir du laser** : textes dans `dossiers/cea-lmj.html`, dessin et valeurs dans `js/laser.js`.
+- **Le planning du stage** : barres `--from` et `--to` dans `dossiers/cea-lmj.html` (0 = avant février, 1 = février, 7 = fin juillet).
+- **Le CV** : remplacer `cv/CV-Theo-Faget.pdf` en gardant le même nom. Tous les boutons le téléchargent.
 
 ## Ajouter des photos
 
-Chaque étude de cas a une galerie qui attend des fichiers précis, par exemple `images/advicems/01.jpg`.
-- **En local**, une photo manquante s'affiche comme un cadre hachuré qui indique le nom attendu.
-- **En ligne**, une photo manquante est simplement masquée : le site reste propre même incomplet.
-- Pour ajouter une photo, copie un bloc `<figure>…</figure>` dans la galerie et change `src`, `alt` et la légende.
-  La mise en page asymétrique se répète automatiquement toutes les 4 photos.
+Dans une page projet, chaque action a une image, dans un bloc `<figure class="action-fig">` (modèle : `dossiers/g2e.html`).
+- Pour changer une photo, modifie `src`, `alt`, `width`, `height` et la légende.
+- Photo : `action-fig`, recadrée et passée en gris. Plan ou capture : ajoute `action-fig--drawing`, l'image reste entière.
+- Sur GitHub, respecte exactement les majuscules et minuscules des noms de fichiers.
 - Format conseillé : JPG, 2000 px de large au maximum, moins de 500 Ko (compresser sur squoosh.app).
-- **Enedis, CEA** : ne publier que des photos autorisées (pas de schéma ni de document interne).
+
+## Droits et confidentialité, avant toute mise en ligne
+
+- **Stage CEA** : le site de Le Barp est un site de défense. Faire valider `dossiers/cea-lmj.html` par le tuteur avant publication.
+- **Photos du LMJ** : autorisation confirmée par Théo le 1er novembre 2026. Elles viennent de www-lmj.cea.fr et www-dam.cea.fr, créditées © CEA. Garder la trace de cet accord.
+- **Photos Formula Student** : elles viennent du site de l'EIGSI Formula Team, dont les mentions légales demandent une autorisation écrite de l'association.
+- **Enedis** : ne publier que des photos autorisées (pas de schéma ni de document interne).
 
 ## Compléter le contenu
 
-Cherche `À COMPLÉTER` et `À PRÉCISER` dans les fichiers (Ctrl+Shift+F dans VSCode) :
-- G2E : le contexte précis des chiffres 56 logements, 300 m² et 10+ visites.
-- AdviCEMS : les résultats chiffrés quand ils seront livrés.
-- Formula Student : périmètre et résultat de l'ACV.
-- Une étape « Décisions » peut être ajoutée pour G2E et Formula Student (un modèle est en commentaire).
+Cherche `à compléter` dans les fichiers (Ctrl+Shift+F dans VSCode) :
+- AdviCEMS : les résultats chiffrés quand ils existeront.
 
-## Ajouter une étude de cas
+Règle : pas de chiffre sans contexte. Un chiffre n'a sa place que s'il dit quelque chose au lecteur.
 
-1. Dupliquer une page de `dossiers/`, changer le contenu et le numéro (D-04…).
-2. Mettre à jour le lien « dossier suivant » en bas de la page précédente.
-3. Ajouter une ligne `<li><a class="dossier">…</a></li>` dans la section Projets de `index.html`,
-   et mettre à jour le compteur `03 dossiers ouverts`.
-4. Créer `images/<nom-du-dossier>/`.
+## Ajouter un projet
+
+1. Dupliquer une page de `dossiers/`, changer le contenu. Garder la page courte : 2 à 4 actions.
+2. Mettre à jour le lien « Projet suivant » en bas de la page précédente.
+3. Ajouter une carte `<a class="pj">` dans la section Projets de `index.html`.
+4. Créer `images/<nom-du-projet>/`.
 
 ## Mettre en ligne gratuitement : GitHub Pages
 
@@ -76,7 +96,6 @@ Si l'identifiant est différent, remplacer `https://theofaget.github.io` dans le
 ## Qualité
 
 - HTML sémantique, navigation au clavier, lien d'évitement, focus visible jaune et encre.
-- Audit axe-core : 0 erreur sur les 6 pages.
-- `prefers-reduced-motion` : animations, bandeau défilant, curseur et transitions désactivés.
-- Testé de 360 px à 1920 px ; le mobile a ses propres compositions (nom vertical, Gantt en pistes, figure par mission).
-- Polices auto-hébergées : aucune requête vers un service tiers.
+- `prefers-reduced-motion` : animations, curseur et transitions désactivés, image fixe du laser et texte des six étapes.
+- Le téléphone a ses propres compositions : nom vertical, Gantt en pistes, barre fixe CV, e-mail, appel.
+- Polices auto-hébergées. Seules GSAP et Lenis passent par un CDN, en version figée.

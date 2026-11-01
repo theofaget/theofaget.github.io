@@ -2,14 +2,14 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ce portfolio — Théo Faget</title>
-  <meta name="description" content="Conception de ce portfolio : direction artistique « planche technique », design system et code HTML, CSS et JavaScript.">
+  <meta name="description" content="Conception de ce portfolio&#160;: direction artistique «&#160;planche technique&#160;», design system et code HTML, CSS et JavaScript.">
   <link rel="canonical" href="https://theofaget.github.io/dossiers/ce-site.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Ce portfolio — Théo Faget">
-  <meta property="og:description" content="Concevoir mon portfolio comme un dossier d&#x27;ingénierie : une direction artistique, un design system, et du code sans framework.">
+  <meta property="og:description" content="Concevoir mon portfolio comme un dossier d&#x27;ingénierie&#160;: une direction artistique, un design system, et du code sans framework.">
   <meta property="og:url" content="https://theofaget.github.io/dossiers/ce-site.html">
   <meta property="og:image" content="https://theofaget.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/main.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body class="case">
   <a class="skip" href="#main">Aller au contenu</a>
@@ -28,156 +29,167 @@
     <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
     <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
   </div>
+  <div class="case-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="../index.html">
       <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
     </a>
-    <p class="header-now" aria-hidden="true"><span>D-03</span><span>Ce portfolio</span></p>
-    <nav class="header-links" aria-label="Raccourcis">
-      <a class="link" href="../cv/CV-Theo-Faget.pdf" target="_blank" rel="noopener">CV</a>
-      <a class="link" href="../index.html#contact">Contact</a>
+    <nav class="header-links" aria-label="Navigation principale">
+      <a class="link" href="../index.html#projets">Projets</a>
+      <a class="link" href="../index.html#profil">Profil</a>
+      <a class="link" href="../lab.html">Lab</a>
+      <a class="link only-wide" href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
+      <a class="link only-wide" href="../index.html#contact">Contact</a>
     </nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="index">Index</button>
   </header>
 
-  <nav class="index" id="index" aria-label="Sections du portfolio">
-    <ol>
-      <li><a href="../index.html#accueil"><span class="index-n">01</span><span class="index-l">Accueil</span></a></li>
-      <li><a href="../index.html#profil"><span class="index-n">02</span><span class="index-l">Profil</span></a></li>
-      <li><a href="../index.html#missions"><span class="index-n">03</span><span class="index-l">Missions</span></a></li>
-      <li><a href="../index.html#projets"><span class="index-n">04</span><span class="index-l">Projets</span></a></li>
-      <li><a href="../index.html#parcours"><span class="index-n">05</span><span class="index-l">Parcours</span></a></li>
-      <li><a href="../index.html#competences"><span class="index-n">06</span><span class="index-l">Compétences</span></a></li>
-      <li><a href="../index.html#contact"><span class="index-n">07</span><span class="index-l">Contact</span></a></li>
-    </ol>
-    <p class="index-now" aria-hidden="true">Dossier D-03</p>
+  <nav class="quickbar" aria-label="Accès rapides">
+    <a href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
+    <a href="mailto:theo.faget.27@edu.eigsi.org">E-mail</a>
+    <a href="tel:+33768274101">Appeler</a>
   </nav>
 
   <main id="main">
+
+    <!-- ======================================================== COUVERTURE -->
     <section class="case-cover" aria-labelledby="case-title">
-      <a class="case-back link" href="../index.html#projets">Retour à l'index des projets</a>
+      <a class="case-back link" href="../index.html#projets">Tous les projets</a>
       <h1 class="case-title" id="case-title" style="--case-title-size: 14vw">Ce portfolio</h1>
-      <p class="case-lead">Concevoir mon portfolio comme un dossier d'ingénierie : une direction artistique, un design system, et du code sans framework.</p>
+      <p class="case-lead">Concevoir mon portfolio comme un dossier d'ingénierie&#160;: une direction artistique, un design system, et du code sans framework.</p>
       <div class="case-graphic">
-        <div class="grid-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="cote-label">La grille de 12 colonnes du site</p>
+        <div class="grid-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="cote-label">La grille de 12 colonnes du site</p>
       </div>
       <dl class="cartouche">
-        <div class="cartouche-key"><dt>Dossier</dt><dd>D-03</dd></div>
-        <div><dt>Période</dt><dd>2026</dd></div>
+        <div class="cartouche-key"><dt>Projet</dt><dd>2026</dd></div>
         <div><dt>Rôle</dt><dd>Conception et mise en ligne</dd></div>
-        <div><dt>Outils</dt><dd>VSCode, HTML, CSS, JavaScript</dd></div>
+        <div><dt>Outils</dt><dd>VSCode, HTML, CSS, JavaScript, GSAP, Lenis</dd></div>
         <div><dt>Hébergement</dt><dd>GitHub Pages</dd></div>
       </dl>
     </section>
 
-    <section class="case-figures" aria-label="Chiffres clés">
-      
-      <div class="cote">
-        <p class="cote-value">5</p>
-        <span class="cote-line" data-reveal></span>
-        <p class="cote-label">Couleurs dans la palette</p>
+    <!-- ======================================================== L'ESSENTIEL -->
+    <section class="brief" data-theme="encre" aria-label="L'essentiel">
+      <dl class="brief-lines">
+        <div><dt>Contexte</dt><dd>Un seul endroit pour présenter mes stages, mes projets et mon parcours, sur ordinateur comme sur téléphone.</dd></div>
+        <div><dt>Mon rôle</dt><dd>Conception et mise en ligne. La plupart des portfolios se ressemblent&#160;: il fallait une identité qui raconte un profil d'ingénieur sans le dire en slogan.</dd></div>
+        <div><dt>Résultat</dt><dd>Un site statique, sans framework ni étape de compilation, hébergé gratuitement, qui évolue en ajoutant simplement une page.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ======================================================== CAPTURES
+         Deux bandeaux qui glissent en sens contraire. Images dans images/ce-site/. -->
+    <section class="shots" aria-labelledby="shots-title">
+      <h2 class="section-title" id="shots-title">Le site en images</h2>
+      <div class="shots-row">
+        <figure class="shot"><img src="../images/ce-site/accueil.jpg" alt="Capture de l'accueil : le nom FAGET en très grand, le portrait et le cartouche jaune" width="1100" height="688" loading="lazy"><figcaption>L'accueil</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/tir-ultraviolet.jpg" alt="Capture du tir : 176 faisceaux rouges qui passent au violet autour de la chambre" width="1100" height="688" loading="lazy"><figcaption>Le tir, étape 5 sur 6</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/projets.jpg" alt="Capture de la section Projets : le panneau Laser Mégajoule et le début des cartes" width="1100" height="688" loading="lazy"><figcaption>Les projets</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/roue.jpg" alt="Capture des compétences et de la roue des logiciels" width="1100" height="688" loading="lazy"><figcaption>La roue des logiciels</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/tir-impact.jpg" alt="Capture du flash jaune au moment où les faisceaux atteignent la cible" width="1100" height="688" loading="lazy"><figcaption>L'impact</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/profil.jpg" alt="Capture de la section Profil sur fond encre" width="1100" height="688" loading="lazy"><figcaption>Le profil</figcaption></figure>
       </div>
-      <div class="cote">
-        <p class="cote-value">2</p>
-        <span class="cote-line" data-reveal></span>
-        <p class="cote-label">Familles de caractères</p>
-      </div>
-      <div class="cote">
-        <p class="cote-value">0</p>
-        <span class="cote-line" data-reveal></span>
-        <p class="cote-label">Framework ou bibliothèque</p>
+      <div class="shots-row">
+        <figure class="shot"><img src="../images/ce-site/tel-accueil.jpg" alt="Capture de l'accueil sur téléphone : le nom FAGET à la verticale" width="390" height="844" loading="lazy"><figcaption>Sur téléphone</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/cea-couverture.jpg" alt="Capture de la couverture de la page Laser Mégajoule, sur la photo de la chambre" width="1100" height="688" loading="lazy"><figcaption>La page du stage</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/tel-tir.jpg" alt="Capture du tir sur téléphone" width="390" height="844" loading="lazy"><figcaption>Le tir sur téléphone</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/tir-faisceaux.jpg" alt="Capture des 176 faisceaux répartis en 22 lignes de 8" width="1100" height="688" loading="lazy"><figcaption>22 lignes de 8</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/tel-competences.jpg" alt="Capture des compétences sur téléphone" width="390" height="844" loading="lazy"><figcaption>Les compétences</figcaption></figure>
+        <figure class="shot"><img src="../images/ce-site/page-projet.jpg" alt="Capture d'une page projet : contexte, mon rôle, résultat" width="1100" height="688" loading="lazy"><figcaption>Une page projet</figcaption></figure>
       </div>
     </section>
 
-    <div class="case-body">
-      <nav class="case-steps" aria-label="Étapes de l'étude de cas">
-        <ol>
-          <li><a href="#contexte"><span>01</span>Contexte</a></li>
-          <li><a href="#probleme"><span>02</span>Problème</a></li>
-          <li><a href="#role"><span>03</span>Mon rôle</a></li>
-          <li><a href="#methode"><span>04</span>Méthode</a></li>
-          <li><a href="#decisions"><span>05</span>Décisions</a></li>
-          <li><a href="#resultats"><span>06</span>Résultats</a></li>
-        </ol>
-      </nav>
-      <div class="case-content">
-        <section class="step" id="contexte" aria-labelledby="h-contexte">
-          <h2 id="h-contexte"><span>01</span>Contexte</h2>
-          <p>Je voulais un seul endroit pour présenter mes missions, mes projets et mon parcours, qui se lise aussi bien sur un écran de 1920 pixels que sur un téléphone.</p>
-        </section>
+    <!-- ======================================================== CE QUE J'AI FAIT -->
+    <section class="actions" aria-labelledby="fait-title">
+      <h2 class="section-title" id="fait-title">Ce que j'ai fait</h2>
+      <div class="action-list">
+        <article class="action">
+          <figure class="action-fig action-fig--spec" aria-label="Les cinq couleurs du site">
+            <div class="action-media">
+              <ul class="swatches">
+                <li style="--c: #E4E5E0">Calque<span>#E4E5E0</span></li>
+                <li style="--c: #101722; --t: #E4E5E0">Encre<span>#101722</span></li>
+                <li style="--c: #FFC20E">Signal<span>#FFC20E</span></li>
+                <li style="--c: #575E69; --t: #fff">Graphite<span>#575E69</span></li>
+                <li style="--c: #B7BAB3">Trait<span>#B7BAB3</span></li>
+              </ul>
+            </div>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">01</p>
+            <h3>Un seul accent</h3>
+            <p>Le jaune de signalisation industrielle, plutôt que le bleu «&#160;blueprint&#160;» attendu&#160;: celui des postes, des halls et des consignes.</p>
+          </div>
+        </article>
 
-        <section class="step" id="probleme" aria-labelledby="h-probleme">
-          <h2 id="h-probleme"><span>02</span>Problème</h2>
-          <p>La plupart des portfolios se ressemblent : mêmes cartes arrondies, mêmes dégradés, mêmes jauges de compétences. Il fallait une identité qui raconte un profil d'ingénieur sans le dire en slogan.</p>
-        </section>
+        <article class="action">
+          <figure class="action-fig action-fig--spec" aria-label="Spécimens de caractères&#160;: Archivo condensé, Archivo étendu et Newsreader">
+            <div class="action-media">
+              <div class="specimen" aria-hidden="true">
+                <p class="specimen-a"><small>Archivo, largeur 62 %</small>73 postes</p>
+                <p class="specimen-b"><small>Archivo, largeur 118 %</small>Échelle, indice</p>
+                <p class="specimen-c"><small>Newsreader</small>du modèle au terrain</p>
+              </div>
+            </div>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">02</p>
+            <h3>Une police variable</h3>
+            <p>Archivo passe de l'ultra-condensé pour les chiffres à l'étendu pour les métadonnées. Pas besoin d'une troisième famille.</p>
+          </div>
+        </article>
 
-        <section class="step" id="role" aria-labelledby="h-role">
-          <h2 id="h-role"><span>03</span>Mon rôle</h2>
-          <ul>
-            <li><strong>Analyse</strong> de mon profil et choix du récit : du modèle au terrain.</li>
-            <li><strong>Direction artistique</strong> et design system.</li>
-            <li><strong>Intégration</strong> et mise en ligne.</li>
-          </ul>
-        </section>
+        <article class="action">
+          <figure class="action-fig action-fig--spec" aria-label="73 carrés, un par poste source">
+            <div class="action-media"><div class="tally" data-n="73" data-cols="12" style="max-width: none; margin: 0" aria-hidden="true"></div></div>
+            <figcaption>73 postes sources deviennent 73 carrés</figcaption>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">03</p>
+            <h3>Des chiffres dessinés</h3>
+            <p>Le cadre de planche, le cartouche et les cotes viennent du dessin technique&#160;: ici, la quantité se voit.</p>
+          </div>
+        </article>
 
-        <section class="step" id="methode" aria-labelledby="h-methode">
-          <h2 id="h-methode"><span>04</span>Méthode</h2>
-          <p>Le concept part des conventions du dessin technique : le cadre de planche, le cartouche, les cotes, la nomenclature et le diagramme de Gantt. Elles deviennent trois composants : la planche, la cote et le dossier.</p>
-        </section>
-
-        <section class="step" id="decisions" aria-labelledby="h-decisions">
-          <h2 id="h-decisions"><span>05</span>Décisions</h2>
-          <ul>
-            <li><strong>Un seul accent</strong> : le jaune de signalisation industrielle, plutôt que le bleu « blueprint » attendu.</li>
-            <li><strong>Une police variable</strong>, Archivo, dont l'axe de largeur passe de l'ultra-condensé (les chiffres) à l'étendu (les métadonnées).</li>
-            <li><strong>Les chiffres dessinés</strong> : 73 postes sources deviennent 73 carrés.</li>
-            <li><strong>Polices hébergées</strong> avec le site : plus rapide, sans appel à un service tiers.</li>
-            <li><strong>Mouvement retenu</strong> : une seule séquence d'ouverture, et rien d'animé si le visiteur préfère moins d'animations.</li>
-          </ul>
-        </section>
-
-        <section class="step" id="resultats" aria-labelledby="h-resultats">
-          <h2 id="h-resultats"><span>06</span>Résultats</h2>
-          <p>Un site statique léger, utilisable au clavier, sans dépendance, hébergé gratuitement, et qui évolue en ajoutant simplement une page de dossier.</p>
-        </section>
+        <article class="action">
+          <figure class="action-fig action-fig--spec" aria-label="Le tir du Laser Mégajoule, dessiné au défilement">
+            <div class="action-media">
+              <a class="btn" href="cea-lmj.html">Voir le tir du laser</a>
+            </div>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">04</p>
+            <h3>Un laser, une roue</h3>
+            <p>176 faisceaux dessinés sur un canvas, une roue des logiciels qui suit la souris, un pointeur en réticule comme sous AutoCAD. Tout s'efface si le visiteur préfère moins de mouvement.</p>
+          </div>
+        </article>
       </div>
-    </div>
-
-    <!-- Galerie : déposer les photos dans images/ce-site/ avec ces noms.
-         En ligne, une photo absente est simplement masquée. Pour en ajouter, copier un bloc <figure>. -->
-    
-    <section class="gallery" aria-label="Galerie">
-    <figure>
-      <div><img src="../images/ce-site/01.jpg" alt="Version mobile" loading="lazy"></div>
-      <figcaption>Version mobile</figcaption>
-    </figure>
-    <figure>
-      <div><img src="../images/ce-site/02.jpg" alt="Le design system" loading="lazy"></div>
-      <figcaption>Le design system</figcaption>
-    </figure>
-    <figure>
-      <div><img src="../images/ce-site/03.jpg" alt="Le code dans VSCode" loading="lazy"></div>
-      <figcaption>Le code dans VSCode</figcaption>
-    </figure>
     </section>
 
-    <a class="case-next" href="g2e.html">
-      <span>Mission suivante M-01</span>
-      <strong>G2E Ingénierie</strong>
+    <section class="takeaway" aria-label="À retenir">
+      <p>Un portfolio d'ingénieur peut se construire comme un dossier d'ingénierie.</p>
+    </section>
+
+    <a class="case-next" href="cea-lmj.html" data-theme="encre">
+      <span>Retour aux projets</span>
+      <strong>Laser Mégajoule</strong>
     </a>
   </main>
 
   <footer class="site-footer">
     <dl class="cartouche">
-      <div class="cartouche-key"><dt>Dossier</dt><dd>D-03</dd></div>
-      <div><dt>Auteur</dt><dd>Théo Faget</dd></div>
-      <div><dt>Contact</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a></dd></div>
-      <div><dt>Indice</dt><dd>Rév. A, <span data-year>2026</span></dd></div>
+      <div><dt>Auteur</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
+      <div><dt>E-mail</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a></dd></div>
+      <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
+      <div><dt>Ce site</dt><dd>Vous y êtes</dd></div>
     </dl>
   </footer>
 
   <div class="cursor" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>
