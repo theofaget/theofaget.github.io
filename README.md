@@ -1,101 +1,67 @@
-# Portfolio Théo Faget
+# Portfolio — Théo Faget
 
-Site statique HTML / CSS / JavaScript, sans framework ni étape de compilation.
-GSAP, ScrollTrigger, SplitText et Lenis arrivent par CDN ; sans eux, tout reste lisible.
-Direction artistique « planche technique » : voir `DESIGN.md`.
+Site statique (HTML, CSS, JavaScript, sans framework), en ligne sur https://theofaget.github.io
 
-## Structure
+## Contenu du dossier
 
 ```
-portfolio/
-├── index.html              Accueil court : accueil, projets, compétences, profil, contact
-├── lab.html, lab/          Le Lab « Z = 90 », indépendant du reste : voir LAB-NOTES.md
-├── dossiers/               Une page par projet, toujours le même plan
-│   ├── cea-lmj.html        Stage prévu au CEA/CESTA, avec le tir du laser
-│   ├── advicems.html       Projet AdviCEMS
-│   ├── g2e.html            Stage G2E Ingénierie
-│   ├── enedis.html         Stage Enedis
-│   ├── formula-student.html Projet Formula Student
-│   └── ce-site.html        Ce portfolio (lien discret dans le pied de page)
-├── css/
-│   ├── tokens.css          LE design system : couleurs, typo, grille, mouvement
-│   ├── fonts.css           Déclaration des polices
-│   ├── main.css            Composants et mises en page
-│   ├── profil.css          Section Profil uniquement
-│   └── laser.css           Page CEA uniquement
-├── js/main.js              Interactions, Lenis, faisceaux de l'accueil
-├── js/profil.js            Section Profil uniquement
-├── js/laser.js             Le tir dessiné au défilement (rythme : tableau T en tête de fichier)
-├── fonts/                  Archivo + Newsreader, auto-hébergées (licence OFL)
-├── images/                 theo.jpg + un dossier de photos par projet
-├── cv/CV-Theo-Faget.pdf
-├── favicon.svg, apple-touch-icon.png, og.jpg (aperçu de partage)
-└── DESIGN.md               Analyse, concept, tokens, composants
+index.html            Page principale : nom, profil, mur des projets, savoir-faire, logiciels, contact
+dossiers/             Une page par projet (cea-lmj, advicems, g2e, enedis, formula-student, ce-site)
+assets/css/style.css  Tout le style. Couleurs, polices et arrondis en haut du fichier (section 1)
+assets/js/main.js     Les animations (mur, nom, curseur, logiciels…), commentées bloc par bloc
+assets/js/lenis.min.js  Défilement fluide (bibliothèque Lenis, licence MIT)
+assets/fonts/         Archivo et IBM Plex Mono (licence SIL OFL)
+images/               Photos en WebP, rangées par projet
+docs/                 Pour ton compte rendu PDF Formula Student
+models/               Pour la maquette 3D de l'EIGSI
+cv/                   Le CV en PDF
+outils/               Script pour préparer de nouvelles photos
 ```
 
-## Travailler dans VSCode
+## Mettre en ligne
 
-1. Fichier → Ouvrir le dossier… → `portfolio`.
-2. Installer l'extension **Live Server**, puis clic droit sur `index.html` → « Open with Live Server ».
-   Utilise Live Server plutôt qu'un double-clic sur le fichier : les polices fonctionnent mieux avec une vraie adresse.
-3. Pour changer une couleur, une taille ou un espacement partout : `css/tokens.css`.
+1. Dans ton dossier local relié au dépôt `theofaget.github.io`, supprime tout **sauf** le dossier caché `.git`.
+   L'ancienne version reste dans l'historique Git.
+2. Copie à la place tout le contenu de ce dossier, y compris le fichier caché `.nojekyll`.
+3. `git add -A`, puis `git commit -m "Nouvelle version du portfolio"`, puis `git push`.
+   Le site se met à jour en une à deux minutes.
 
-## Modifier le contenu
+Les adresses des pages projet (`dossiers/…html`) sont les mêmes qu'avant.
 
-- **Une carte de projet** : section `id="projets"` de `index.html` (type, nom, mon rôle, résultat).
-- **Une page projet** : même plan partout. Contexte, mon rôle, résultat, puis « Ce que j'ai fait », puis les photos.
-- **La roue des logiciels** : section `id="competences"` de `index.html`, un `<li>` par logiciel. `data-name` et `data-use` remplissent le centre de la roue. Logos dans `images/logos/`.
-- **Les captures du portfolio** : `images/ce-site/`, bandeaux `.shots-row` dans `dossiers/ce-site.html`.
-- **Le tir du laser** : textes dans `dossiers/cea-lmj.html`, dessin et valeurs dans `js/laser.js`.
-- **Le planning du stage** : barres `--from` et `--to` dans `dossiers/cea-lmj.html` (0 = avant février, 1 = février, 7 = fin juillet).
-- **Le CV** : remplacer `cv/CV-Theo-Faget.pdf` en gardant le même nom. Tous les boutons le téléchargent.
+## Ajouter le compte rendu PDF (Formula Student)
 
-## Ajouter des photos
+Dépose le fichier sous ce nom exact : `docs/formula-student-compte-rendu.pdf`.
+Il s'affiche tout seul sur la page Formula Student, avec un lien « Ouvrir le PDF ».
+Tant que le fichier n'existe pas, le bloc reste caché.
 
-Dans une page projet, chaque action a une image, dans un bloc `<figure class="action-fig">` (modèle : `dossiers/g2e.html`).
-- Pour changer une photo, modifie `src`, `alt`, `width`, `height` et la légende.
-- Photo : `action-fig`, recadrée et passée en gris. Plan ou capture : ajoute `action-fig--drawing`, l'image reste entière.
-- Sur GitHub, respecte exactement les majuscules et minuscules des noms de fichiers.
-- Format conseillé : JPG, 2000 px de large au maximum, moins de 500 Ko (compresser sur squoosh.app).
+## Ajouter la maquette 3D de l'EIGSI (AdviCEMS)
 
-## Droits et confidentialité, avant toute mise en ligne
+1. Exporte ta maquette au format **glTF binaire (.glb)**. Depuis OpenStudio ou AutoCAD, le plus simple
+   est d'exporter en .obj ou .fbx, de l'ouvrir dans Blender (gratuit) puis Fichier → Exporter → glTF 2.0 (.glb).
+   Vise moins de 15 Mo.
+2. Dépose le fichier sous ce nom exact : `models/eigsi.glb`.
 
-- **Stage CEA** : le site de Le Barp est un site de défense. Faire valider `dossiers/cea-lmj.html` par le tuteur avant publication.
-- **Photos du LMJ** : autorisation confirmée par Théo le 1er novembre 2026. Elles viennent de www-lmj.cea.fr et www-dam.cea.fr, créditées © CEA. Garder la trace de cet accord.
-- **Photos Formula Student** : elles viennent du site de l'EIGSI Formula Team, dont les mentions légales demandent une autorisation écrite de l'association.
-- **Enedis** : ne publier que des photos autorisées (pas de schéma ni de document interne).
+La maquette remplace alors l'image AutoCAD sur la page AdviCEMS : on peut la faire tourner à la souris ou au doigt.
+L'affichage utilise model-viewer (Google), chargé seulement si le fichier existe.
 
-## Compléter le contenu
+## Ajouter une photo
 
-Cherche `à compléter` dans les fichiers (Ctrl+Shift+F dans VSCode) :
-- AdviCEMS : les résultats chiffrés quand ils existeront.
+1. `pip install pillow`, puis `python outils/optimiser-images.py ma-photo.jpg images/g2e/ma-photo`
+2. Colle la balise affichée dans la galerie de la page voulue (`<div class="gal">`).
+3. Choisis la largeur avec la classe de la `<figure>` : `w-12` (toute la largeur), `w-8`, `w-7`, `w-6` (moitié),
+   `w-5`, `w-4` (tiers). Ajoute `white` pour un plan ou une capture sur fond blanc.
 
-Règle : pas de chiffre sans contexte. Un chiffre n'a sa place que s'il dit quelque chose au lecteur.
+Des emplacements sont déjà prévus (cherche `EMPLACEMENT PHOTO` dans les pages) : captures de l'outil AdviCEMS,
+modélisation, photos du stage au CEA. Ils sont invisibles ; pour les voir pendant que tu travailles,
+mets `--slots: block` dans `style.css` (section 11).
 
-## Ajouter un projet
+## Modifier un texte
 
-1. Dupliquer une page de `dossiers/`, changer le contenu. Garder la page courte : 2 à 4 actions.
-2. Mettre à jour le lien « Projet suivant » en bas de la page précédente.
-3. Ajouter une carte `<a class="pj">` dans la section Projets de `index.html`.
-4. Créer `images/<nom-du-projet>/`.
+Les textes sont directement dans les fichiers HTML. Par exemple, pour changer la liste
+« Ce que j'ai fait » d'un projet, ouvre `dossiers/le-projet.html` et cherche `class="rows"`.
 
-## Mettre en ligne gratuitement : GitHub Pages
+## Accessibilité et performances
 
-Adresse obtenue : **https://theofaget.github.io** (gratuit, HTTPS, sans publicité).
-
-1. Créer un compte github.com avec l'identifiant `theofaget` (l'identifiant devient l'adresse).
-2. Créer un dépôt **public** nommé exactement `theofaget.github.io`.
-3. « uploading an existing file » → glisser tout le **contenu** du dossier `portfolio`
-   (`index.html` doit être à la racine du dépôt) → Commit.
-4. Settings → Pages → « Deploy from a branch », branche `main`, dossier `/ (root)` → Save.
-5. En ligne en 1 à 2 minutes. Ensuite, utiliser l'onglet Source Control de VSCode : Commit puis Sync.
-
-Si l'identifiant est différent, remplacer `https://theofaget.github.io` dans les balises
-`canonical` et `og:` de chaque page (Ctrl+Shift+H dans VSCode pour remplacer partout).
-
-## Qualité
-
-- HTML sémantique, navigation au clavier, lien d'évitement, focus visible jaune et encre.
-- `prefers-reduced-motion` : animations, curseur et transitions désactivés, image fixe du laser et texte des six étapes.
-- Le téléphone a ses propres compositions : nom vertical, Gantt en pistes, barre fixe CV, e-mail, appel.
-- Polices auto-hébergées. Seules GSAP et Lenis passent par un CDN, en version figée.
+- Contrastes AA vérifiés, navigation au clavier, lien d'évitement, textes alternatifs.
+- Les animations sont coupées si le système demande moins de mouvement.
+- Images WebP chargées à la demande, polices et scripts hébergés sur le site.
