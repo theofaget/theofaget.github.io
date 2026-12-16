@@ -1,176 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AdviCEMS — Théo Faget</title>
-  <meta name="description" content="AdviCEMS, projet d'innovation et d'entrepreneuriat à l'EIGSI (2026-2027)&#160;: un outil de pré-étude énergie et photovoltaïque, 5 élèves-ingénieurs encadrés, appliqué au bâtiment de l'école.">
+  <meta name="description" content="AdviCEMS : projet créé et piloté par Théo Faget à l'EIGSI, un outil de pré-étude énergie et photovoltaïque développé avec cinq élèves-ingénieurs recrutés.">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://theofaget.github.io/dossiers/advicems.html">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="AdviCEMS — Théo Faget">
-  <meta property="og:description" content="Le projet que j'ai imaginé et que je dirige&#160;: du pivot à la modélisation du bâtiment de l'EIGSI.">
-  <meta property="og:url" content="https://theofaget.github.io/dossiers/advicems.html">
-  <meta property="og:image" content="https://theofaget.github.io/images/advicems/equipe.jpg">
+  <meta property="og:description" content="AdviCEMS : projet créé et piloté par Théo Faget à l'EIGSI, un outil de pré-étude énergie et photovoltaïque développé avec cinq élèves-ingénieurs recrutés.">
+  <meta property="og:image" content="https://theofaget.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta name="theme-color" content="#E4E5E0">
-  <link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/main.css">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/lenis.min.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
 </head>
-<body class="case">
-  <a class="skip" href="#main">Aller au contenu</a>
-
-  <div class="frame" aria-hidden="true">
-    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
-    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
-  </div>
-  <div class="case-progress" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
-    </a>
-    <nav class="header-links" aria-label="Navigation principale">
-      <a class="link" href="../index.html#projets">Projets</a>
-      <a class="link" href="../index.html#profil">Profil</a>
-      <a class="link" href="../lab.html">Lab</a>
-      <a class="link only-wide" href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-      <a class="link only-wide" href="../index.html#contact">Contact</a>
-    </nav>
-  </header>
-
-  <nav class="quickbar" aria-label="Accès rapides">
-    <a href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-    <a href="mailto:theo.faget.27@edu.eigsi.org">E-mail</a>
-    <a href="tel:+33768274101">Appeler</a>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="prog" id="prog"></div>
+  <nav class="nav" aria-label="Navigation">
+    <a class="b" href="../index.html">Théo Faget</a>
+    <span class="c mono" id="clock">46°09′N 1°09′W — La Rochelle</span>
+    <a class="r" href="../index.html#contact">Contact</a>
   </nav>
 
-  <main id="main">
+  <main id="contenu">
+    <header class="ph wrap">
+      <a class="back mono" href="../index.html#projets">← Index des projets</a>
+      <span class="num mono">02 / 06 — 2026</span>
+      <h1 class="rv">AdviCEMS</h1>
+      <p class="lead rv">J'ai créé le projet, recruté cinq élèves-ingénieurs et je le pilote sur un an.</p>
+      <dl class="meta rv"><div><dt class="mono">Projet</dt><dd>2026–2027</dd></div><div><dt class="mono">Rôle</dt><dd>Fondateur, chef de projet, directeur technique</dd></div><div><dt class="mono">Équipe</dt><dd>6 élèves-ingénieurs, 3 pôles</dd></div><div><dt class="mono">Lieu</dt><dd>EIGSI, La Rochelle</dd></div></dl>
+    </header>
 
-    <!-- ======================================================== COUVERTURE -->
-    <section class="case-cover" aria-labelledby="case-title">
-      <a class="case-back link" href="../index.html#projets">Tous les projets</a>
-      <h1 class="case-title" id="case-title" style="--case-title-size: 16vw">AdviCEMS</h1>
-      <p class="case-lead">L'outil de pré-étude énergie et photovoltaïque que j'ai imaginé, pour décider d'un investissement avant de le faire.</p>
-      <div class="case-graphic">
-        <figure class="case-logo">
-          <img src="../images/advicems/logo.png" alt="Logo AdviCEMS&#160;: une loupe sur un graphique en barres, un éclair et une maison équipée de panneaux solaires" width="1046" height="377">
-          <figcaption>Advice + CEMS, pour <em>Customer Energy Management System</em></figcaption>
-        </figure>
-      </div>
-      <dl class="cartouche">
-        <div class="cartouche-key"><dt>Projet</dt><dd>2026-2027</dd></div>
-        <div><dt>Rôle</dt><dd>Fondateur, chef de projet et directeur technique</dd></div>
-        <div><dt>Équipe</dt><dd>5 élèves-ingénieurs encadrés, 3 pôles</dd></div>
-        <div><dt>Site d'étude</dt><dd>Bâtiment de l'EIGSI</dd></div>
-      </dl>
-    </section>
-
-    <!-- ======================================================== L'ESSENTIEL -->
-    <section class="brief" data-theme="encre" aria-label="L'essentiel">
-      <dl class="brief-lines">
-        <div><dt>Contexte</dt><dd>Beaucoup d'entreprises veulent du photovoltaïque, mais décident sur des estimations simplifiées.</dd></div>
-        <div><dt>Mon rôle</dt><dd>J'ai imaginé ce projet et je le dirige, comme chef de projet et directeur technique. J'encadre 5 élèves-ingénieurs.</dd></div>
-        <div><dt>Résultat</dt><dd>À venir. L'équipe modélise le bâtiment de l'EIGSI sous OpenStudio et EnergyPlus, restitution prévue le 18 décembre 2026.</dd></div>
-      </dl>
-      <!-- à compléter : résultats chiffrés de la modélisation et des scénarios, quand ils existeront. -->
-    </section>
-
-    <!-- ======================================================== CE QUE J'AI FAIT -->
-    <section class="actions" aria-labelledby="fait-title">
-      <h2 class="section-title" id="fait-title">Ce que nous avons fait</h2>
-      <div class="action-list">
-        <article class="action">
-          <figure class="action-fig action-fig--spec" aria-label="Le pivot&#160;: d'un système de management de l'énergie complet à un outil de pré-étude et de simulation en bureau d'études">
-            <div class="action-media">
-              <div class="pivot">
-                <div class="pivot-from"><span>Avant</span><strong>Un système de management de l'énergie complet</strong></div>
-                <div class="pivot-arrow" aria-hidden="true"></div>
-                <div class="pivot-to"><span>Après</span><strong>Un outil de pré-étude et de simulation</strong></div>
-              </div>
-            </div>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">01</p>
-            <h3>Assumer le pivot</h3>
-            <p>Trois verrous, technique, financier et temporel, nous ont fait recentrer le projet sur notre vraie valeur&#160;: l'expertise métier et l'analyse de données.</p>
-          </div>
-        </article>
-
-        <article class="action">
-          <figure class="action-fig action-fig--drawing" data-reveal>
-            <div class="action-media"><img src="../images/advicems/equipe-pixel.png" alt="L'équipe AdviCEMS dessinée en pixel art" width="875" height="504" loading="lazy" style="image-rendering: pixelated"></div>
-            <figcaption>L'équipe en pixel art, mascotte de nos présentations</figcaption>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">02</p>
-            <h3>Organiser l'équipe</h3>
-            <p>J'encadre 5 élèves-ingénieurs, répartis en trois pôles (commercial, technique, identité) pour que des profils proches ne travaillent pas tous sur la même chose.</p>
-            <p class="action-tools">Gantt, Airtable</p>
-          </div>
-        </article>
-
-        <article class="action">
-          <figure class="action-fig" data-reveal>
-            <div class="action-media"><img src="../images/advicems/eigsi-facade.jpg" alt="La façade de l'EIGSI à La Rochelle, avec le logo AdviCEMS en montage" width="1400" height="933" loading="lazy"></div>
-            <figcaption>Le site d'étude&#160;: l'EIGSI, La Rochelle</figcaption>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">03</p>
-            <h3>Trouver un cas réel</h3>
-            <p>Une prospection avec script d'appel, flyer et dossier de présentation. L'EIGSI est retenue&#160;: accessible pour les relevés, avec des données disponibles.</p>
-          </div>
-        </article>
-
-        <article class="action">
-          <figure class="action-fig action-fig--drawing" data-reveal>
-            <div class="action-media"><img src="../images/advicems/openstudio.png" alt="Paramétrage du fichier météo de La Rochelle dans OpenStudio" width="1400" height="746" loading="lazy"></div>
-            <figcaption>OpenStudio&#160;: site et fichier météo de La Rochelle</figcaption>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">04</p>
-            <h3>Modéliser le bâtiment</h3>
-            <p>Simuler le bâtiment, confronter le modèle aux factures de l'école, puis comparer trois scénarios&#160;: rentabilité, autonomie, engagement environnemental.</p>
-            <p class="action-tools">OpenStudio, EnergyPlus, AutoCAD, Excel</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <figure class="plate plate--photo" data-reveal>
-      <img src="../images/advicems/equipe.jpg" alt="L'équipe AdviCEMS, six étudiants, dans le hall de l'EIGSI" width="1800" height="1012" loading="lazy">
-      <span class="cote-line" data-reveal></span>
-      <figcaption>L'équipe AdviCEMS dans le hall de l'EIGSI</figcaption>
+    <figure class="cover wrap rv" style="max-width: min(1360px, 2018px)">
+      <div class="im"><img src="../images/advicems/eigsi-facade.webp" srcset="../images/advicems/eigsi-facade-800.webp 800w, ../images/advicems/eigsi-facade.webp 1400w" sizes="100vw" width="1400" height="933" alt="La façade de l'EIGSI, site d'étude d'AdviCEMS" fetchpriority="high" decoding="async"></div>
+      <figcaption class="mono">Le site d'étude : l'EIGSI, La Rochelle</figcaption>
     </figure>
 
-    <section class="takeaway" aria-label="À retenir">
-      <p>Recentrer le projet sur ce que l'équipe sait faire, plutôt que de livrer un outil fragile.</p>
+    <section class="done wrap" aria-labelledby="t-done">
+      <div class="head"><h2 id="t-done">Ce que j'ai fait</h2><span class="mono">05 points</span></div>
+      <div class="rows"><div class="rv"><span class="mono">01</span><span class="d">Créer le projet</span><span class="t mono">Idée, cadrage</span></div><div class="rv"><span class="mono">02</span><span class="d">Recruter et organiser l'équipe</span><span class="t mono">5 élèves, 3 pôles</span></div><div class="rv"><span class="mono">03</span><span class="d">Concevoir un outil de pré-étude énergie et photovoltaïque</span><span class="t mono">Produit</span></div><div class="rv"><span class="mono">04</span><span class="d">Modéliser le bâtiment de l'EIGSI</span><span class="t mono">OpenStudio, EnergyPlus</span></div><div class="rv"><span class="mono">05</span><span class="d">Comparer trois scénarios : rentabilité, autonomie, environnement</span><span class="t mono">Simulation</span></div></div>
+      <p class="tools-line mono rv">Outils — <b>OpenStudio · EnergyPlus · AutoCAD · Excel · GanttProject · Airtable</b></p>
+      <div class="figs" style="--n:3"><div class="rv"><strong>5</strong><span class="mono">Élèves-ingénieurs recrutés</span></div><div class="rv"><strong>1<small>an</small></strong><span class="mono">De projet</span></div><div class="rv"><strong>3</strong><span class="mono">Scénarios comparés</span></div></div>
+      
+      <!-- MAQUETTE 3D : dépose ta maquette exportée en .glb dans models/eigsi.glb, elle s'affiche toute seule -->
+      <div class="gal" style="padding:8vh 0 0">
+        <figure class="model rv" data-file="../models/eigsi.glb">
+          <model-viewer alt="Maquette 3D du bâtiment de l'EIGSI" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="12deg" shadow-intensity="0.6" exposure="1.1" interaction-prompt="none"></model-viewer>
+          <figcaption class="mono">Maquette 3D du bâtiment de l'EIGSI — faites-la tourner</figcaption>
+        </figure>
+        <figure class="w-12 model-fallback rv"><div class="im" style="background:#fff"><img src="../images/advicems/eigsi-autocad-3d.webp" srcset="../images/advicems/eigsi-autocad-3d-800.webp 800w, ../images/advicems/eigsi-autocad-3d.webp 1400w" sizes="100vw" width="1400" height="828" alt="Maquette 3D du bâtiment de l'EIGSI sous AutoCAD" loading="lazy" decoding="async"></div><figcaption class="mono">Le bâtiment de l'EIGSI en 3D</figcaption></figure>
+      </div>
     </section>
 
-    <a class="case-next" href="g2e.html" data-theme="encre">
-      <span>Projet suivant</span>
-      <strong>G2E Ingénierie</strong>
-    </a>
+    <section class="wrap" aria-label="Photos">
+      <div class="gal">
+        <figure class="w-7 rv"><div class="im"><img src="../images/advicems/equipe.webp" srcset="../images/advicems/equipe-800.webp 800w, ../images/advicems/equipe.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" width="1600" height="900" alt="L'équipe AdviCEMS, six élèves-ingénieurs, dans le hall de l'EIGSI" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">L'équipe</figcaption></figure><figure class="w-5 white rv"><div class="im"><img src="../images/advicems/openstudio.webp" srcset="../images/advicems/openstudio-800.webp 800w, ../images/advicems/openstudio.webp 1400w" sizes="(max-width: 760px) 100vw, 42vw" width="1400" height="746" alt="Paramétrage du fichier météo de La Rochelle dans OpenStudio" loading="lazy" decoding="async"></div><figcaption class="mono">Modélisation sous OpenStudio</figcaption></figure><figure class="w-6 white rv"><div class="im"><img src="../images/advicems/flyer.webp" srcset="../images/advicems/flyer-800.webp 800w, ../images/advicems/flyer.webp 1256w" sizes="(max-width: 760px) 100vw, 50vw" width="1256" height="888" alt="Le flyer de prospection AdviCEMS" loading="lazy" decoding="async"></div><figcaption class="mono">Le flyer de prospection</figcaption></figure>
+        <!-- EMPLACEMENT PHOTO : remplace ce bloc par une <figure> (voir README) -->
+        <figure class="slot w-6" style="--ratio: 3 / 2"><div class="im mono">Emplacement : capture de l'outil</div></figure>
+        <!-- EMPLACEMENT PHOTO : remplace ce bloc par une <figure> (voir README) -->
+        <figure class="slot w-12" style="--ratio: 16 / 9"><div class="im mono">Emplacement : capture de la modélisation</div></figure>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <a href="g2e.html" data-cursor="Projet suivant →"><span class="mono">Projet suivant — 03</span><strong>G2E Ingénierie</strong></a>
+    </nav>
   </main>
 
-  <footer class="site-footer">
-    <dl class="cartouche">
-      <div><dt>Auteur</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
-      <div><dt>E-mail</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a></dd></div>
-      <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
-      <div><dt>Ce site</dt><dd><a class="link" href="ce-site.html">Comment il est fait</a></dd></div>
-    </dl>
+  <div class="sign" aria-hidden="true" data-t="Théo Faget"></div>
+  <footer class="mono">
+    <span>© 2026 Théo Faget</span>
+    <span>Photos du Laser Mégajoule © CEA</span>
+    <span>46°09′N 1°09′W</span>
   </footer>
-
-  <div class="cursor" aria-hidden="true"></div>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="../js/main.js" defer></script>
+  <div class="xh" id="xh" aria-hidden="true"><i class="h"></i><i class="v"></i><i class="c"></i><span class="t"></span></div>
 </body>
 </html>

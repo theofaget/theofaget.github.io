@@ -1,195 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ce portfolio — Théo Faget</title>
-  <meta name="description" content="Conception de ce portfolio&#160;: direction artistique «&#160;planche technique&#160;», design system et code HTML, CSS et JavaScript.">
+  <meta name="description" content="La conception de ce portfolio : direction artistique, code HTML, CSS et JavaScript écrit avec Claude dans VSCode, hébergé sur GitHub Pages.">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://theofaget.github.io/dossiers/ce-site.html">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Ce portfolio — Théo Faget">
-  <meta property="og:description" content="Concevoir mon portfolio comme un dossier d&#x27;ingénierie&#160;: une direction artistique, un design system, et du code sans framework.">
-  <meta property="og:url" content="https://theofaget.github.io/dossiers/ce-site.html">
+  <meta property="og:description" content="La conception de ce portfolio : direction artistique, code HTML, CSS et JavaScript écrit avec Claude dans VSCode, hébergé sur GitHub Pages.">
   <meta property="og:image" content="https://theofaget.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta name="theme-color" content="#E4E5E0">
-  <link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/main.css">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/lenis.min.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
 </head>
-<body class="case">
-  <a class="skip" href="#main">Aller au contenu</a>
-
-  <div class="frame" aria-hidden="true">
-    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
-    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
-  </div>
-  <div class="case-progress" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
-    </a>
-    <nav class="header-links" aria-label="Navigation principale">
-      <a class="link" href="../index.html#projets">Projets</a>
-      <a class="link" href="../index.html#profil">Profil</a>
-      <a class="link" href="../lab.html">Lab</a>
-      <a class="link only-wide" href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-      <a class="link only-wide" href="../index.html#contact">Contact</a>
-    </nav>
-  </header>
-
-  <nav class="quickbar" aria-label="Accès rapides">
-    <a href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-    <a href="mailto:theo.faget.27@edu.eigsi.org">E-mail</a>
-    <a href="tel:+33768274101">Appeler</a>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="prog" id="prog"></div>
+  <nav class="nav" aria-label="Navigation">
+    <a class="b" href="../index.html">Théo Faget</a>
+    <span class="c mono" id="clock">46°09′N 1°09′W — La Rochelle</span>
+    <a class="r" href="../index.html#contact">Contact</a>
   </nav>
 
-  <main id="main">
+  <main id="contenu">
+    <header class="ph wrap">
+      <a class="back mono" href="../index.html#projets">← Index des projets</a>
+      <span class="num mono">06 / 06 — 2026</span>
+      <h1 class="rv">Ce portfolio</h1>
+      <p class="lead rv">Ce site : pensé par moi, codé avec une IA dans VSCode, publié sur GitHub Pages.</p>
+      <dl class="meta rv"><div><dt class="mono">Projet</dt><dd>2026</dd></div><div><dt class="mono">Rôle</dt><dd>Conception, contenus, direction artistique</dd></div><div><dt class="mono">Outils</dt><dd>VSCode, Claude, GitHub</dd></div><div><dt class="mono">Code</dt><dd>HTML, CSS, JavaScript</dd></div></dl>
+    </header>
 
-    <!-- ======================================================== COUVERTURE -->
-    <section class="case-cover" aria-labelledby="case-title">
-      <a class="case-back link" href="../index.html#projets">Tous les projets</a>
-      <h1 class="case-title" id="case-title" style="--case-title-size: 14vw">Ce portfolio</h1>
-      <p class="case-lead">Concevoir mon portfolio comme un dossier d'ingénierie&#160;: une direction artistique, un design system, et du code sans framework.</p>
-      <div class="case-graphic">
-        <div class="grid-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <p class="cote-label">La grille de 12 colonnes du site</p>
-      </div>
-      <dl class="cartouche">
-        <div class="cartouche-key"><dt>Projet</dt><dd>2026</dd></div>
-        <div><dt>Rôle</dt><dd>Conception et mise en ligne</dd></div>
-        <div><dt>Outils</dt><dd>VSCode, HTML, CSS, JavaScript, GSAP, Lenis</dd></div>
-        <div><dt>Hébergement</dt><dd>GitHub Pages</dd></div>
-      </dl>
+    <figure class="cover wrap rv" style="max-width: min(1360px, 1748px)">
+      <div class="im"><img src="../images/ce-site/code.webp" width="1200" height="800" alt="Le code de ce portfolio dans l'éditeur VSCode" fetchpriority="high" decoding="async"></div>
+      <figcaption class="mono">Le code du site dans VSCode</figcaption>
+    </figure>
+
+    <section class="done wrap" aria-labelledby="t-done">
+      <div class="head"><h2 id="t-done">Ce que j'ai fait</h2><span class="mono">05 points</span></div>
+      <div class="rows"><div class="rv"><span class="mono">01</span><span class="d">Définir la direction artistique</span><span class="t mono">Noir, blanc, jaune</span></div><div class="rv"><span class="mono">02</span><span class="d">Choisir la typographie</span><span class="t mono">Archivo, IBM Plex Mono</span></div><div class="rv"><span class="mono">03</span><span class="d">Concevoir les interactions</span><span class="t mono">Mur, nom, curseur</span></div><div class="rv"><span class="mono">04</span><span class="d">Faire écrire et relire le code</span><span class="t mono">Claude, VSCode</span></div><div class="rv"><span class="mono">05</span><span class="d">Publier et maintenir le site</span><span class="t mono">GitHub Pages</span></div></div>
+      <p class="tools-line mono rv">Outils — <b>VSCode · Claude · Git · GitHub Pages</b></p>
+      
+      <p class="st rv" style="margin-top:8vh;max-width:24ch">Le code est écrit avec Claude, l'assistant IA d'Anthropic, <em>à partir de mes choix et de mes contenus.</em></p>
     </section>
 
-    <!-- ======================================================== L'ESSENTIEL -->
-    <section class="brief" data-theme="encre" aria-label="L'essentiel">
-      <dl class="brief-lines">
-        <div><dt>Contexte</dt><dd>Un seul endroit pour présenter mes stages, mes projets et mon parcours, sur ordinateur comme sur téléphone.</dd></div>
-        <div><dt>Mon rôle</dt><dd>Conception et mise en ligne. La plupart des portfolios se ressemblent&#160;: il fallait une identité qui raconte un profil d'ingénieur sans le dire en slogan.</dd></div>
-        <div><dt>Résultat</dt><dd>Un site statique, sans framework ni étape de compilation, hébergé gratuitement, qui évolue en ajoutant simplement une page.</dd></div>
-      </dl>
-    </section>
-
-    <!-- ======================================================== CAPTURES
-         Deux bandeaux qui glissent en sens contraire. Images dans images/ce-site/. -->
-    <section class="shots" aria-labelledby="shots-title">
-      <h2 class="section-title" id="shots-title">Le site en images</h2>
-      <div class="shots-row">
-        <figure class="shot"><img src="../images/ce-site/accueil.jpg" alt="Capture de l'accueil : le nom FAGET en très grand, le portrait et le cartouche jaune" width="1100" height="688" loading="lazy"><figcaption>L'accueil</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/tir-ultraviolet.jpg" alt="Capture du tir : 176 faisceaux rouges qui passent au violet autour de la chambre" width="1100" height="688" loading="lazy"><figcaption>Le tir, étape 5 sur 6</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/projets.jpg" alt="Capture de la section Projets : le panneau Laser Mégajoule et le début des cartes" width="1100" height="688" loading="lazy"><figcaption>Les projets</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/roue.jpg" alt="Capture des compétences et de la roue des logiciels" width="1100" height="688" loading="lazy"><figcaption>La roue des logiciels</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/tir-impact.jpg" alt="Capture du flash jaune au moment où les faisceaux atteignent la cible" width="1100" height="688" loading="lazy"><figcaption>L'impact</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/profil.jpg" alt="Capture de la section Profil sur fond encre" width="1100" height="688" loading="lazy"><figcaption>Le profil</figcaption></figure>
-      </div>
-      <div class="shots-row">
-        <figure class="shot"><img src="../images/ce-site/tel-accueil.jpg" alt="Capture de l'accueil sur téléphone : le nom FAGET à la verticale" width="390" height="844" loading="lazy"><figcaption>Sur téléphone</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/cea-couverture.jpg" alt="Capture de la couverture de la page Laser Mégajoule, sur la photo de la chambre" width="1100" height="688" loading="lazy"><figcaption>La page du stage</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/tel-tir.jpg" alt="Capture du tir sur téléphone" width="390" height="844" loading="lazy"><figcaption>Le tir sur téléphone</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/tir-faisceaux.jpg" alt="Capture des 176 faisceaux répartis en 22 lignes de 8" width="1100" height="688" loading="lazy"><figcaption>22 lignes de 8</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/tel-competences.jpg" alt="Capture des compétences sur téléphone" width="390" height="844" loading="lazy"><figcaption>Les compétences</figcaption></figure>
-        <figure class="shot"><img src="../images/ce-site/page-projet.jpg" alt="Capture d'une page projet : contexte, mon rôle, résultat" width="1100" height="688" loading="lazy"><figcaption>Une page projet</figcaption></figure>
+    <section class="wrap" aria-label="Photos">
+      <div class="gal">
+        <h3 class="sub mono rv">Version 1, novembre 2026</h3><figure class="w-7 rv"><div class="im"><img src="../images/ce-site/accueil.webp" srcset="../images/ce-site/accueil-800.webp 800w, ../images/ce-site/accueil.webp 1100w" sizes="(max-width: 760px) 100vw, 58vw" width="1100" height="688" alt="Capture de l'accueil de la version 1 du portfolio" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">L'accueil de la version 1</figcaption></figure><figure class="w-5 rv"><div class="im"><img src="../images/ce-site/tir-ultraviolet.webp" srcset="../images/ce-site/tir-ultraviolet-800.webp 800w, ../images/ce-site/tir-ultraviolet.webp 1100w" sizes="(max-width: 760px) 100vw, 42vw" width="1100" height="688" alt="Capture de l'animation du tir laser de la version 1" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Le tir laser animé</figcaption></figure>
       </div>
     </section>
 
-    <!-- ======================================================== CE QUE J'AI FAIT -->
-    <section class="actions" aria-labelledby="fait-title">
-      <h2 class="section-title" id="fait-title">Ce que j'ai fait</h2>
-      <div class="action-list">
-        <article class="action">
-          <figure class="action-fig action-fig--spec" aria-label="Les cinq couleurs du site">
-            <div class="action-media">
-              <ul class="swatches">
-                <li style="--c: #E4E5E0">Calque<span>#E4E5E0</span></li>
-                <li style="--c: #101722; --t: #E4E5E0">Encre<span>#101722</span></li>
-                <li style="--c: #FFC20E">Signal<span>#FFC20E</span></li>
-                <li style="--c: #575E69; --t: #fff">Graphite<span>#575E69</span></li>
-                <li style="--c: #B7BAB3">Trait<span>#B7BAB3</span></li>
-              </ul>
-            </div>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">01</p>
-            <h3>Un seul accent</h3>
-            <p>Le jaune de signalisation industrielle, plutôt que le bleu «&#160;blueprint&#160;» attendu&#160;: celui des postes, des halls et des consignes.</p>
-          </div>
-        </article>
-
-        <article class="action">
-          <figure class="action-fig action-fig--spec" aria-label="Spécimens de caractères&#160;: Archivo condensé, Archivo étendu et Newsreader">
-            <div class="action-media">
-              <div class="specimen" aria-hidden="true">
-                <p class="specimen-a"><small>Archivo, largeur 62 %</small>73 postes</p>
-                <p class="specimen-b"><small>Archivo, largeur 118 %</small>Échelle, indice</p>
-                <p class="specimen-c"><small>Newsreader</small>du modèle au terrain</p>
-              </div>
-            </div>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">02</p>
-            <h3>Une police variable</h3>
-            <p>Archivo passe de l'ultra-condensé pour les chiffres à l'étendu pour les métadonnées. Pas besoin d'une troisième famille.</p>
-          </div>
-        </article>
-
-        <article class="action">
-          <figure class="action-fig action-fig--spec" aria-label="73 carrés, un par poste source">
-            <div class="action-media"><div class="tally" data-n="73" data-cols="12" style="max-width: none; margin: 0" aria-hidden="true"></div></div>
-            <figcaption>73 postes sources deviennent 73 carrés</figcaption>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">03</p>
-            <h3>Des chiffres dessinés</h3>
-            <p>Le cadre de planche, le cartouche et les cotes viennent du dessin technique&#160;: ici, la quantité se voit.</p>
-          </div>
-        </article>
-
-        <article class="action">
-          <figure class="action-fig action-fig--spec" aria-label="Le tir du Laser Mégajoule, dessiné au défilement">
-            <div class="action-media">
-              <a class="btn" href="cea-lmj.html">Voir le tir du laser</a>
-            </div>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">04</p>
-            <h3>Un laser, une roue</h3>
-            <p>176 faisceaux dessinés sur un canvas, une roue des logiciels qui suit la souris, un pointeur en réticule comme sous AutoCAD. Tout s'efface si le visiteur préfère moins de mouvement.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="takeaway" aria-label="À retenir">
-      <p>Un portfolio d'ingénieur peut se construire comme un dossier d'ingénierie.</p>
-    </section>
-
-    <a class="case-next" href="cea-lmj.html" data-theme="encre">
-      <span>Retour aux projets</span>
-      <strong>Laser Mégajoule</strong>
-    </a>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="cea-lmj.html" data-cursor="Projet suivant →"><span class="mono">Projet suivant — 01</span><strong>Laser Mégajoule</strong></a>
+    </nav>
   </main>
 
-  <footer class="site-footer">
-    <dl class="cartouche">
-      <div><dt>Auteur</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
-      <div><dt>E-mail</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a></dd></div>
-      <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
-      <div><dt>Ce site</dt><dd>Vous y êtes</dd></div>
-    </dl>
+  <div class="sign" aria-hidden="true" data-t="Théo Faget"></div>
+  <footer class="mono">
+    <span>© 2026 Théo Faget</span>
+    <span>Photos du Laser Mégajoule © CEA</span>
+    <span>46°09′N 1°09′W</span>
   </footer>
-
-  <div class="cursor" aria-hidden="true"></div>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="../js/main.js" defer></script>
+  <div class="xh" id="xh" aria-hidden="true"><i class="h"></i><i class="v"></i><i class="c"></i><span class="t"></span></div>
 </body>
 </html>
