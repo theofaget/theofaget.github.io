@@ -1,414 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Théo Faget — Élève ingénieur énergie, nucléaire et pilotage de projets</title>
-  <meta name="description" content="Théo Faget, élève ingénieur énergie et environnement à l'EIGSI La Rochelle, stage de fin d'études prévu au CEA/CESTA sur le Laser Mégajoule. Projets, compétences, CV et contact.">
-  <meta name="author" content="Théo Faget">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Théo Faget — Portfolio d'élève ingénieur énergie</title>
+  <meta name="description" content="Théo Faget, élève ingénieur énergie et environnement à l'EIGSI La Rochelle. Laser Mégajoule, AdviCEMS, G2E Ingénierie, Enedis, Formula Student.">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://theofaget.github.io/">
-
-  <!-- Open Graph : remplacer l'URL si l'adresse du site change -->
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Théo Faget — Élève ingénieur énergie, nucléaire et pilotage de projets">
-  <meta property="og:description" content="Modéliser un système, le confronter au terrain, organiser l'équipe qui le fait avancer.">
-  <meta property="og:url" content="https://theofaget.github.io/">
+  <meta property="og:title" content="Théo Faget — Portfolio d'élève ingénieur énergie">
+  <meta property="og:description" content="Théo Faget, élève ingénieur énergie et environnement à l'EIGSI La Rochelle. Laser Mégajoule, AdviCEMS, G2E Ingénierie, Enedis, Formula Student.">
   <meta property="og:image" content="https://theofaget.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#E4E5E0">
-
-  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/profil.css">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Aller au contenu</a>
-
-  <div class="case-progress" aria-hidden="true"></div>
-  <div class="frame" aria-hidden="true">
-    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
-    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
-  </div>
-
-  <header class="site-header">
-    <a class="brand" href="#accueil">
-      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
-    </a>
-    <nav class="header-links" aria-label="Navigation principale">
-      <a class="link" href="#projets">Projets</a>
-      <a class="link" href="#profil">Profil</a>
-      <a class="link" href="lab.html">Lab</a>
-      <a class="link only-wide" href="cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-      <a class="link only-wide" href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <nav class="quickbar" aria-label="Accès rapides">
-    <a href="cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-    <a href="mailto:theo.faget.27@edu.eigsi.org">E-mail</a>
-    <a href="tel:+33768274101">Appeler</a>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="prog" id="prog"></div>
+  <nav class="nav" aria-label="Navigation">
+    <a class="b" href="index.html">Théo Faget</a>
+    <span class="c mono" id="clock">46°09′N 1°09′W — La Rochelle</span>
+    <a class="r" href="index.html#contact">Contact</a>
   </nav>
 
-  <main id="main">
+  <main id="contenu">
 
-    <!-- ============================================================ ACCUEIL -->
-    <section class="hero" id="accueil" data-label="Accueil">
-      <div class="hero-intro">
-        <p class="hero-statement">Élève ingénieur en énergie et environnement, tourné vers le nucléaire et le pilotage de grands projets.</p>
-        <ul class="hero-skills" aria-label="Ce que je sais faire">
-          <li>Modélisation énergétique</li><li>Terrain et données</li><li>Pilotage de projet</li>
-        </ul>
-        <div class="hero-cta">
-          <a class="btn btn--fill" href="#projets">Voir mes projets</a>
-          <a class="btn" href="cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">Télécharger le CV</a>
-        </div>
-      </div>
-
-      <figure class="hero-portrait" data-parallax>
-        <img src="images/theo.jpg" alt="Portrait de Théo Faget" width="1000" height="1495" fetchpriority="high">
-        <span class="portrait-bar" aria-hidden="true"></span>
-        <figcaption>Fig. 1 <span>Portrait</span></figcaption>
-      </figure>
-
-      <p class="hero-first" aria-hidden="true">Théo</p>
-      <h1 class="hero-name" aria-label="Théo Faget">
-        <span aria-hidden="true">F</span><span aria-hidden="true">A</span><span aria-hidden="true">G</span><span aria-hidden="true">E</span><span aria-hidden="true">T</span>
-      </h1>
-
-      <dl class="cartouche cartouche--hero">
-        <div class="cartouche-key"><dt>Prochaine étape</dt><dd>Stage prévu au CEA/CESTA</dd></div>
-        <div><dt>À partir de</dt><dd>Février 2027</dd></div>
-        <div><dt>Spécialité</dt><dd>Énergie &amp; environnement</dd></div>
-        <div><dt>École</dt><dd>EIGSI La Rochelle, 2022–2027</dd></div>
-      </dl>
+    <!-- NOM ================================================================ -->
+    <section class="hero" aria-labelledby="nom">
+      <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+      <span class="corner tl mono fade">Portfolio — Éd. 2026</span>
+      <span class="corner tr mono fade">Fig. 01</span>
+      <span class="corner bl mono fade">EIGSI La Rochelle — 2022/2027</span>
+      <a class="corner br mono fade" href="#profil">Défiler ↓</a>
+      <h1 id="nom" aria-label="Théo Faget"><span class="w"><span><i class="l">T</i><i class="l">h</i><i class="l">é</i><i class="l">o</i></span></span><span class="w"><span><i class="l">F</i><i class="l">a</i><i class="l">g</i><i class="l">e</i><i class="l">t</i></span></span></h1>
+      <div class="sub fade"><p>Élève ingénieur. Énergie, nucléaire, grands projets.</p><span class="mono">Prochaine étape : CEA/CESTA, 02.2027</span></div>
     </section>
 
-    <!-- ============================================================ PROJETS
-         Chaque carte suit le même plan : type, nom, mon rôle, résultat. -->
-    <section class="planche" id="projets" data-label="Projets">
-      <header class="planche-head">
-        <span class="planche-num" aria-hidden="true">01</span>
-        <h2 class="planche-title">Projets</h2>
-        <p class="planche-note">Mes stages et mes projets, au même endroit.</p>
-      </header>
-
-      <a class="pj-cea" href="dossiers/cea-lmj.html" data-theme="encre">
-        <img class="pj-cea-photo" src="images/lmj/chambre.jpg" alt="L'intérieur de la chambre d'expériences du Laser Mégajoule" width="1920" height="1000" loading="lazy">
-        <svg class="beams" data-beams viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-        <div class="pj-cea-text">
-          <p class="pj-type">Stage de fin d'études, prévu à partir de février 2027</p>
-          <h3 class="pj-cea-title pj-title">Laser Mégajoule</h3>
-          <p class="pj-cea-lead">Au CEA/CESTA, toute la gestion de projet technique d'une étude menée à l'échelle d'un hall laser. J'encadre un stagiaire.</p>
-          <span class="photo-credit">Photo © CEA</span>
-        </div>
-        <span class="pj-cea-open pj-open"><span>Lancer le tir</span></span>
-      </a>
-
-      <div class="pj-grid">
-        <a class="pj" href="dossiers/advicems.html">
-          <div class="pj-media"><img src="images/advicems/equipe.jpg" alt="L'équipe AdviCEMS, six élèves-ingénieurs, dans le hall de l'EIGSI" width="1800" height="1012" loading="lazy"></div>
-          <p class="pj-type">Projet, 2026-2027</p>
-          <h3 class="pj-title">AdviCEMS</h3>
-          <dl class="pj-lines">
-            <div><dt>Mon rôle</dt><dd>Fondateur, chef de projet et directeur technique. J'encadre 5 élèves-ingénieurs.</dd></div>
-            <div><dt>Résultat</dt><dd>Modélisation du bâtiment de l'EIGSI en cours, restitution prévue le 18 décembre 2026.</dd></div>
-          </dl>
-          <span class="pj-open"><span>Voir le projet</span></span>
-        </a>
-
-        <a class="pj" href="dossiers/g2e.html">
-          <div class="pj-media pj-media--drawing">
-            <figure class="dpe" aria-label="Étiquette énergie de la résidence Collines de l'Esterel&#160;: 73 kWhEP par m² et par an à l'état actuel, 49 après le scénario de travaux simulé.">
-              <ol class="dpe-scale" aria-hidden="true">
-                <li class="is-after" style="--w: 38%"><span>A</span><em>49 kWhEP/m².an, simulé</em></li>
-                <li class="is-now" style="--w: 48%"><span>B</span><em>73 kWhEP/m².an, actuel</em></li>
-                <li style="--w: 58%"><span>C</span></li>
-                <li style="--w: 68%"><span>D</span></li>
-                <li style="--w: 78%"><span>E</span></li>
-                <li style="--w: 88%"><span>F</span></li>
-                <li style="--w: 98%"><span>G</span></li>
-              </ol>
-            </figure>
-          </div>
-          <p class="pj-type">Stage, 2026</p>
-          <h3 class="pj-title">G2E Ingénierie</h3>
-          <dl class="pj-lines">
-            <div><dt>Mon rôle</dt><dd>Assistant ingénieur d'affaires&#160;: j'ai géré les visites terrain, le DPE, le CCTP et le DPGF.</dd></div>
-            <div><dt>Résultat</dt><dd>Un scénario de travaux simulé sur une résidence de 50 logements, de 73 à 49 kWhEP/m².an.</dd></div>
-          </dl>
-          <span class="pj-open"><span>Voir le stage</span></span>
-        </a>
-
-        <a class="pj" href="dossiers/enedis.html">
-          <div class="pj-media pj-media--drawing">
-            <div class="tally" data-n="73" data-cols="15" aria-hidden="true"></div>
-            <p class="cote-label">73 postes sources, un carré par poste</p>
-          </div>
-          <p class="pj-type">Stage, 2025</p>
-          <h3 class="pj-title">Enedis</h3>
-          <dl class="pj-lines">
-            <div><dt>Mon rôle</dt><dd>Stage technicien&#160;: plan d'actions, dessin de schémas électriques, suivi de projet et outil de mise à jour.</dd></div>
-            <div><dt>Résultat</dt><dd>Des données de maintenance corrigées sur un parc de 73 postes sources, et un outil remis à l'équipe.</dd></div>
-          </dl>
-          <span class="pj-open"><span>Voir le stage</span></span>
-        </a>
-
-        <a class="pj" href="dossiers/formula-student.html">
-          <div class="pj-media"><img src="images/formula-student/fond-plat.jpg" alt="Le fond plat de la monoplace sous bâche à vide pendant l'infusion" width="900" height="1200" loading="lazy"></div>
-          <p class="pj-type">Projet, 2024-2025</p>
-          <h3 class="pj-title">Formula Student</h3>
-          <dl class="pj-lines">
-            <div><dt>Mon rôle</dt><dd>J'ai réalisé seul tout le bilan carbone, au sein de la Cost Report Team.</dd></div>
-            <div><dt>Résultat</dt><dd>229 kg CO<sub>2</sub>e sur le châssis et l'aérodynamique, dont 78&#160;% dans le nez et le fond plat.</dd></div>
-          </dl>
-          <span class="pj-open"><span>Voir le projet</span></span>
-        </a>
-      </div>
-
-      <a class="pj-strip" href="dossiers/ce-site.html">
-        <h3 class="pj-title">Ce portfolio</h3>
-        <p>Comment je l'ai conçu, en captures d'écran.</p>
-        <span class="pj-open"><span>Voir le projet</span></span>
-      </a>
-    </section>
-
-    <!-- ============================================================ COMPÉTENCES -->
-    <section class="planche" id="competences" data-label="Compétences">
-      <header class="planche-head">
-        <span class="planche-num" aria-hidden="true">02</span>
-        <h2 class="planche-title">Compétences</h2>
-        <p class="planche-note">Chacune renvoie au projet où je l'ai mise en œuvre.</p>
-      </header>
-
-      <div class="skills-wrap">
-      <ul class="skills">
-        <li>
-          <h3>Modélisation énergétique</h3>
-          <p>Simulation de systèmes, audit du bâtiment, calculs thermiques et notes de calcul.</p>
-          <p class="skills-proof"><a class="link" href="dossiers/g2e.html">G2E</a><a class="link" href="dossiers/advicems.html">AdviCEMS</a></p>
-        </li>
-        <li>
-          <h3>Terrain et données</h3>
-          <p>Visites de terrain, plans et schémas, GMAO et fiches préventives, fiabilisation des données, automatisation.</p>
-          <p class="skills-proof"><a class="link" href="dossiers/enedis.html">Enedis</a><a class="link" href="dossiers/g2e.html">G2E</a></p>
-        </li>
-        <li>
-          <h3>Bilan carbone</h3>
-          <p>Analyse de cycle de vie, du berceau à la sortie d'usine, avec des facteurs d'émission reconnus.</p>
-          <p class="skills-proof"><a class="link" href="dossiers/formula-student.html">Formula Student</a></p>
-        </li>
-        <li>
-          <h3>Pilotage de projet</h3>
-          <p>Encadrement d'équipe, Gantt, jalons et suivi des livrables.</p>
-          <p class="skills-proof"><a class="link" href="dossiers/advicems.html">AdviCEMS</a><a class="link" href="dossiers/cea-lmj.html">CEA, prévu</a></p>
-        </li>
-        <li>
-          <h3>Pièces techniques et chiffrage</h3>
-          <p>CCTP et DPGF, chiffrage, prospection, relation client et appels d'offres.</p>
-          <p class="skills-proof"><a class="link" href="dossiers/g2e.html">G2E</a><a class="link" href="dossiers/advicems.html">AdviCEMS</a></p>
-        </li>
-      </ul>
-
-      <!-- La roue des logiciels : pour ajouter un outil, dupliquer un <li>. Logos dans images/logos/. -->
-      <div class="wheel" data-wheel role="group" aria-label="Logiciels que je sais utiliser">
-        <span class="wheel-ring" aria-hidden="true"></span>
-        <span class="wheel-mark" aria-hidden="true"></span>
-        <div class="wheel-center" aria-hidden="true"><strong data-wheel-name>Python</strong><span data-wheel-use></span></div>
-        <ul class="wheel-items">
-          <li><button class="wheel-item" type="button" data-name="Python" data-use="Automatiser le suivi des factures, chez G2E"><span class="wheel-logo"><img src="images/logos/python.svg" alt="" width="40" height="40" loading="lazy"></span><span>Python</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="Perrenoud" data-use="DPE v5, chez G2E"><span class="wheel-logo"><img src="images/logos/perrenoud.png" alt="" width="40" height="40" loading="lazy"></span><span>Perrenoud</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="OpenStudio" data-use="Modèle du bâtiment, pour AdviCEMS"><span class="wheel-logo">OS</span><span>OpenStudio</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="EnergyPlus" data-use="Simulation du bâtiment, pour AdviCEMS"><span class="wheel-logo"><img src="images/logos/energyplus.png" alt="" width="40" height="40" loading="lazy"></span><span>EnergyPlus</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="AutoCAD" data-use="Coupes et façades, chez G2E"><span class="wheel-logo"><img src="images/logos/autodesk.svg" alt="" width="40" height="40" loading="lazy"></span><span>AutoCAD</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="Maximo" data-use="GMAO des postes sources, chez Enedis"><span class="wheel-logo"><img src="images/logos/ibm.svg" alt="" width="40" height="40" loading="lazy"></span><span>Maximo</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="draw.io" data-use="Schémas unifilaires, chez Enedis"><span class="wheel-logo"><img src="images/logos/drawio.svg" alt="" width="40" height="40" loading="lazy"></span><span>draw.io</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="Excel avancé" data-use="Outil de mise à jour, chez Enedis"><span class="wheel-logo"><img src="images/logos/excel.svg" alt="" width="40" height="40" loading="lazy"></span><span>Excel avancé</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="Power Automate" data-use="Récupérer les factures, chez G2E"><span class="wheel-logo"><img src="images/logos/powerautomate.svg" alt="" width="40" height="40" loading="lazy"></span><span>Power Automate</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="GanttProject" data-use="Planning d'équipe, pour AdviCEMS"><span class="wheel-logo"><img src="images/logos/ganttproject.png" alt="" width="40" height="40" loading="lazy"></span><span>GanttProject</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="Airtable" data-use="Suivi d'équipe, pour AdviCEMS"><span class="wheel-logo"><img src="images/logos/airtable.svg" alt="" width="40" height="40" loading="lazy"></span><span>Airtable</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="Matlab" data-use="Analyse et calcul"><span class="wheel-logo"><img src="images/logos/matlab.svg" alt="" width="40" height="40" loading="lazy"></span><span>Matlab</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="SQL" data-use="Analyse de données"><span class="wheel-logo"><img src="images/logos/sql.svg" alt="" width="40" height="40" loading="lazy"></span><span>SQL</span></button></li>
-          <li><button class="wheel-item" type="button" data-name="Eagle" data-use="Schémas électroniques"><span class="wheel-logo"><img src="images/logos/autodesk.svg" alt="" width="40" height="40" loading="lazy"></span><span>Eagle</span></button></li>
-        </ul>
-      </div>
-      </div>
-
-      <dl class="nomenclature-foot">
-        <div><dt>Langues</dt><dd>Français / Anglais B2 / Espagnol</dd></div>
-        <div><dt>Certifications</dt><dd>Passeport nucléaire et bourse de l'Université des Métiers du Nucléaire / Formation Format'érée du CLER</dd></div>
-      </dl>
-    </section>
-
-    <!-- ============================================================ PROFIL
-         Pour modifier les textes : tout est ci-dessous, jusqu'au commentaire « FIN DU PROFIL ».
-         Styles dans css/profil.css, animations dans js/profil.js. -->
-    <section class="planche pf" id="profil" data-label="Profil" data-theme="encre">
-      <header class="planche-head">
-        <span class="planche-num" aria-hidden="true">03</span>
-        <h2 class="planche-title">Profil</h2>
-        <p class="planche-note">Qui je suis, à l'école et en dehors.</p>
-      </header>
-
-      <!-- Qui je suis -->
-      <div class="pf-who">
-        <figure class="pf-photo">
-          <img src="images/profil.jpg" alt="Théo Faget de dos, t-shirt imprimé d'un dessin au trait" width="720" height="491" loading="lazy">
-          <span class="pf-photo-wipe" aria-hidden="true"></span>
+    <!-- PROFIL ============================================================= -->
+    <section class="pf wrap" id="profil" aria-labelledby="t-pf">
+      <div class="head"><h2 id="t-pf">Profil</h2><span class="mono">Fig. 02</span></div>
+      <div class="pf-grid">
+        <figure class="portrait rv">
+          <img src="images/portrait-trame.webp" width="800" height="1000" alt="Portrait de Théo Faget en trame de points jaunes" loading="lazy" decoding="async" class="tr">
+          <img class="nb" src="images/portrait-nb.webp" width="800" height="1000" alt="" loading="lazy" decoding="async">
+          <figcaption class="mono">Théo Faget</figcaption>
         </figure>
-        <div class="pf-who-text">
-          <p class="pf-lead">Ma façon de travailler&#160;: modéliser un système, le confronter au terrain, organiser l'équipe qui le fait avancer.</p>
-          <dl class="pf-facts">
-            <div><dt>Ce que je vise</dt><dd>Ingénieur projet puis chef de projet, dans l'énergie, le nucléaire, l'industrie et les grands projets scientifiques.</dd></div>
-            <div><dt>Mon atout nucléaire</dt><dd>Lauréat de la bourse de l'Université des Métiers du Nucléaire, titulaire du Passeport nucléaire.</dd></div>
-            <div><dt>Langues et mobilité</dt><dd>Français, anglais B2, espagnol. Un semestre en Norvège. Permis B, véhiculé.</dd></div>
+        <div>
+          <p class="st rv">Modéliser un système, <em>le confronter au terrain,</em> organiser l'équipe qui le fait avancer.</p>
+          <dl class="facts rv">
+            <div><dt class="mono">Vise</dt><dd>Ingénieur projet puis chef de projet : énergie, nucléaire, grands projets scientifiques.</dd></div>
+            <div><dt class="mono">Nucléaire</dt><dd>Lauréat de la bourse de l'Université des Métiers du Nucléaire, Passeport nucléaire.</dd></div>
+            <div><dt class="mono">Langues</dt><dd>Français, anglais B2, espagnol. Un semestre en Norvège.</dd></div>
           </dl>
         </div>
       </div>
+    </section>
 
-      <!-- Parcours -->
-      <div class="pf-block">
-        <div class="pf-sub"><h3>Parcours</h3><p>Planifié comme un projet.</p></div>
-        <div class="gantt gantt--annees" role="list" aria-label="Parcours de 2022 à 2027">
-          <div class="gantt-scale" aria-hidden="true">
-            <span></span>
-            <ol><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li><li>2027</li></ol>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong>EIGSI La Rochelle</strong><span>Ingénieur généraliste, énergie &amp; environnement</span></p>
-            <div class="g-track"><span class="g-bar is-formation" style="--from:0;--to:6" data-reveal></span><span class="sr">2022 à 2027</span></div>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong><a class="g-link" href="dossiers/formula-student.html">Formula Student</a></strong><span>Bilan carbone d'une monoplace</span></p>
-            <div class="g-track"><span class="g-bar is-projet" style="--from:2;--to:4" data-reveal></span><span class="sr">2024 à 2025</span></div>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong>NTNU Ålesund</strong><span>Smart buildings, stockage d'énergie, appels d'offres</span></p>
-            <div class="g-track"><span class="g-bar is-formation" style="--from:3;--to:4" data-reveal></span><span class="sr">2025</span></div>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong><a class="g-link" href="dossiers/enedis.html">Enedis</a></strong><span>Stage technicien, postes sources</span></p>
-            <div class="g-track"><span class="g-bar is-mission" style="--from:3;--to:4" data-reveal></span><span class="sr">2025</span></div>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong><a class="g-link" href="dossiers/g2e.html">G2E Ingénierie</a></strong><span>Assistant ingénieur d'affaires</span></p>
-            <div class="g-track"><span class="g-bar is-mission" style="--from:4;--to:5" data-reveal></span><span class="sr">2026</span></div>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong>Bourse UMN</strong><span>Passeport nucléaire</span></p>
-            <div class="g-track"><span class="g-milestone" style="--at:4.5" data-reveal></span><span class="sr">2026</span></div>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong><a class="g-link" href="dossiers/advicems.html">AdviCEMS</a></strong><span>Fondateur, chef de projet et directeur technique</span></p>
-            <div class="g-track"><span class="g-bar is-projet" style="--from:4;--to:6" data-reveal></span><span class="sr">2026 à 2027</span></div>
-          </div>
-          <div class="g-row" role="listitem">
-            <p class="g-label"><strong><a class="g-link" href="dossiers/cea-lmj.html">CEA/CESTA, Laser Mégajoule</a></strong><span>Stage de fin d'études, prévu</span></p>
-            <div class="g-track"><span class="g-bar is-prevu" style="--from:5;--to:6" data-reveal></span><span class="sr">2027</span></div>
-          </div>
+    <!-- MUR DE PROJETS ===================================================== -->
+    <section class="stage" id="projets" aria-label="Projets">
+      <div class="pin">
+        <div class="wall">
+          <div class="wrow"><a class="p" href="dossiers/cea-lmj.html" data-cursor="Voir le projet →"><div class="im"><img src="images/lmj/chambre.webp" srcset="images/lmj/chambre-800.webp 800w, images/lmj/chambre.webp 1600w" sizes="(max-width: 760px) 84vw, 30vw" width="1600" height="833" alt="L'intérieur de la chambre d'expériences du Laser Mégajoule" loading="lazy" decoding="async"></div><div class="cap mono"><span><i>01</i><b>Laser Mégajoule</b></span><span>2027</span></div></a><a class="p" href="dossiers/advicems.html" data-cursor="Voir le projet →"><div class="im"><img src="images/advicems/eigsi-facade.webp" srcset="images/advicems/eigsi-facade-800.webp 800w, images/advicems/eigsi-facade.webp 1400w" sizes="(max-width: 760px) 84vw, 30vw" width="1400" height="933" alt="La façade de l'EIGSI, site d'étude d'AdviCEMS" loading="lazy" decoding="async"></div><div class="cap mono"><span><i>02</i><b>AdviCEMS</b></span><span>2026</span></div></a><a class="p" href="dossiers/g2e.html" data-cursor="Voir le projet →"><div class="im"><img src="images/g2e/roseraie-variante-composite.webp" width="692" height="520" alt="La résidence La Roseraie au coucher du soleil" loading="lazy" decoding="async"></div><div class="cap mono"><span><i>03</i><b>G2E Ingénierie</b></span><span>2026</span></div></a></div>
+          <div class="wrow"><a class="p" href="dossiers/enedis.html" data-cursor="Voir le projet →"><div class="im"><img src="images/enedis/disjoncteur-htb.webp" width="717" height="956" alt="Disjoncteurs haute tension d'un poste source" loading="lazy" decoding="async"></div><div class="cap mono"><span><i>04</i><b>Enedis</b></span><span>2025</span></div></a><a class="p" href="dossiers/formula-student.html" data-cursor="Voir le projet →"><div class="im"><img src="images/formula-student/piste.webp" srcset="images/formula-student/piste-800.webp 800w, images/formula-student/piste.webp 1500w" sizes="(max-width: 760px) 84vw, 30vw" width="1500" height="1000" alt="La monoplace de l'écurie sur la piste de Silverstone" loading="lazy" decoding="async"></div><div class="cap mono"><span><i>05</i><b>Formula Student</b></span><span>2025</span></div></a><a class="p" href="dossiers/ce-site.html" data-cursor="Voir le projet →"><div class="im"><img src="images/ce-site/code.webp" width="1200" height="800" alt="Le code de ce portfolio dans l'éditeur VSCode" loading="lazy" decoding="async"></div><div class="cap mono"><span><i>06</i><b>Ce portfolio</b></span><span>2026</span></div></a></div>
         </div>
       </div>
-
-      <!-- En dehors de l'école : une ligne par activité -->
-      <div class="pf-sub">
-        <h3>Ce qui m'alimente</h3>
-        <p>En dehors de l'école, et la suite.</p>
-      </div>
-      <div class="pf-lines">
-        <span class="pf-bus" aria-hidden="true"><span class="pf-bus-live"></span><span class="pf-head"></span></span>
-        <ol>
-          <li class="pf-feeder">
-            <div class="pf-row">
-              <span class="pf-sym" aria-hidden="true"><i class="pf-wire"></i><i class="pf-gap"></i><i class="pf-blade"></i><i class="pf-lamp"></i></span>
-              <span class="pf-date">Sport</span>
-              <span class="pf-name">Escrime</span>
-              <span class="pf-text"><b data-pf-count="10">10</b> ans en compétition, et arbitre départemental.</span>
-            </div>
-          </li>
-          <li class="pf-feeder">
-            <div class="pf-row">
-              <span class="pf-sym" aria-hidden="true"><i class="pf-wire"></i><i class="pf-gap"></i><i class="pf-blade"></i><i class="pf-lamp"></i></span>
-              <span class="pf-date">Scène</span>
-              <span class="pf-name">Musique</span>
-              <span class="pf-text">Guitariste, bassiste et responsable de Larsen, le groupe de l'EIGSI.</span>
-            </div>
-          </li>
-          <li class="pf-feeder">
-            <div class="pf-row">
-              <span class="pf-sym" aria-hidden="true"><i class="pf-wire"></i><i class="pf-gap"></i><i class="pf-blade"></i><i class="pf-lamp"></i></span>
-              <span class="pf-date">Écriture</span>
-              <span class="pf-name">Littérature</span>
-              <span class="pf-text"><b>4ᵉ</b> mondial et <b>2ᵉ</b> français au concours de poésie de l'UNESCO «&#160;Des mots pour notre terre&#160;».</span>
-            </div>
-          </li>
-          <li class="pf-feeder">
-            <div class="pf-row">
-              <span class="pf-sym" aria-hidden="true"><i class="pf-wire"></i><i class="pf-gap"></i><i class="pf-blade"></i><i class="pf-lamp"></i></span>
-              <span class="pf-date">École</span>
-              <span class="pf-name">Vie associative</span>
-              <span class="pf-text">Service Event et Intégration au BDE.</span>
-            </div>
-          </li>
-          <li class="pf-feeder pf-feeder--open">
-            <a class="pf-row" href="#contact">
-              <span class="pf-sym" aria-hidden="true"><i class="pf-wire"></i><i class="pf-gap"></i><i class="pf-blade"></i><i class="pf-lamp"></i></span>
-              <span class="pf-date">Après le stage</span>
-              <span class="pf-name">Prochain poste<span class="pf-kind">À raccorder</span></span>
-              <span class="pf-text">Un CDI, un mastère spécialisé (Ponts, Mines) ou créer mon entreprise. Ce départ reste ouvert.</span>
-              <span class="pf-go">Me contacter</span>
-            </a>
-          </li>
-        </ol>
-      </div>
     </section>
-    <!-- ============================================================ FIN DU PROFIL -->
 
-    <!-- ============================================================ CONTACT -->
-    <section class="planche contact" id="contact" data-label="Contact">
-      <header class="planche-head">
-        <span class="planche-num" aria-hidden="true">04</span>
-        <h2 class="planche-title">Contact</h2>
-      </header>
+    <div class="band mono" aria-hidden="true"><div><span>46°09′N 1°09′W — La Rochelle</span><b>/</b><span>176 faisceaux laser</span><b>/</b><span>B → A sur 50 logements</span><b>/</b><span>73 postes sources</span><b>/</b><span>229 kg CO₂e</span><b>/</b><span>5 élèves-ingénieurs recrutés</span><b>/</b><span>44°38′N 0°47′W — Le Barp</span><b>/</b><span>46°09′N 1°09′W — La Rochelle</span><b>/</b><span>176 faisceaux laser</span><b>/</b><span>B → A sur 50 logements</span><b>/</b><span>73 postes sources</span><b>/</b><span>229 kg CO₂e</span><b>/</b><span>5 élèves-ingénieurs recrutés</span><b>/</b><span>44°38′N 0°47′W — Le Barp</span><b>/</b></div></div>
 
-      <p class="contact-lead">Un poste, un projet, une question sur un dossier&#160;: écrivez-moi ou appelez-moi.</p>
+    <!-- SAVOIR-FAIRE ======================================================= -->
+    <section class="sk wrap" aria-labelledby="t-sk">
+      <div class="head"><h2 id="t-sk">Savoir-faire</h2><span class="mono">05 domaines</span></div>
+      <div class="rows"><div><span class="mono">01</span><span class="d">Modélisation énergétique</span><span class="t mono">G2E · AdviCEMS</span></div><div><span class="mono">02</span><span class="d">Terrain et données</span><span class="t mono">Enedis · G2E</span></div><div><span class="mono">03</span><span class="d">Bilan carbone</span><span class="t mono">Formula Student</span></div><div><span class="mono">04</span><span class="d">Pilotage de projet</span><span class="t mono">AdviCEMS · CEA</span></div><div><span class="mono">05</span><span class="d">Pièces techniques et chiffrage</span><span class="t mono">G2E</span></div></div>
+    </section>
 
-      <a class="contact-mail" href="mailto:theo.faget.27@edu.eigsi.org">
-        <span>theo.faget.27</span><span>@edu.eigsi.org</span>
-      </a>
-      <br>
-      <a class="contact-tel" href="tel:+33768274101">07 68 27 41 01</a>
+    <!-- LOGICIELS ========================================================== -->
+    <section class="wh wrap" aria-labelledby="t-wh">
+      <div class="head"><h2 id="t-wh">Logiciels</h2><span class="mono">14 outils</span></div>
+      <div class="cats mono" id="cats"><button type="button" data-c="all" class="on">Tous</button><button type="button" data-c="sim">Simulation</button><button type="button" data-c="cao">Conception</button><button type="button" data-c="data">Données</button><button type="button" data-c="pil">Pilotage</button></div>
+      <p class="idx" id="idx"><span class="tl" tabindex="0" data-c="sim" data-u="Simulation thermique dynamique" data-w="AdviCEMS">EnergyPlus<sup>01</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="sim" data-u="Modèle énergétique du bâtiment de l'EIGSI" data-w="AdviCEMS">OpenStudio<sup>02</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="sim" data-u="DPE v5 et scénarios de travaux" data-w="G2E Ingénierie">Perrenoud<sup>03</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="data" data-u="Scripts et analyse de données" data-w="G2E · École">Python<sup>04</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="sim" data-u="Calcul scientifique" data-w="École">Matlab<sup>05</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="cao" data-u="Plans, façades et coupes" data-w="G2E · AdviCEMS">AutoCAD<sup>06</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="cao" data-u="Schémas unifilaires de postes sources" data-w="Enedis">draw.io<sup>07</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="cao" data-u="Schémas électroniques" data-w="École">Eagle<sup>08</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="data" data-u="Suivi, chiffrage, tableaux de bord" data-w="Enedis · G2E">Excel<sup>09</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="data" data-u="Traitement automatique des factures" data-w="G2E Ingénierie">Power Automate<sup>10</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="data" data-u="GMAO des postes sources" data-w="Enedis">Maximo<sup>11</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="data" data-u="Bases de données" data-w="École">SQL<sup>12</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="pil" data-u="Planning de l'équipe" data-w="AdviCEMS">GanttProject<sup>13</sup></span> <span class="sl" aria-hidden="true">/</span> <span class="tl" tabindex="0" data-c="pil" data-u="Suivi des tâches" data-w="AdviCEMS">Airtable<sup>14</sup></span></p>
+      <div class="ro mono" aria-live="polite"><span class="u" id="ru">Survolez un logiciel</span><span class="w" id="rw"></span></div>
+    </section>
 
-      <div class="contact-actions">
-        <button class="btn btn--fill" type="button" data-copy="theo.faget.27@edu.eigsi.org">Copier l'adresse</button>
-        <a class="btn" href="cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">Télécharger le CV</a>
-        <a class="btn" href="https://www.linkedin.com/in/theofaget" target="_blank" rel="noopener">LinkedIn</a>
+    <!-- CONTACT ============================================================ -->
+    <section class="ct" id="contact" aria-labelledby="t-ct">
+      <h2 class="rv" id="t-ct">Parlons-<br><em>en.</em></h2>
+      <div class="row rv">
+        <a class="m" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a>
+        <div class="l mono"><a href="https://www.linkedin.com/in/theofaget" rel="me noopener" target="_blank">LinkedIn ↗</a><a href="cv/CV-Theo-Faget.pdf" download>CV ↓</a><a href="tel:+33768274101">07 68 27 41 01</a></div>
       </div>
-      <p class="copy-status" role="status" aria-live="polite"></p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <dl class="cartouche">
-      <div><dt>Auteur</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
-      <div><dt>E-mail</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a></dd></div>
-      <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
-      <div><dt>Ce site</dt><dd><a class="link" href="dossiers/ce-site.html">Comment il est fait</a></dd></div>
-    </dl>
+  <div class="sign" aria-hidden="true" data-t="Théo Faget"></div>
+  <footer class="mono">
+    <span>© 2026 Théo Faget</span>
+    <span>Photos du Laser Mégajoule © CEA</span>
+    <span>46°09′N 1°09′W</span>
   </footer>
-
-  <div class="cursor" aria-hidden="true"></div>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/profil.js" defer></script>
+  <div class="xh" id="xh" aria-hidden="true"><i class="h"></i><i class="v"></i><i class="c"></i><span class="t"></span></div>
 </body>
 </html>
