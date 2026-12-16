@@ -5,6 +5,7 @@
    Sommaire : 1 Réglages  2 Base  3 En-tête  4 Nom  5 Profil  6 Mur
               7 Bandeau  8 Savoir-faire  9 Logiciels  10 Contact et pied
               11 Pages projet  12 Curseur  13 Apparitions
+              14 Pages projet détaillées  15 Le tir du Laser Mégajoule
    ========================================================================== */
 
 /* 1. RÉGLAGES -------------------------------------------------------------- */
@@ -248,3 +249,192 @@ figcaption.mono { margin-top: 12px; }
 .rv { opacity: 0; transform: translateY(22px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+/* 14. PAGES PROJET DÉTAILLÉES ---------------------------------------------- */
+/* L'essentiel : contexte, rôle, résultat */
+.brief { padding-block: 14vh 4vh; }
+.bl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); }
+.bl > div { padding-top: 16px; border-top: 1px solid var(--line); }
+.bl dt { color: var(--y); margin-bottom: 14px; }
+.bl dd { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.42; }
+.livr { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+.livr li { border: 1px solid var(--ink-3); border-radius: 999px; padding: 7px 14px; color: var(--ink); }
+@media (max-width: 860px) { .bl { grid-template-columns: 1fr; } }
+
+/* Ce que j'ai fait : une étape par bloc, image et texte en alternance */
+.acts { padding-block: 10vh 6vh; }
+.act { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px clamp(14px, 1.6vw, 24px); align-items: center; padding: 7vh 0; border-top: 1px solid var(--line); }
+.act figure { grid-column: 1 / span 6; justify-self: start; }
+.act .tx { grid-column: 8 / span 5; }
+.act:nth-child(even) figure { grid-column: 7 / span 6; grid-row: 1; justify-self: end; }
+.act:nth-child(even) .tx { grid-column: 1 / span 5; grid-row: 1; }
+.act.txt .tx { grid-column: 4 / span 8; }
+.act .im { width: fit-content; max-width: 100%; border-radius: var(--r); overflow: hidden; background: #111; }
+.act .im img { width: auto; max-width: 100%; max-height: 72vh; }
+.act .white .im, .act figure.white .im { background: #fff; padding: clamp(10px, 1.6vw, 22px); }
+.act .n { display: block; color: var(--y); margin-bottom: 18px; }
+.act h3 { font-weight: 600; font-stretch: 112%; font-size: clamp(26px, 3vw, 44px); line-height: 1.02; letter-spacing: -.03em; }
+.act p { margin-top: 18px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; color: var(--ink-2); max-width: 44ch; }
+.act.txt p { max-width: 60ch; }
+.act .tools-line { margin-top: 22px; }
+@media (max-width: 760px) {
+  .act { padding: 5vh 0; }
+  .act figure, .act .tx, .act:nth-child(even) figure, .act:nth-child(even) .tx, .act.txt .tx { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+  .act .im img { max-height: 60vh; }
+}
+
+/* À retenir */
+.take { padding-block: 10vh 16vh; }
+.take .mono { display: block; margin-bottom: 22px; color: var(--y); }
+.take .st { max-width: 26ch; }
+
+/* AdviCEMS : le pivot, avant et après */
+.pivot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 14px; width: min(640px, 100%); }
+.pivot > div { border: 1px solid var(--ink-3); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.pivot > div:last-child { border-color: var(--y); }
+.pivot strong { font-weight: 500; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.2; letter-spacing: -.01em; }
+.pivot > div:last-child .mono { color: var(--y); }
+.pivot i { align-self: center; font-style: normal; color: var(--y); font-size: 26px; }
+@media (max-width: 560px) { .pivot { grid-template-columns: 1fr; } .pivot i { transform: rotate(90deg); justify-self: center; } }
+
+/* G2E : l'étiquette énergie, de B à A */
+.dpe { width: min(560px, 100%); }
+.dpe ol { display: grid; gap: 6px; }
+.dpe li { display: flex; align-items: center; gap: 16px; }
+.dpe li span { width: var(--w); height: 34px; display: flex; align-items: center; padding-left: 12px; border-radius: 0 999px 999px 0; background: var(--ink-3); color: var(--ink-2); font-weight: 700; font-stretch: 120%; font-size: 17px; transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease); }
+.dpe.in li span { transform: none; }
+.dpe li:nth-child(2) span { transition-delay: .06s; } .dpe li:nth-child(3) span { transition-delay: .12s; } .dpe li:nth-child(4) span { transition-delay: .18s; }
+.dpe li:nth-child(5) span { transition-delay: .24s; } .dpe li:nth-child(6) span { transition-delay: .3s; } .dpe li:nth-child(7) span { transition-delay: .36s; }
+.dpe li.now span { background: var(--ink); color: #000; }
+.dpe li.after span { background: var(--y); color: #000; }
+.dpe li em { font-style: normal; text-transform: none; }
+.dpe li.after em { color: var(--y); }
+.dpe li.now em { color: var(--ink); }
+
+/* Enedis : 73 postes sources, un carré par poste */
+.tally { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; width: min(560px, 100%); }
+.tally i { aspect-ratio: 1; background: var(--ink-3); border-radius: 2px; transition: background-color .5s var(--ease); transition-delay: calc(var(--k) * 14ms); }
+.tally.in i { background: var(--y); }
+
+/* Laser Mégajoule : ce que j'y apporte */
+.proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.proofs a { display: block; padding-top: 18px; border-top: 1px solid var(--line); transition: border-color .4s var(--ease); }
+.proofs strong { display: block; font-weight: 600; font-stretch: 112%; font-size: clamp(22px, 2vw, 30px); letter-spacing: -.02em; transition: color .4s; }
+.proofs span { display: block; margin-top: 12px; color: var(--ink-2); line-height: 1.45; }
+.proofs a:hover { border-color: var(--y); }
+.proofs a:hover strong { color: var(--y); }
+@media (max-width: 860px) { .proofs { grid-template-columns: 1fr; } }
+.sec { padding-block: 10vh 4vh; }
+.note { margin-top: 3vh; }
+.note a { color: var(--ink); border-bottom: 1px solid var(--ink-3); }
+.note a:hover { color: var(--y); border-color: var(--y); }
+
+/* Ce portfolio : qui a fait quoi */
+.ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 48px); margin-top: 8vh; }
+.ledger > div { padding-top: 16px; border-top: 1px solid var(--line); }
+.ledger h3 { color: var(--y); margin-bottom: 16px; }
+.ledger li { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.3; letter-spacing: -.01em; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ia-note { margin-top: 6vh; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
+@media (max-width: 760px) { .ledger { grid-template-columns: 1fr; } }
+
+/* AdviCEMS : le logo */
+.logo { margin-top: 48px; width: min(460px, 100%); }
+.logo .im { background: #fff; border-radius: var(--r); padding: 18px 22px; }
+
+/* Ce portfolio : couleurs, polices, bouton */
+.sw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(560px, 100%); }
+.sw li { aspect-ratio: 3 / 4; border-radius: var(--r); background: var(--c); color: var(--t, #000); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; font-weight: 600; border: 1px solid var(--line); }
+.sw li span { font-family: var(--m); font-size: 11px; font-weight: 400; margin-top: 4px; }
+.spec { width: min(560px, 100%); display: grid; gap: 22px; }
+.spec p { border-top: 1px solid var(--line); padding-top: 12px; line-height: 1; }
+.spec small { display: block; margin-bottom: 10px; }
+.spec .a { font-weight: 750; font-stretch: 125%; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.035em; text-transform: uppercase; }
+.spec .b { font-weight: 500; font-stretch: 75%; font-size: clamp(32px, 4vw, 56px); letter-spacing: -.02em; }
+.spec .c { font-family: var(--m); font-size: clamp(16px, 1.6vw, 22px); text-transform: uppercase; color: var(--y); }
+.btn { display: inline-block; margin-top: 26px; padding: 12px 20px; border: 1px solid var(--y); border-radius: 999px; color: var(--y); transition: background-color .3s, color .3s; }
+.btn:hover { background: var(--y); color: #000; }
+
+/* 15. LE TIR DU LASER MÉGAJOULE -------------------------------------------- */
+/* Dessiné au défilement par assets/js/laser.js. Sans JavaScript : la liste des six étapes.
+   .laser-on (ajoutée par laser.js) : la scène reste à l'écran le temps du tir.
+   .laser-still (moins de mouvement) : une image fixe au-dessus de la liste. */
+.laser-run { position: relative; margin-top: 12vh; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.laser-stage {
+  position: relative; background-color: #000;
+  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 48px 48px; padding: 10vh var(--pad);
+}
+.laser-canvas { display: none; width: 100%; height: 100%; }
+.laser-read, .laser-rail, .laser-skip { display: none; }
+.laser-head { max-width: 1360px; margin: 0 auto 6vh; }
+.laser-head p { margin-top: 14px; color: var(--ink-2); max-width: 46ch; }
+
+/* Liste des étapes, lisible telle quelle sans animation */
+.laser-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 40px 24px; max-width: 1360px; margin: 0 auto; }
+.laser-step { border-top: 1px solid var(--line); padding-top: 16px; }
+.laser-step-fig .im { border-radius: 12px; overflow: hidden; background: #111; }
+.laser-step-fig img { width: 100%; aspect-ratio: 453 / 275; object-fit: cover; }
+.laser-step-fig figcaption { margin-top: 8px; font-size: 11px; }
+.laser-step-text { margin-top: 14px; }
+.laser-step-n { color: var(--y); }
+.laser-step h2 { margin-top: 8px; font-weight: 700; font-stretch: 120%; font-size: clamp(24px, 2.4vw, 36px); line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+.laser-step p { margin-top: 10px; color: var(--ink-2); line-height: 1.45; }
+.laser-note { margin: 6vh auto 0; max-width: 1360px; }
+
+/* Scène animée */
+.laser-on { height: 640vh; height: 640svh; }
+.laser-on .laser-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+.laser-on .laser-canvas { display: block; position: absolute; inset: 0; }
+.laser-on .laser-head, .laser-on .laser-note { display: none; }
+.laser-on .laser-steps { position: absolute; z-index: 2; left: var(--pad); bottom: clamp(28px, 6svh, 64px); width: min(44rem, 46vw); grid-template-columns: minmax(0, 1fr); margin: 0; }
+.laser-on .laser-step {
+  grid-area: 1 / 1; align-self: end; display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); column-gap: 18px; align-items: start;
+  padding: 16px; border: 1px solid var(--line); border-top: 2px solid var(--y); border-radius: 0 0 14px 14px; background: rgba(0, 0, 0, .82);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(16px); visibility: hidden;
+  transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+}
+.laser-on .laser-step.is-on { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.laser-on .laser-step-text { margin-top: 0; }
+.laser-on .laser-step p { font-size: 16px; line-height: 1.4; }
+
+.laser-on .laser-read { display: block; position: absolute; z-index: 2; right: var(--pad); bottom: clamp(28px, 6svh, 64px); text-align: right; text-shadow: 0 0 24px #000; }
+.laser-read-v { display: flex; align-items: baseline; justify-content: flex-end; gap: .15em; font-weight: 750; font-stretch: 125%; font-size: clamp(52px, 8vw, 140px); line-height: .85; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.laser-read-v small { font-family: var(--m); font-weight: 400; font-stretch: 100%; font-size: .22em; letter-spacing: 0; color: var(--y); text-transform: none; }
+.laser-read-l { margin-top: 12px; }
+
+.laser-on .laser-rail { display: flex; position: absolute; z-index: 2; left: var(--pad); top: 84px; gap: 4px; }
+.laser-rail i { display: block; width: clamp(24px, 3vw, 48px); height: 3px; border-radius: 2px; background: var(--ink-3); transition: background-color .3s var(--ease); }
+.laser-rail i.is-on { background: var(--y); }
+.laser-on .laser-skip { display: inline-block; position: absolute; z-index: 2; right: var(--pad); top: 76px; transition: color .3s; }
+.laser-skip:hover { color: var(--y); }
+
+.laser-still .laser-canvas { display: block; height: 62vh; max-width: 1360px; margin: 0 auto 6vh; }
+
+@media (max-width: 1099px) {
+  .laser-on .laser-steps { width: min(27rem, 60vw); }
+  .laser-on .laser-step { grid-template-columns: minmax(0, 1fr); }
+  .laser-on .laser-step-fig img { aspect-ratio: 3 / 1; }
+  .laser-on .laser-step-text { margin-top: 12px; }
+}
+@media (max-width: 700px) {
+  .laser-on { height: 540vh; height: 540svh; }
+  .laser-on .laser-steps { left: 12px; right: 12px; width: auto; bottom: 16px; }
+  .laser-on .laser-step { padding: 12px; }
+  .laser-on .laser-step-fig img { aspect-ratio: 4 / 1; }
+  .laser-on .laser-step-fig figcaption { display: none; }
+  .laser-on .laser-step h2 { font-size: 22px; }
+  .laser-on .laser-step p { font-size: 15px; line-height: 1.35; margin-top: 6px; }
+  .laser-on .laser-read { right: auto; left: var(--pad); bottom: auto; top: 104px; text-align: left; }
+  .laser-read-v { justify-content: flex-start; font-size: 44px; }
+  .laser-read-l { margin-top: 6px; font-size: 11px; }
+  .laser-on .laser-rail { top: 70px; }
+  .laser-on .laser-skip { top: 64px; }
+}
+@media print {
+  .laser-on { height: auto; }
+  .laser-on .laser-stage { position: static; height: auto; }
+  .laser-canvas, .laser-read, .laser-rail, .laser-skip { display: none !important; }
+  .laser-on .laser-steps { position: static; width: auto; }
+  .laser-on .laser-step { opacity: 1; transform: none; visibility: visible; grid-area: auto; }
+}

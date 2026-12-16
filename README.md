@@ -10,6 +10,7 @@ dossiers/             Une page par projet (cea-lmj, advicems, g2e, enedis, formu
 assets/css/style.css  Tout le style. Couleurs, polices et arrondis en haut du fichier (section 1)
 assets/js/main.js     Les animations (mur, nom, curseur, logiciels…), commentées bloc par bloc
 assets/js/lenis.min.js  Défilement fluide (bibliothèque Lenis, licence MIT)
+assets/js/laser.js    Le tir du Laser Mégajoule dessiné au défilement (page cea-lmj), styles en section 15 de style.css
 assets/fonts/         Archivo et IBM Plex Mono (licence SIL OFL)
 images/               Photos en WebP, rangées par projet
 docs/                 Pour ton compte rendu PDF Formula Student

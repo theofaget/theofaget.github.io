@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laser Mégajoule — Théo Faget</title>
-  <meta name="description" content="Stage de fin d'études au CEA/CESTA à partir de février 2027 : piloter un projet technique sur l'installation Laser Mégajoule.">
+  <meta name="description" content="Le tir du Laser Mégajoule dessiné au défilement, et mon stage de fin d'études au CEA/CESTA à partir de février 2027 : gestion de projet technique et encadrement d'un stagiaire.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://theofaget.github.io/dossiers/cea-lmj.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Laser Mégajoule — Théo Faget">
-  <meta property="og:description" content="Stage de fin d'études au CEA/CESTA à partir de février 2027 : piloter un projet technique sur l'installation Laser Mégajoule.">
+  <meta property="og:description" content="Le tir du Laser Mégajoule dessiné au défilement, et mon stage de fin d'études au CEA/CESTA à partir de février 2027 : gestion de projet technique et encadrement d'un stagiaire.">
   <meta property="og:image" content="https://theofaget.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/lenis.min.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/laser.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -33,29 +34,89 @@
       <a class="back mono" href="../index.html#projets">← Index des projets</a>
       <span class="num mono">01 / 06 — 2027</span>
       <h1 class="rv">Laser Mégajoule</h1>
-      <p class="lead rv">Je pilote un projet technique sur l'installation Laser Mégajoule, au CEA/CESTA.</p>
-      <dl class="meta rv"><div><dt class="mono">Type</dt><dd>Stage de fin d'études</dd></div><div><dt class="mono">Période</dt><dd>Février 2027, 6 mois</dd></div><div><dt class="mono">Lieu</dt><dd>CEA/CESTA, Le Barp (33)</dd></div><div><dt class="mono">Rôle</dt><dd>Gestion de projet technique</dd></div></dl>
+      <p class="lead rv">Mon stage de fin d'études au CEA/CESTA. D'abord, ce que fait cette installation : un tir, du premier nanojoule jusqu'à la cible.</p>
+      <dl class="meta rv"><div><dt class="mono">Stage</dt><dd>Prévu</dd></div><div><dt class="mono">Période</dt><dd>À partir du 1<sup>er</sup> février 2027, environ 6 mois</dd></div><div><dt class="mono">Lieu</dt><dd>CEA/CESTA, Le Barp (33)</dd></div><div><dt class="mono">Mon rôle</dt><dd>Gestion de projet technique</dd></div></dl>
+      <a class="back mono" href="#stage" style="margin:5vh 0 0">Aller directement au stage ↓</a>
     </header>
 
-    <figure class="cover wrap rv" style="max-width: min(1360px, 2288px)">
+    <figure class="cover wrap rv" style="max-width: min(1360px, 2080px)">
       <div class="im"><img src="../images/lmj/chambre.webp" srcset="../images/lmj/chambre-800.webp 800w, ../images/lmj/chambre.webp 1600w" sizes="100vw" width="1600" height="833" alt="L'intérieur de la chambre d'expériences du Laser Mégajoule" fetchpriority="high" decoding="async"></div>
       <figcaption class="mono">Chambre d'expériences du Laser Mégajoule. © CEA</figcaption>
     </figure>
 
-    <section class="done wrap" aria-labelledby="t-done">
-      <div class="head"><h2 id="t-done">Ce que je vais faire</h2><span class="mono">04 points</span></div>
-      <div class="rows"><div class="rv"><span class="mono">01</span><span class="d">Piloter le projet de bout en bout</span><span class="t mono">Besoins → mise en œuvre</span></div><div class="rv"><span class="mono">02</span><span class="d">Choisir la technologie et la tester dans le hall</span><span class="t mono">Conception, essais</span></div><div class="rv"><span class="mono">03</span><span class="d">Encadrer un stagiaire</span><span class="t mono">Management</span></div><div class="rv"><span class="mono">04</span><span class="d">Livrer une étude complète, prête à être mise en œuvre</span><span class="t mono">Restitution</span></div></div>
-      <p class="tools-line mono rv">Outils — <b>GanttProject · Excel · Gestion de projet</b></p>
-      <div class="figs" style="--n:3"><div class="rv"><strong>176</strong><span class="mono">Faisceaux laser</span></div><div class="rv"><strong>10<small>m</small></strong><span class="mono">Diamètre de la chambre</span></div><div class="rv"><strong>6<small>mois</small></strong><span class="mono">De stage</span></div></div>
-      <p class="mono rv" style="margin-top:4vh">La suite s'écrira pendant le stage.</p>
+    <!-- LE TIR : textes des six étapes ci-dessous. Le dessin est dans assets/js/laser.js, les styles dans assets/css/style.css (section 15). -->
+    <section class="laser-run" id="sequence" aria-label="Le tir du Laser Mégajoule, étape par étape">
+      <div class="laser-stage">
+        <div class="laser-head"><div class="head"><h2>Un tir, en six étapes</h2><span class="mono">Fig. 01</span></div></div>
+        <canvas class="laser-canvas" aria-hidden="true"></canvas>
+        <div class="laser-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <a class="laser-skip mono" href="#stage">Passer au stage ↓</a>
+        <div class="laser-read" aria-hidden="true">
+          <p class="laser-read-v"><span data-read-v>1</span><small data-read-u>nJ</small></p>
+          <p class="laser-read-l mono" data-read-l>Énergie du faisceau, infrarouge</p>
+        </div>
+        <ol class="laser-steps">
+          <li class="laser-step">
+            <figure class="laser-step-fig"><div class="im"><img src="../images/lmj/source.webp" alt="Baie électronique contenant une source laser" width="453" height="275" loading="lazy" decoding="async"></div><figcaption class="mono">Baie électronique contenant une source. © CEA</figcaption></figure>
+            <div class="laser-step-text"><span class="laser-step-n mono">1 sur 6</span><h2>La source</h2><p>Un faisceau infrarouge d'environ 1 nanojoule naît dans la source. Le préamplificateur règle sa forme et le porte à 0,5 joule.</p></div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><div class="im"><img src="../images/lmj/chaines.webp" alt="Chaînes amplificatrices dans un hall laser" width="453" height="275" loading="lazy" decoding="async"></div><figcaption class="mono">Chaînes amplificatrices dans un hall. © CEA</figcaption></figure>
+            <div class="laser-step-text"><span class="laser-step-n mono">2 sur 6</span><h2>L'amplification</h2><p>Sur une chaîne de 100 m, à travers deux amplificateurs et deux filtres spatiaux, il fait deux allers-retours et dépasse 15 000 joules.</p></div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><div class="im"><img src="../images/lmj/hall-laser.webp" alt="Un hall laser vu en surplomb" width="453" height="275" loading="lazy" decoding="async"></div><figcaption class="mono">Un hall laser. © CEA</figcaption></figure>
+            <div class="laser-step-text"><span class="laser-step-n mono">3 sur 6</span><h2>176 faisceaux</h2><p>L'installation est conçue pour 176 faisceaux, répartis en 22 lignes de 8. Une fois amplifié, chacun mesure 40 cm de côté.</p></div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><div class="im"><img src="../images/lmj/miroirs.webp" alt="Ensembles de miroirs de transport des faisceaux" width="453" height="275" loading="lazy" decoding="async"></div><figcaption class="mono">Ensembles de miroirs de transport. © CEA</figcaption></figure>
+            <div class="laser-step-text"><span class="laser-step-n mono">4 sur 6</span><h2>Le transport</h2><p>Des miroirs les acheminent par groupes de 4 jusqu'à la chambre d'expériences, une sphère de 10 m de diamètre.</p></div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><div class="im"><img src="../images/lmj/scf.webp" alt="Système de fin de chaîne dans son bâti de manutention" width="453" height="275" loading="lazy" decoding="async"></div><figcaption class="mono">Système de fin de chaîne dans son bâti. © CEA</figcaption></figure>
+            <div class="laser-step-text"><span class="laser-step-n mono">5 sur 6</span><h2>L'ultraviolet</h2><p>En fin de chaîne, chaque faisceau passe de l'infrarouge à l'ultraviolet, à 7 500 joules, puis il est focalisé sur la cible, à 8 m.</p></div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><div class="im"><img src="../images/lmj/cible.webp" alt="Trois diagnostics de mesure pointant sur une cible au centre de la chambre d'expériences" width="453" height="275" loading="lazy" decoding="async"></div><figcaption class="mono">3 diagnostics pointant sur une cible. © CEA</figcaption></figure>
+            <div class="laser-step-text"><span class="laser-step-n mono">6 sur 6</span><h2>L'impact</h2><p>Les faisceaux frappent la cible ensemble, à 0,04 milliardième de seconde près. En configuration complète, plus de 1 million de joules. Les diagnostics recueillent les données.</p></div>
+          </li>
+        </ol>
+        <p class="laser-note mono">Schéma de principe, échelle libre, couleurs conventionnelles.</p>
+      </div>
     </section>
 
-    <section class="wrap" aria-label="Photos">
-      <div class="gal">
-        <figure class="w-7 rv"><div class="im"><img src="../images/lmj/hall-laser.webp" width="453" height="275" alt="Un hall laser vu en surplomb" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Hall laser. © CEA</figcaption></figure><figure class="w-5 rv"><div class="im"><img src="../images/lmj/salle-commande.webp" width="453" height="275" alt="La salle de commande" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Salle de commande. © CEA</figcaption></figure><figure class="w-12 rv"><div class="im"><img src="../images/lmj/vue-aerienne.webp" srcset="../images/lmj/vue-aerienne-800.webp 800w, ../images/lmj/vue-aerienne.webp 1026w" sizes="(max-width: 760px) 100vw, 100vw" width="1026" height="684" alt="Vue aérienne du bâtiment du Laser Mégajoule" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Vue aérienne de l'installation. © CEA</figcaption></figure><figure class="w-6 rv"><div class="im"><img src="../images/lmj/cible.webp" width="453" height="275" alt="Diagnostics de mesure pointant sur la cible au centre de la chambre" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Le centre de la chambre. © CEA</figcaption></figure><figure class="w-6 rv"><div class="im"><img src="../images/lmj/miroirs.webp" width="453" height="275" alt="Miroirs de transport des faisceaux" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Miroirs de transport. © CEA</figcaption></figure>
+    <section class="brief wrap" id="stage" aria-labelledby="t-briefstage">
+      <div class="head"><h2 id="t-briefstage">Mon stage</h2><span class="mono">Contexte, rôle, résultat</span></div>
+      <dl class="bl"><div class="rv"><dt class="mono">Contexte</dt><dd>L'exploitation du Laser Mégajoule mobilise de nombreux équipements et intervenants, répartis dans des locaux étendus.</dd></div><div class="rv"><dt class="mono">Mon rôle</dt><dd>Je fais toute la gestion de projet technique et j'encadre un stagiaire, sur le maquettage d'un outil de localisation des intervenants.</dd></div><div class="rv"><dt class="mono">Résultat</dt><dd>À venir. L'objectif : une étude complète, essais compris, pour pouvoir engager la mise en œuvre sur des bases solides.</dd></div></dl>
+    </section>
+
+    <section class="done wrap" aria-labelledby="t-done" style="padding-block: 10vh 4vh">
+      <div class="head"><h2 id="t-done">Ce que je vais faire</h2><span class="mono">06 phases</span></div>
+      <div class="rows"><div class="rv"><span class="mono">01</span><span class="d">Gestion de projet</span><span class="t mono">Planification, jalons, risques, livrables</span></div><div class="rv"><span class="mono">02</span><span class="d">Phase préparatoire</span><span class="t mono">Synthèse de l'existant</span></div><div class="rv"><span class="mono">03</span><span class="d">Besoins et cahier des charges</span><span class="t mono">Cahier des charges fonctionnel</span></div><div class="rv"><span class="mono">04</span><span class="d">Choix technologique</span><span class="t mono">Étude comparative, recommandation</span></div><div class="rv"><span class="mono">05</span><span class="d">Conception et essais dans le hall</span><span class="t mono">Rapport d'essais, préparation</span></div><div class="rv"><span class="mono">06</span><span class="d">Restitution et passation</span><span class="t mono">Rapport, soutenance, passation</span></div></div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="t-apport">
+      <div class="head"><h2 id="t-apport">Ce que j'y apporte</h2><span class="mono">03 preuves</span></div>
+      <div class="proofs">
+        <a class="rv" href="advicems.html" data-cursor="Voir AdviCEMS →"><strong>Le pilotage</strong><span>Un projet que j'ai imaginé et que je dirige, avec 5 élèves-ingénieurs à encadrer.</span></a>
+        <a class="rv" href="enedis.html" data-cursor="Voir Enedis →"><strong>Le terrain</strong><span>Une base de maintenance confrontée aux installations de 73 postes sources.</span></a>
+        <a class="rv" href="../index.html#profil" data-cursor="Voir le profil →"><strong>Le nucléaire</strong><span>Lauréat de la bourse de l'Université des Métiers du Nucléaire, titulaire du Passeport nucléaire.</span></a>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="t-inst">
+      <div class="head"><h2 id="t-inst">L'installation</h2><span class="mono">Photos © CEA</span></div>
+      <div class="gal" style="padding-bottom: 4vh">
+        <figure class="w-12 rv"><div class="im"><img src="../images/lmj/vue-aerienne.webp" srcset="../images/lmj/vue-aerienne-800.webp 800w, ../images/lmj/vue-aerienne.webp 1026w" sizes="100vw" width="1026" height="684" alt="Vue aérienne du bâtiment du Laser Mégajoule" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Vue aérienne de l'installation. © CEA</figcaption></figure><figure class="w-6 rv"><div class="im"><img src="../images/lmj/salle-commande.webp" width="453" height="275" alt="La salle de commande, avec ses postes et son mur d'écrans" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Salle de commande. © CEA</figcaption></figure><figure class="w-6 rv"><div class="im"><img src="../images/lmj/stockage.webp" width="453" height="275" alt="Allée entre des bancs de stockage de l'énergie" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Bancs de stockage de l'énergie. © CEA</figcaption></figure><figure class="w-6 rv"><div class="im"><img src="../images/lmj/hall-miroirs.webp" width="453" height="275" alt="Miroirs de transport dans le hall d'expériences" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Miroirs de transport, hall d'expériences. © CEA</figcaption></figure><figure class="w-6 rv"><div class="im"><img src="../images/lmj/reference.webp" width="453" height="275" alt="Référence d'alignement au centre de la chambre d'expériences" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Référence d'alignement, au centre de la chambre. © CEA</figcaption></figure>
         <!-- EMPLACEMENT PHOTO : remplace ce bloc par une <figure> (voir README) -->
         <figure class="slot w-12" style="--ratio: 21 / 9"><div class="im mono">Emplacement photo : pendant le stage</div></figure>
       </div>
+      <p class="note mono">Photos © CEA. Chiffres : <a href="https://www-lmj.cea.fr/lmj-description.html" target="_blank" rel="noopener">description de l'installation par le CEA ↗</a>. Schéma du tir : principe, échelle libre, couleurs conventionnelles.</p>
+    </section>
+
+    <section class="take wrap" aria-label="À retenir">
+      <span class="mono rv">À retenir</span>
+      <p class="st rv">Piloter un projet technique dans une installation de cette taille, <em>c'est là que je veux commencer.</em></p>
     </section>
 
     <nav class="next" aria-label="Projet suivant">
