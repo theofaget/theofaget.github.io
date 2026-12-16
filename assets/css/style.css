@@ -57,7 +57,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* 4. NOM (accueil) --------------------------------------------------------- */
 .hero { position: relative; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad); }
-.hero h1 { font-weight: 750; font-stretch: 125%; font-size: clamp(46px, 19.5vw, 330px); line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
+.hero h1 { font-weight: 750; font-stretch: 125%; font-size: clamp(46px, min(19.5vw, 30vh), 330px); line-height: .86;   /* s'adapte aussi aux écrans bas */ letter-spacing: -.035em; text-transform: uppercase; }
 .hero h1 .w { display: block; overflow: hidden; padding: .16em 0 .04em; margin-top: -.16em; }
 .hero h1 .w > span { display: inline-block; transform: translateY(105%); animation: up 1.3s var(--ease) forwards; }
 .hero h1 .w + .w > span { animation-delay: .09s; }
