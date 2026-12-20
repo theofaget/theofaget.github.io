@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ce portfolio — Théo Faget</title>
   <meta name="description" content="Comment ce portfolio est construit : une direction artistique noir, blanc et jaune, une police variable, du code sans framework écrit avec Claude Code, publié sur GitHub Pages.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#E4E5E0">
   <link rel="canonical" href="https://theofaget.github.io/dossiers/ce-site.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ce portfolio — Théo Faget">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/lenis.min.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/ce-site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -42,12 +43,55 @@
       <figcaption class="mono">Le code du site dans VSCode</figcaption>
     </figure>
 
-    <section class="brief wrap" aria-labelledby="t-brief">
+    <section class="brief wrap encre" aria-labelledby="t-brief">
       <div class="head"><h2 id="t-brief">L'essentiel</h2><span class="mono">Contexte, rôle, résultat</span></div>
       <dl class="bl"><div class="rv"><dt class="mono">Contexte</dt><dd>Un seul endroit pour présenter mes stages, mes projets et mon parcours, sur ordinateur comme sur téléphone.</dd></div><div class="rv"><dt class="mono">Mon rôle</dt><dd>Conception et mise en ligne. La plupart des portfolios se ressemblent : il fallait une identité qui raconte un profil d'ingénieur sans le dire en slogan.</dd></div><div class="rv"><dt class="mono">Résultat</dt><dd>Un site statique, sans framework ni étape de compilation, hébergé gratuitement, qui évolue en ajoutant simplement une page.</dd></div></dl>
     </section>
 
-    <section class="sec wrap" id="ia" aria-labelledby="t-ia">
+    <!-- LA VUE ÉCLATÉE : le dessin est décoratif, la liste de droite dit la même chose et se pilote au clavier.
+         Styles : section 16 de assets/css/style.css. Script : assets/js/ce-site.js. -->
+    <section class="eclate wrap" data-eclate aria-labelledby="t-eclate">
+      <div class="head"><h2 id="t-eclate">Le site, en vue éclatée</h2><span class="mono">Fig. 02</span></div>
+      <p class="eclate-note rv">Quatre couches empilées, comme sur un plan d'assemblage. Écartez-les, ou choisissez-en une.</p>
+      <div class="eclate-body">
+        <div class="eclate-stage" aria-hidden="true">
+          <div class="eclate-scene">
+            <i class="eclate-axis" style="--sx: -1; --sy: -1"></i><i class="eclate-axis" style="--sx: 1; --sy: -1"></i>
+            <i class="eclate-axis" style="--sx: 1; --sy: 1"></i><i class="eclate-axis" style="--sx: -1; --sy: 1"></i>
+            <div class="eclate-plate eclate-plate--html" data-plate="1" style="--i: 0"><b class="eclate-tag">1</b><span>&lt;nav&gt;</span><span>&lt;main&gt;</span><span>&lt;section&gt;</span><span>&lt;footer&gt;</span></div>
+            <div class="eclate-plate eclate-plate--css" data-plate="2" style="--i: 1"><b class="eclate-tag">2</b>
+              <p class="eclate-type"><b>Aa</b><i>Aa</i></p>
+              <div class="eclate-chips"><span style="--c: #E4E5E0"></span><span style="--c: #101722"></span><span style="--c: #FFC20E"></span><span style="--c: #575E69"></span><span style="--c: #B7BAB3"></span></div>
+            </div>
+            <div class="eclate-plate eclate-plate--js" data-plate="3" style="--i: 2"><b class="eclate-tag">3</b>
+              <svg viewBox="0 0 160 100" preserveAspectRatio="none">
+                <line x1="0" y1="10" x2="80" y2="50"/><line x1="0" y1="30" x2="80" y2="50"/><line x1="0" y1="50" x2="80" y2="50"/><line x1="0" y1="70" x2="80" y2="50"/><line x1="0" y1="90" x2="80" y2="50"/>
+                <line x1="160" y1="10" x2="80" y2="50"/><line x1="160" y1="30" x2="80" y2="50"/><line x1="160" y1="50" x2="80" y2="50"/><line x1="160" y1="70" x2="80" y2="50"/><line x1="160" y1="90" x2="80" y2="50"/>
+                <line x1="40" y1="0" x2="80" y2="50"/><line x1="80" y1="0" x2="80" y2="50"/><line x1="120" y1="0" x2="80" y2="50"/>
+                <line x1="40" y1="100" x2="80" y2="50"/><line x1="80" y1="100" x2="80" y2="50"/><line x1="120" y1="100" x2="80" y2="50"/>
+                <rect x="78" y="48" width="4" height="4" fill="#FFC20E"/>
+              </svg>
+            </div>
+            <div class="eclate-plate eclate-plate--page" data-plate="4" style="--i: 3"><b class="eclate-tag">4</b><img src="../images/ce-site/accueil-v2.webp" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+        <div>
+          <div class="eclate-range mono">
+            <label for="eclate-x">Écartement</label>
+            <input id="eclate-x" type="range" min="0" max="100" step="1" value="70" data-eclate-range>
+            <span data-eclate-out aria-hidden="true">70 %</span>
+          </div>
+          <ul class="eclate-list" aria-label="Les quatre couches du site">
+            <li><button type="button" data-layer="4" aria-pressed="false"><b aria-hidden="true">4</b><strong>La page</strong><span>Ce que vous voyez : l'accueil et 6 pages projet.</span></button></li>
+            <li><button type="button" data-layer="3" aria-pressed="false"><b aria-hidden="true">3</b><strong>Le mouvement</strong><span>JavaScript : le tir du laser, le mur de projets, le curseur en croix. Coupé si vous préférez moins de mouvement.</span></button></li>
+            <li><button type="button" data-layer="2" aria-pressed="false"><b aria-hidden="true">2</b><strong>La forme</strong><span>CSS : 5 couleurs, 2 familles de caractères, 12 colonnes. Une valeur changée en haut de style.css change partout.</span></button></li>
+            <li><button type="button" data-layer="1" aria-pressed="false"><b aria-hidden="true">1</b><strong>La structure</strong><span>HTML sémantique, sans framework ni compilation : le contenu reste lisible si le reste ne charge pas.</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap encre" id="ia" aria-labelledby="t-ia" style="padding-block: 12vh">
       <div class="head"><h2 id="t-ia">Méthode de travail</h2><span class="mono">Avec une IA</span></div>
       <p class="st rv" style="max-width: 22ch">Construit avec une IA, <em>et je l'assume.</em></p>
       <p class="ia-note rv">J'ai construit ce site avec Claude Code, l'agent IA d'Anthropic, dans VSCode. Je n'ai pas écrit le code à la main : je décide, je relis, je corrige, et l'agent écrit.</p>
@@ -62,8 +106,8 @@
       <div class="head"><h2 id="t-acts">Ce que j'ai fait</h2><span class="mono">04 étapes</span></div>
       <div>
         <article class="act rv">
-          <figure><ul class="sw" aria-label="Les trois couleurs du site"><li style="--c:#000; --t:#F2F2F0">Noir<span>#000000</span></li><li style="--c:#F2F2F0">Blanc cassé<span>#F2F2F0</span></li><li style="--c:#FFD400">Jaune signal<span>#FFD400</span></li></ul></figure>
-          <div class="tx"><span class="n mono">01</span><h3>Un seul accent</h3><p>Noir, blanc cassé, et le jaune de signalisation industrielle comme seule couleur : celui des postes, des halls et des consignes.</p></div>
+          <figure><ul class="sw" aria-label="Les cinq couleurs du site"><li style="--c:#E4E5E0">Calque<span>#E4E5E0</span></li><li style="--c:#101722; --t:#E4E5E0">Encre<span>#101722</span></li><li style="--c:#FFC20E">Signal<span>#FFC20E</span></li><li style="--c:#575E69; --t:#fff">Graphite<span>#575E69</span></li><li style="--c:#B7BAB3">Trait<span>#B7BAB3</span></li></ul></figure>
+          <div class="tx"><span class="n mono">01</span><h3>Un seul accent</h3><p>Le jaune de signalisation industrielle, plutôt que le bleu « blueprint » attendu : celui des postes, des halls et des consignes. Autour, un papier calque et une encre bleu nuit.</p></div>
         </article>
         <article class="act rv">
           <figure><div class="spec" aria-hidden="true"><p class="a"><small class="mono">Archivo, largeur 125 %</small>73 postes</p><p class="b"><small class="mono">Archivo, largeur 75 %</small>du modèle au terrain</p><p class="c"><small class="mono">IBM Plex Mono</small>46°09′N 1°09′W</p></div></figure>
@@ -92,13 +136,13 @@
       <p class="st rv">Un portfolio d'ingénieur peut se construire <em>comme un dossier d'ingénierie.</em></p>
     </section>
 
-    <nav class="next" aria-label="Projet suivant">
+    <nav class="next encre" aria-label="Projet suivant">
       <a href="cea-lmj.html" data-cursor="Projet suivant →"><span class="mono">Projet suivant — 01</span><strong>Laser Mégajoule</strong></a>
     </nav>
   </main>
 
-  <div class="sign" aria-hidden="true" data-t="Théo Faget"></div>
-  <footer class="mono">
+  <div class="sign encre" aria-hidden="true" data-t="Théo Faget"></div>
+  <footer class="mono encre">
     <span>© 2026 Théo Faget</span>
     <span>Conçu par Théo Faget, développé avec Claude Code</span>
     <span>46°09′N 1°09′W</span>

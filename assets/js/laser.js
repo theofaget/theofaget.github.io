@@ -16,7 +16,7 @@
   var ctx = canvas.getContext('2d');
 
   var T = { src: [0, .12], chain: [.12, .34], split: [.34, .5], route: [.5, .66], uv: [.66, .8], shot: [.8, .92], after: [.92, 1] };
-  var IR = '255,74,42', UV = '167,139,255', SIGNAL = '255,212,0', PAPER = '242,242,240';   // SIGNAL = le jaune du site
+  var IR = '255,74,42', UV = '167,139,255', SIGNAL = '255,194,14', PAPER = '228,229,224';   // couleurs signal et calque du site
   var N = 176, SAMPLES = 20;
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -198,7 +198,7 @@
 
     // Sphère : elle se trace, puis masque les faisceaux qui passent derrière
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = 'rgba(0,0,0,' + (.92 * show) + ')';
+    ctx.fillStyle = 'rgba(16,23,34,' + (.92 * show) + ')';   // encre
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
     ctx.strokeStyle = rgba(PAPER, .85); ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ease(show)); ctx.stroke();
