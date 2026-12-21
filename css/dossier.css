@@ -1,0 +1,191 @@
+/* =====================================================================
+   DOSSIER — les pages projet
+   Toujours le même plan : couverture, l'essentiel, ce que j'ai fait,
+   projet suivant. Les éléments propres à une page sont en fin de fichier.
+   ===================================================================== */
+
+/* ------------------------------------------------------------ Couverture */
+.case-hero { padding-top: clamp(7.5rem, 13vw, 10rem); }
+.case-back { display: inline-flex; align-items: center; gap: .45em; margin-bottom: 2.2rem; font-size: .875rem; color: var(--ink-2); transition: color .3s; }
+.case-back:hover { color: var(--ink); }
+.case-title { margin-top: 1rem; font: 400 clamp(3.2rem, 9vw, 7.5rem)/.95 var(--f-serif); letter-spacing: -.035em; text-wrap: balance; }
+.case-lead { margin-top: 1.5rem; max-width: 40rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.55; color: var(--ink-2); }
+.case-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+
+.case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); column-gap: 2rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+.case-meta > div { padding: 1.1rem 0 0; }
+.case-meta dt { font: 600 .6875rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.case-meta dd { margin-top: .5rem; font-size: .975rem; }
+.case-logo { width: auto; height: 2.4rem; margin-top: .2rem; }
+
+.case-cover { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.case-cover .bw-media { aspect-ratio: 21 / 9; overflow: hidden; }
+.case-cover .bw-media > img { width: 100%; height: 100%; object-fit: cover; }
+.case-cover figcaption { margin-top: .8rem; font-size: .8125rem; color: var(--ink-2); }
+/* La fenêtre se redresse en arrivant, comme posée sur la table */
+.js .case-cover[data-reveal] { opacity: 1; transform: none; }
+.js .case-cover .bw { transform: perspective(1800px) rotateX(10deg) scale(.97); transform-origin: 50% 0; transition: transform 1.5s var(--ease); }
+.js .case-cover.is-shown .bw { transform: none; }
+
+/* Couverture en deux parties : photo et dessin */
+.bw-split { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 21 / 9; }
+.bw-split > img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.bw-panel { display: grid; align-content: center; gap: 1.2rem; padding: clamp(1.5rem, 4vw, 4rem); }
+.bw-panel p { font-size: .875rem; color: var(--ink-2); }
+
+/* ------------------------------------------------------------ L'essentiel */
+.brief { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
+.brief-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.brief-grid > div { padding-top: 1.2rem; border-top: 1px solid var(--ink); }
+.brief-grid dt { font: 600 .6875rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.brief-grid dd { margin-top: .9rem; font: 400 clamp(1.15rem, 1.55vw, 1.4rem)/1.42 var(--f-serif); }
+
+/* ------------------------------------------------------------ Sections */
+.case-section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
+.case-h2 { margin-bottom: clamp(2rem, 4vw, 3rem); font: 400 clamp(2rem, 4vw, 3.2rem)/1.05 var(--f-serif); letter-spacing: -.02em; }
+
+/* ------------------------------------------------------------ Ce que j'ai fait */
+.work { display: grid; gap: clamp(3.5rem, 7vw, 6rem); }
+.work-item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.work-item:nth-child(even) .work-fig { order: 2; }
+.work-media { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-soft); }
+.work-media > img { width: 100%; height: 100%; object-fit: cover; }
+.work-fig--drawing .work-media { padding: clamp(1rem, 3vw, 2.5rem); }
+.work-fig--drawing .work-media > img { object-fit: contain; }
+/* Schémas en HTML : le cadre grandit si le contenu est plus haut que 4:3 */
+.work-fig--spec .work-media { padding: clamp(1.5rem, 4vw, 3rem); overflow: visible; }
+/* Extrait d'un plan plus grand, en hauteur : affiché en entier, les bords coupés s'effacent */
+.work-fig--excerpt .work-media { aspect-ratio: auto; }
+.work-fig--excerpt .work-media > img {
+  width: auto; height: auto; max-width: 100%; max-height: 34rem;
+  --fade: linear-gradient(to right, #000 82%, #0000 97%), linear-gradient(#0000, #000 6%, #000 92%, #0000);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.work-fig figcaption { margin-top: .75rem; font-size: .8125rem; color: var(--ink-2); }
+.work-n { font: italic 400 1.35rem/1 var(--f-serif); color: var(--ink-2); }
+.work-text h3 { margin-top: .8rem; font: 400 clamp(1.7rem, 2.6vw, 2.3rem)/1.1 var(--f-serif); letter-spacing: -.015em; }
+.work-text p { margin-top: 1rem; max-width: 34rem; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-2); }
+.work-text .tags { margin-top: 1.4rem; }
+.work-text .tags li { color: var(--ink-2); }
+
+/* Grande image de fin */
+.plate { margin-top: clamp(4.5rem, 9vw, 7.5rem); }
+.plate .work-media { aspect-ratio: auto; padding: clamp(1rem, 3vw, 2.5rem); }
+.plate figcaption { margin-top: .75rem; font-size: .8125rem; color: var(--ink-2); }
+
+/* ------------------------------------------------------------ Projet suivant */
+.next {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
+  margin: clamp(5rem, 10vw, 8rem) 0 clamp(4rem, 8vw, 6rem);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-radius: 18px; background: var(--dark); color: #fff;
+  transition: transform .7s var(--ease), box-shadow .7s var(--ease);
+}
+.next:hover { transform: translateY(-4px); box-shadow: 0 30px 70px -30px rgba(0,0,0,.45); }
+.next .kicker { color: #A7A39D; }
+.next-title { margin-top: .9rem; font: 400 clamp(2.2rem, 5vw, 4rem)/1 var(--f-serif); letter-spacing: -.025em; }
+.next-go { display: inline-flex; gap: .5em; margin-top: 1.6rem; font-size: .9375rem; color: #C9C6C1; }
+.next-go span { transition: transform .4s var(--ease); }
+.next:hover .next-go span { transform: translateX(4px); }
+.next-img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); }
+.next-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.next:hover .next-img img { transform: scale(1.04); }
+
+/* ------------------------------------------------------------ Notes et crédits */
+.case-note { margin-top: 2rem; max-width: 46rem; font-size: .8125rem; color: var(--ink-2); }
+.case-note a { color: var(--ink); border-bottom: 1px solid var(--line); }
+
+/* =====================================================================
+   ÉLÉMENTS PROPRES À UNE PAGE
+   ===================================================================== */
+
+/* G2E : l'étiquette énergie, de B (actuel) à A (simulé) */
+.dpe { display: grid; gap: 6px; width: 100%; }
+.dpe li { display: flex; align-items: center; gap: .9rem; }
+.dpe span { flex: none; display: flex; align-items: center; width: var(--w); height: clamp(1.7rem, 3vw, 2.2rem); padding-left: .8rem; border-radius: 4px 999px 999px 4px; background: #ECEBE7; font: 600 .875rem/1 var(--f-sans); color: var(--ink-2); }
+.dpe em { font-style: normal; font-size: .8125rem; color: var(--ink-2); white-space: nowrap; }
+.dpe .is-now span { background: #8E8B86; color: #fff; }
+.dpe .is-after span { background: var(--ink); color: #fff; }
+.dpe .is-now em, .dpe .is-after em { color: var(--ink); font-weight: 500; }
+.js .dpe span { transform: scaleX(.2); transform-origin: left; transition: transform 1.2s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .is-shown .dpe span { transform: none; }
+
+/* Enedis : 73 carrés, un par poste source */
+.tally { display: grid; grid-template-columns: repeat(var(--cols, 15), minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 30rem; }
+.tally i { aspect-ratio: 1; border-radius: 3px; background: var(--ink); }
+.js .tally i { opacity: 0; transform: scale(.4); transition: opacity .5s, transform .7s var(--ease); transition-delay: calc(var(--k) * 14ms + .3s); }
+.js .is-shown .tally i { opacity: 1; transform: none; }
+
+/* AdviCEMS : le pivot */
+.pivot { display: grid; gap: 1rem; width: 100%; }
+.pivot > div { padding: 1.3rem 1.4rem; border-radius: 10px; background: var(--bg); }
+.pivot > div.is-after { background: var(--ink); color: #fff; }
+.pivot span { font: 600 .6875rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.pivot .is-after span { color: #A7A39D; }
+.pivot strong { display: block; margin-top: .6rem; font: 400 clamp(1.15rem, 1.8vw, 1.45rem)/1.25 var(--f-serif); }
+.pivot i { justify-self: center; font: normal 1.4rem/1 var(--f-sans); color: var(--ink-2); }
+
+/* Formula Student : la répartition des 229 kg */
+.split { padding: clamp(1.75rem, 4vw, 3rem); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow-soft); }
+.split-total { display: flex; align-items: baseline; gap: .25em; font: 300 clamp(4rem, 11vw, 8.5rem)/.9 var(--f-serif); letter-spacing: -.04em; }
+.split-total small { font: italic 400 .26em var(--f-serif); letter-spacing: 0; color: var(--ink-2); }
+.split-track { display: flex; gap: 3px; height: clamp(2.6rem, 5vw, 3.6rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); border-radius: 10px; overflow: hidden; }
+.split-track span { flex: var(--p) 1 0; background: var(--c); }
+.js .split-track { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease) .2s; }
+.js .is-shown .split-track { clip-path: inset(0); }
+.split-legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.split-legend li { display: grid; gap: .3rem; padding-top: .8rem; border-top: 3px solid var(--c); font-size: .875rem; color: var(--ink-2); }
+.split-legend b { font: 400 1.6rem/1 var(--f-serif); color: var(--ink); }
+.split figcaption { margin-top: 1.6rem; font-size: .8125rem; color: var(--ink-2); }
+
+/* CEA : les phases du stage */
+.phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden; border-radius: 16px; background: var(--line); box-shadow: 0 0 0 1px var(--line); counter-reset: ph; }
+.phases li { padding: clamp(1.3rem, 2.5vw, 2rem); background: var(--paper); counter-increment: ph; }
+.phases li::before { content: counter(ph, decimal-leading-zero); font: italic 400 1.2rem/1 var(--f-serif); color: var(--ink-2); }
+.phases strong { display: block; margin-top: 1rem; font: 400 1.4rem/1.2 var(--f-serif); }
+.phases span { display: block; margin-top: .5rem; font-size: .9375rem; color: var(--ink-2); }
+.phases .is-key { background: var(--dark); color: #fff; }
+.phases .is-key::before, .phases .is-key span { color: #C9C6C1; }
+
+/* CEA : ce que j'y apporte */
+.proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.proofs a { display: grid; align-content: start; gap: .7rem; padding: clamp(1.4rem, 2.5vw, 2rem); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow-soft); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.proofs a:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.proofs strong { font: 400 1.5rem/1.15 var(--f-serif); }
+.proofs strong::after { content: " →"; color: var(--ink-2); }
+.proofs span { color: var(--ink-2); font-size: .9688rem; }
+
+/* CEA : l'installation en photos */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.25rem); }
+.gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery .work-media { aspect-ratio: 453 / 275; }
+.gallery figure:first-child .work-media { aspect-ratio: auto; height: calc(100% - 2rem); }
+.gallery figcaption { margin-top: .5rem; font-size: .75rem; color: var(--ink-2); }
+
+/* =====================================================================
+   TABLETTE ET TÉLÉPHONE
+   ===================================================================== */
+@media (max-width: 1000px) {
+  .phases, .proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .case-cover .bw-media { aspect-ratio: 4 / 3; }
+  .bw-split { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .bw-split > img { aspect-ratio: 4 / 3; }
+  .case-meta { grid-template-columns: 1fr 1fr; }
+  .brief-grid { grid-template-columns: 1fr; }
+  .work-item { grid-template-columns: 1fr; }
+  .work-item:nth-child(even) .work-fig { order: 0; }
+  .next { grid-template-columns: 1fr; }
+  .next-img { order: -1; }
+  .phases, .proofs { grid-template-columns: 1fr; }
+  .split-legend { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery figure:first-child .work-media { height: auto; aspect-ratio: 3 / 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .case-cover .bw, .js .dpe span, .js .tally i { transform: none; opacity: 1; }
+  .js .split-track { clip-path: none; }
+}

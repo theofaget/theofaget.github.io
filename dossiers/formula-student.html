@@ -15,163 +15,150 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta name="theme-color" content="#E4E5E0">
+  <meta name="theme-color" content="#F4F4F2">
+  <link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/main.css">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dossier.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="case">
+<body>
   <a class="skip" href="#main">Aller au contenu</a>
 
-  <div class="frame" aria-hidden="true">
-    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
-    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
-  </div>
-  <div class="case-progress" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
-    </a>
-    <nav class="header-links" aria-label="Navigation principale">
-      <a class="link" href="../index.html#projets">Projets</a>
-      <a class="link" href="../index.html#profil">Profil</a>
-      <a class="link only-wide" href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-      <a class="link only-wide" href="../index.html#contact">Contact</a>
+  <header class="top" data-top>
+    <a class="top-brand" href="../index.html"><i aria-hidden="true">TF</i>Théo Faget</a>
+    <nav class="top-nav" aria-label="Navigation principale">
+      <details class="menu" data-menu>
+        <summary>Projets</summary>
+        <div class="menu-panel">
+          <a href="cea-lmj.html"><img src="../images/lmj/chambre.jpg" alt="" width="1600" height="833" loading="lazy"><span><b>Laser Mégajoule</b><small>CEA/CESTA · stage 2027</small></span></a>
+          <a href="advicems.html"><img src="../images/advicems/equipe.jpg" alt="" width="1800" height="1012" loading="lazy"><span><b>AdviCEMS</b><small>Projet · 2026-2027</small></span></a>
+          <a href="g2e.html"><img src="../images/g2e/collines-esterel.jpg" alt="" width="1053" height="464" loading="lazy"><span><b>G2E Ingénierie</b><small>Stage · 2026</small></span></a>
+          <a href="enedis.html"><img src="../images/enedis/transformateur.jpg" alt="" width="809" height="606" loading="lazy"><span><b>Enedis</b><small>Stage · 2025</small></span></a>
+          <a href="formula-student.html" aria-current="page"><img src="../images/formula-student/piste.jpg" alt="" width="1500" height="1000" loading="lazy"><span><b>Formula Student</b><small>Projet · 2024-2025</small></span></a>
+          <a href="ce-site.html"><img src="../images/ce-site/vitrine.jpg" alt="" width="1100" height="688" loading="lazy"><span><b>Ce portfolio</b><small>Fait avec l'IA · 2026</small></span></a>
+        </div>
+      </details>
+      <a href="ce-site.html#ia">IA</a>
+      <a href="../index.html#profil">Profil</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn--dark" href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
     </nav>
   </header>
-
-  <nav class="quickbar" aria-label="Accès rapides">
-    <a href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
-    <a href="mailto:theo.faget.27@edu.eigsi.org">E-mail</a>
-    <a href="tel:+33768274101">Appeler</a>
-  </nav>
 
   <main id="main">
 
     <!-- ======================================================== COUVERTURE -->
-    <section class="case-cover" aria-labelledby="case-title">
-      <a class="case-back link" href="../index.html#projets">Tous les projets</a>
-      <h1 class="case-title" id="case-title" style="--case-title-size: 13.5vw">Formula Student</h1>
+    <section class="wrap case-hero" aria-labelledby="case-title">
+      <a class="case-back" href="../index.html"><span aria-hidden="true">←</span> Tous les projets</a>
+      <p class="kicker">Projet · 2024-2025</p>
+      <h1 class="case-title" id="case-title">Formula Student</h1>
       <p class="case-lead">Mesurer pour la première fois l'empreinte carbone de notre monoplace, pour savoir où agir.</p>
-      <div class="case-graphic">
-        <figure class="case-render">
-          <img src="../images/formula-student/maquette.jpg" alt="Maquette numérique de la monoplace, vue de trois quarts avant" width="1440" height="960">
-          <figcaption>Maquette numérique de la monoplace. Image EIGSI Formula Team</figcaption>
-        </figure>
-      </div>
-      <dl class="cartouche">
-        <div class="cartouche-key"><dt>Projet</dt><dd>2024–2025</dd></div>
+      <dl class="case-meta">
         <div><dt>Équipe</dt><dd>Cost Report Team</dd></div>
         <div><dt>Cadre</dt><dd>Formula Student UK, 2025</dd></div>
         <div><dt>EIGSI Formula Team</dt><dd>8ᵉ sur 41, Concept Class</dd></div>
       </dl>
-    </section>
-
-    <!-- ======================================================== L'ESSENTIEL -->
-    <section class="brief" data-theme="encre" aria-label="L'essentiel">
-      <dl class="brief-lines">
-        <div><dt>Contexte</dt><dd>En 2025, Formula Student impose pour la première fois un bilan carbone du prototype à toutes les équipes.</dd></div>
-        <div><dt>Mon rôle</dt><dd>J'ai réalisé seul tout le bilan carbone du châssis et de l'aérodynamique, au sein de la Cost Report Team.</dd></div>
-        <div><dt>Résultat</dt><dd>Le nez et le fond plat concentrent 78&#160;% des émissions. Le premier levier, ce sont les matériaux.</dd></div>
-      </dl>
-
-      <figure class="breakdown" data-reveal aria-label="Répartition des 229 kg de CO₂ équivalent : nez 40,9 %, fond plat 37 %, châssis 12,2 %, entoilage 7,8 %, transport aéro 2,1 %.">
-        <p class="breakdown-total"><span data-count="229">229</span><span class="cote-unit">kg CO<sub>2</sub>e</span></p>
-        <div class="breakdown-bar" aria-hidden="true">
-          <span data-part="nez" style="--p: 40.9; --c: var(--signal)"></span>
-          <span data-part="fond" style="--p: 37; --c: var(--calque)"></span>
-          <span data-part="chassis" style="--p: 12.2; --c: #9AA1AC"></span>
-          <span data-part="ent" style="--p: 7.8; --c: #575E69"></span>
-          <span data-part="trans" style="--p: 2.1; --c: #2E3644"></span>
+      <figure class="case-cover" data-reveal>
+        <div class="bw" style="view-transition-name: p-fs">
+          <div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">theofaget.github.io/formula-student</span></div>
+          <div class="bw-media"><img src="../images/formula-student/piste.jpg" alt="La monoplace de l'écurie poussée par l'équipe sur la piste de Silverstone" width="1500" height="1000" fetchpriority="high"></div>
         </div>
-        <ul class="breakdown-legend" aria-hidden="true">
-          <li data-part="nez" style="--c: var(--signal)"><i></i><b>40,9&#160;%</b><span>Le nez</span></li>
-          <li data-part="fond" style="--c: var(--calque)"><i></i><b>37&#160;%</b><span>Le fond plat</span></li>
-          <li>
-            <ul class="breakdown-rest">
-              <li data-part="chassis" style="--c: #9AA1AC"><i></i><b>12,2&#160;%</b><span>Le châssis</span></li>
-              <li data-part="ent" style="--c: #575E69"><i></i><b>7,8&#160;%</b><span>L'entoilage</span></li>
-              <li data-part="trans" style="--c: #2E3644"><i></i><b>2,1&#160;%</b><span>Transport aéro</span></li>
-            </ul>
-          </li>
-        </ul>
-        <figcaption class="breakdown-note">Pièces de châssis et d'aérodynamique analysées, du berceau à la sortie d'usine. Le groupe motopropulseur et l'électronique ne font pas partie du périmètre.</figcaption>
+        <figcaption>La monoplace de l'écurie à Silverstone. Photo EIGSI Formula Team</figcaption>
       </figure>
     </section>
+    <!-- ======================================================== L'ESSENTIEL -->
+    <section class="wrap brief" aria-label="L'essentiel">
+      <dl class="brief-grid" data-reveal>
+        <div><dt>Contexte</dt><dd>En 2025, Formula Student impose pour la première fois un bilan carbone du prototype à toutes les équipes.</dd></div>
+        <div><dt>Mon rôle</dt><dd>Seul sur tout le bilan carbone du châssis et de l'aérodynamique, au sein de la Cost Report Team.</dd></div>
+        <div><dt>Résultat</dt><dd>Le nez et le fond plat concentrent 78&#160;% des émissions. Le premier levier, ce sont les matériaux.</dd></div>
+      </dl>
+    </section>
 
+    <!-- ======================================================== LA RÉPARTITION -->
+    <section class="wrap case-section" aria-labelledby="split-title">
+      <h2 class="case-h2" id="split-title">Où vont les émissions</h2>
+      <figure class="split" data-reveal aria-label="Répartition des 229 kg de CO₂ équivalent : nez 40,9 %, fond plat 37 %, châssis 12,2 %, entoilage 7,8 %, transport aéro 2,1 %.">
+        <p class="split-total" aria-hidden="true">229<small>kg CO<sub>2</sub>e</small></p>
+        <div class="split-track" aria-hidden="true"><span style="--p: 40.9; --c: #1C1B1A"></span><span style="--p: 37; --c: #6E6C68"></span><span style="--p: 12.2; --c: #A9A7A2"></span><span style="--p: 7.8; --c: #CFCDC8"></span><span style="--p: 2.1; --c: #E3E2DE"></span></div>
+        <ul class="split-legend" aria-hidden="true">
+          <li style="--c: #1C1B1A"><b>40,9&#160;%</b>Le nez</li>
+          <li style="--c: #6E6C68"><b>37&#160;%</b>Le fond plat</li>
+          <li style="--c: #A9A7A2"><b>12,2&#160;%</b>Le châssis</li>
+          <li style="--c: #CFCDC8"><b>7,8&#160;%</b>L'entoilage</li>
+          <li style="--c: #E3E2DE"><b>2,1&#160;%</b>Transport aéro</li>
+        </ul>
+        <figcaption>Châssis et aérodynamique, du berceau à la sortie d'usine. Hors groupe motopropulseur et électronique.</figcaption>
+      </figure>
+    </section>
     <!-- ======================================================== CE QUE J'AI FAIT -->
-    <section class="actions" aria-labelledby="fait-title">
-      <h2 class="section-title" id="fait-title">Ce que j'ai fait</h2>
-      <div class="action-list">
-        <article class="action">
-          <figure class="action-fig" data-reveal>
-            <div class="action-media"><img src="../images/formula-student/chassis.jpg" alt="Châssis tubulaire de la monoplace en cours de montage" width="900" height="1200" loading="lazy"></div>
+    <section class="wrap case-section" aria-labelledby="fait-title">
+      <h2 class="case-h2" id="fait-title">Ce que j'ai fait</h2>
+      <div class="work">
+        <article class="work-item">
+          <figure class="work-fig" data-reveal>
+            <div class="work-media"><img src="../images/formula-student/chassis.jpg" alt="Châssis tubulaire de la monoplace en cours de montage" width="900" height="1200" loading="lazy"></div>
             <figcaption>Le châssis en cours de montage. Photo EIGSI Formula Team</figcaption>
           </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">01</p>
+          <div class="work-text" data-reveal style="--d:.08s">
+            <p class="work-n" aria-hidden="true">01</p>
             <h3>Cadrer le périmètre</h3>
             <p>Une analyse «&#160;cradle-to-gate&#160;», comme l'impose le règlement&#160;: matières premières, fabrication et transport entre chaque étape.</p>
-            <p class="action-tools">Règlement Formula Student 2025</p>
+          <ul class="tags" aria-label="Outils"><li>Règlement Formula Student 2025</li></ul>
           </div>
         </article>
 
-        <article class="action">
-          <figure class="action-fig" data-reveal>
-            <div class="action-media"><img src="../images/formula-student/fond-plat.jpg" alt="Le fond plat sous bâche à vide pendant l'infusion, tissu de lin sur le moule" width="900" height="1200" loading="lazy"></div>
+        <article class="work-item">
+          <figure class="work-fig" data-reveal>
+            <div class="work-media"><img src="../images/formula-student/fond-plat.jpg" alt="Le fond plat sous bâche à vide pendant l'infusion, tissu de lin sur le moule" width="900" height="1200" loading="lazy"></div>
             <figcaption>Le fond plat sous bâche à vide. Photo EIGSI Formula Team</figcaption>
           </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">02</p>
+          <div class="work-text" data-reveal style="--d:.08s">
+            <p class="work-n" aria-hidden="true">02</p>
             <h3>Suivre chaque pièce</h3>
             <p>Chaque étape reçoit un code de référence. Quantités issues de la CAO, des fiches techniques et de l'équipe, multipliées par des facteurs d'émission reconnus.</p>
-            <p class="action-tools">ADEME Base Carbone, Ecoinvent v3.9</p>
+          <ul class="tags" aria-label="Outils"><li>ADEME Base Carbone</li><li>Ecoinvent v3.9</li></ul>
           </div>
         </article>
 
-        <article class="action action--text">
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">03</p>
+        <article class="work-item">
+          <figure class="work-fig" data-reveal>
+            <div class="work-media"><img src="../images/formula-student/maquette.jpg" alt="Maquette numérique de la monoplace, vue de trois quarts avant" width="1440" height="960" loading="lazy"></div>
+            <figcaption>Maquette numérique de la monoplace. Image EIGSI Formula Team</figcaption>
+          </figure>
+          <div class="work-text" data-reveal style="--d:.08s">
+            <p class="work-n" aria-hidden="true">03</p>
             <h3>Lire le résultat avec recul</h3>
-            <p>Sur l'aérodynamique, 95,8&#160;% des émissions viennent des matières premières, et le transport reste marginal. Certaines données restent estimées&#160;: le rapport les signale et propose de les relever dès la conception. L'écurie termine 8ᵉ sur 41 en Concept Class, 1<sup>re</sup> équipe française, 5ᵉ en Business Plan et 8ᵉ en Design et Cost judging.</p>
+            <p>Sur l'aérodynamique, 95,8&#160;% des émissions viennent des matières premières, et le transport reste marginal. Les données estimées sont signalées dans le rapport, avec la proposition de les relever dès la conception. L'écurie termine 8ᵉ sur 41 en Concept Class, 1<sup>re</sup> équipe française, et 8ᵉ en Design et Cost judging.</p>
           </div>
         </article>
       </div>
     </section>
-
-    <figure class="plate plate--photo" data-reveal>
-      <img src="../images/formula-student/piste.jpg" alt="La monoplace de l'écurie poussée par l'équipe sur la piste de Silverstone" width="1500" height="1000" loading="lazy">
-      <span class="cote-line" data-reveal></span>
-      <figcaption>La monoplace de l'écurie à Silverstone. Photo EIGSI Formula Team</figcaption>
-    </figure>
-
-    <section class="takeaway" aria-label="À retenir">
-      <p>Le choix des matériaux et la conception sont les premiers leviers pour réduire l'empreinte d'une monoplace.</p>
-    </section>
-
-    <a class="case-next" href="cea-lmj.html" data-theme="encre">
-      <span>Projet suivant</span>
-      <strong>Laser Mégajoule</strong>
-    </a>
+    <div class="wrap">
+      <a class="next" href="ce-site.html" data-reveal>
+        <div>
+          <p class="kicker">Projet suivant</p>
+          <p class="next-title">Ce portfolio</p>
+          <span class="next-go">Voir le projet <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="next-img"><img src="../images/ce-site/vitrine.jpg" alt="" width="1100" height="688" loading="lazy"></div>
+      </a>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <dl class="cartouche">
-      <div><dt>Auteur</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
-      <div><dt>E-mail</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27<wbr>@edu.eigsi.org</a></dd></div>
-      <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
-      <div><dt>Ce site</dt><dd><a class="link" href="ce-site.html">Comment il est fait</a></dd></div>
-    </dl>
-    <p class="site-credit">Conçu par Théo Faget, développé avec Claude Code</p>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Théo Faget, <span data-year>2026</span></span>
+      <nav class="foot-links" aria-label="Contact">
+        <a href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a>
+        <a href="tel:+33768274101">07 68 27 41 01</a>
+        <a href="https://www.linkedin.com/in/theofaget" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
   </footer>
 
-  <div class="cursor" aria-hidden="true"></div>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="../js/main.js" defer></script>
+  <script src="../js/site.js" defer></script>
 </body>
 </html>

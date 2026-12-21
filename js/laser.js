@@ -198,7 +198,7 @@
 
     // Sphère : elle se trace, puis masque les faisceaux qui passent derrière
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = 'rgba(16,23,34,' + (.92 * show) + ')';
+    ctx.fillStyle = 'rgba(18,18,18,' + (.92 * show) + ')';   // même noir que le fond de la scène
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
     ctx.strokeStyle = rgba(PAPER, .85); ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ease(show)); ctx.stroke();

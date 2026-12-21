@@ -39,6 +39,12 @@
     highlight(layer);
     // Une couche choisie doit se voir : on écarte si l'empilement est encore fermé
     if (layer !== null && Number(range.value) < 55) { manual = true; spread(55); }
+    // …et à l'écran : la légende est sous l'empilement, qui peut être sorti par le haut
+    if (layer !== null) {
+      var r = stage.getBoundingClientRect();
+      var seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      if (seen < r.height * 0.6) stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }
   }
 
   range.addEventListener('input', function () { manual = true; spread(Number(range.value)); });
