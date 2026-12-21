@@ -8,7 +8,8 @@ Direction artistique « planche technique » : voir `DESIGN.md`.
 
 ```
 portfolio/
-├── index.html              Accueil court : accueil, projets, compétences, profil, contact
+├── index.html              Accueil « vitrine » : portable + fenêtres de projets, projets, IA, profil, contact
+│                           (styles : css/vitrine.css, script : js/vitrine.js, indépendants du reste)
 ├── dossiers/               Une page par projet, toujours le même plan
 │   ├── cea-lmj.html        Stage prévu au CEA/CESTA, avec le tir du laser
 │   ├── advicems.html       Projet AdviCEMS
@@ -42,6 +43,10 @@ portfolio/
 3. Pour changer une couleur, une taille ou un espacement partout : `css/tokens.css`.
 
 ## Modifier le contenu
+
+- **L'accueil (la vitrine)** : `index.html`. Chaque fenêtre flottante est un `<a class="win">` vers une page projet ;
+  le portable contient la vraie introduction. Couleurs et tailles en tête de `css/vitrine.css`.
+- **La section IA** : `id="ia"` de `index.html` (la session de l'agent, les 3 étapes, qui fait quoi).
 
 - **Une carte de projet** : section `id="projets"` de `index.html` (type, nom, mon rôle, résultat).
 - **Une page projet** : même plan partout. Contexte, mon rôle, résultat, puis « Ce que j'ai fait », puis les photos.
