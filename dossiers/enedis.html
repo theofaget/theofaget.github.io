@@ -1,98 +1,172 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enedis — Théo Faget</title>
-  <meta name="description" content="Stage technicien chez Enedis, AIS de Rodez : fiabiliser les données de maintenance de 73 postes sources, redessiner les schémas unifilaires et laisser un outil de suivi.">
-  <meta name="theme-color" content="#E4E5E0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enedis, postes sources — Théo Faget</title>
+  <meta name="description" content="Stage technicien postes sources chez Enedis (AIS Rodez, 2025)&#160;: fiabilisation de la GMAO de 73 postes sources, schémas unifilaires sous draw.io, suivi des disjoncteurs HTA et plan d'action.">
   <link rel="canonical" href="https://theofaget.github.io/dossiers/enedis.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Enedis — Théo Faget">
-  <meta property="og:description" content="Stage technicien chez Enedis, AIS de Rodez : fiabiliser les données de maintenance de 73 postes sources, redessiner les schémas unifilaires et laisser un outil de suivi.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Enedis, postes sources — Théo Faget">
+  <meta property="og:description" content="Fiabiliser les données de maintenance de 73 postes sources électriques en confrontant la GMAO au terrain.">
+  <meta property="og:url" content="https://theofaget.github.io/dossiers/enedis.html">
   <meta property="og:image" content="https://theofaget.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <script src="../assets/js/lenis.min.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
+  <meta name="theme-color" content="#E4E5E0">
+  <link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
-<body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
-  <div class="prog" id="prog"></div>
-  <nav class="nav" aria-label="Navigation">
-    <a class="b" href="../index.html">Théo Faget</a>
-    <span class="c mono" id="clock">46°09′N 1°09′W — La Rochelle</span>
-    <a class="r" href="../index.html#contact">Contact</a>
+<body class="case">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <div class="frame" aria-hidden="true">
+    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
+    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
+  </div>
+  <div class="case-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
+    </a>
+    <nav class="header-links" aria-label="Navigation principale">
+      <a class="link" href="../index.html#projets">Projets</a>
+      <a class="link" href="../index.html#profil">Profil</a>
+      <a class="link only-wide" href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
+      <a class="link only-wide" href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <nav class="quickbar" aria-label="Accès rapides">
+    <a href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
+    <a href="mailto:theo.faget.27@edu.eigsi.org">E-mail</a>
+    <a href="tel:+33768274101">Appeler</a>
   </nav>
 
-  <main id="contenu">
-    <header class="ph wrap">
-      <a class="back mono" href="../index.html#projets">← Index des projets</a>
-      <span class="num mono">04 / 06 — 2025</span>
-      <h1 class="rv">Enedis</h1>
-      <p class="lead rv">Fiabiliser les données de maintenance de 73 postes sources électriques, en confrontant la GMAO au terrain.</p>
-      <dl class="meta rv"><div><dt class="mono">Stage</dt><dd>2025, 8 semaines</dd></div><div><dt class="mono">Période</dt><dd>2 juin au 25 juillet 2025</dd></div><div><dt class="mono">Lieu</dt><dd>AIS de Rodez (12)</dd></div><div><dt class="mono">Poste</dt><dd>Stage technicien, postes sources</dd></div></dl>
-    </header>
+  <main id="main">
 
-    <figure class="cover wrap rv" style="max-width: min(1360px, 1000px)">
-      <div class="im"><img src="../images/enedis/disjoncteur-htb.webp" width="717" height="956" alt="Disjoncteurs haute tension d'un poste source" fetchpriority="high" decoding="async"></div>
-      <figcaption class="mono">Disjoncteurs HTB d'un poste source</figcaption>
+    <!-- ======================================================== COUVERTURE -->
+    <section class="case-cover" aria-labelledby="case-title">
+      <a class="case-back link" href="../index.html#projets">Tous les projets</a>
+      <h1 class="case-title" id="case-title" style="--case-title-size: 19vw">Enedis</h1>
+      <p class="case-lead">Fiabiliser les données de maintenance de 73 postes sources électriques, en confrontant la GMAO au terrain.</p>
+      <div class="case-graphic">
+        <div class="tally" data-n="73" data-cols="15" aria-hidden="true"></div>
+        <p class="cote-label">73 postes sources, un carré par poste</p>
+      </div>
+      <dl class="cartouche">
+        <div class="cartouche-key"><dt>Stage</dt><dd>2025</dd></div>
+        <div><dt>Période</dt><dd>2 juin au 25 juillet 2025</dd></div>
+        <div><dt>Lieu</dt><dd>AIS de Rodez (12)</dd></div>
+        <div><dt>Poste</dt><dd>Stage technicien, postes sources</dd></div>
+      </dl>
+    </section>
+
+    <!-- ======================================================== L'ESSENTIEL -->
+    <section class="brief" data-theme="encre" aria-label="L'essentiel">
+      <dl class="brief-lines">
+        <div><dt>Contexte</dt><dd>La maintenance des postes sources repose sur la GMAO-PS. Arborescences incomplètes, schémas unifilaires obsolètes&#160;: elle ne reflétait plus fidèlement les installations.</dd></div>
+        <div><dt>Mon rôle</dt><dd>Stage technicien&#160;: j'ai fiabilisé les données, redessiné les schémas, assuré le suivi et créé un outil pour simplifier la mise à jour.</dd></div>
+        <div><dt>Résultat</dt><dd>Des données corrigées, des outils de suivi et un plan d'action remis à l'équipe, avec planning des visites et notice.</dd></div>
+      </dl>
+      <ul class="livrables" aria-label="Livrables">
+        <li>Plan d'actions</li><li>Schémas électriques</li><li>Suivi de projet</li><li>Outil</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================== CE QUE J'AI FAIT -->
+    <section class="actions" aria-labelledby="fait-title">
+      <h2 class="section-title" id="fait-title">Ce que j'ai fait</h2>
+      <div class="action-list">
+        <article class="action">
+          <figure class="action-fig" data-reveal>
+            <div class="action-media"><img src="../images/enedis/iat.jpg" alt="Interrupteur aérien télécommandé sur un poteau" width="718" height="958" loading="lazy"></div>
+            <figcaption>Interrupteur aérien télécommandé</figcaption>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">01</p>
+            <h3>Comprendre le terrain</h3>
+            <p>Trois semaines de formation, puis des visites de postes sources et des recherches de défauts avec les techniciens, avant de toucher aux données.</p>
+          </div>
+        </article>
+
+        <article class="action">
+          <figure class="action-fig action-fig--drawing" data-reveal>
+            <div class="action-media"><img src="../images/enedis/completude.png" alt="Graphique de complétude des arborescences GMAO par poste source, de 35 % à près de 100 %" width="1401" height="643" loading="lazy"></div>
+            <figcaption>Complétude des arborescences par poste source</figcaption>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">02</p>
+            <h3>Réduire avant de corriger</h3>
+            <p>Une arborescence de référence bâtie à partir des postes les mieux renseignés et limitée aux composants réellement utilisés, puis les corrections dans Maximo.</p>
+            <p class="action-tools">eGMAOPS, Maximo</p>
+          </div>
+        </article>
+
+        <article class="action">
+          <figure class="action-fig action-fig--drawing" data-reveal>
+            <div class="action-media"><img src="../images/enedis/transformateur-tr311.png" alt="Détail d'une cellule transformateur 63/20 kV de 36 MVA sur un schéma unifilaire" width="542" height="763" loading="lazy"></div>
+            <figcaption>Détail d'une cellule transformateur 63/20 kV, 36 MVA</figcaption>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">03</p>
+            <h3>Redessiner les schémas</h3>
+            <p>Les schémas unifilaires refaits sous draw.io, avec une banque de symboles cocréée. Chacun est ensuite vérifié par les techniciens.</p>
+            <p class="action-tools">draw.io</p>
+          </div>
+        </article>
+
+        <article class="action">
+          <figure class="action-fig" data-reveal>
+            <div class="action-media"><img src="../images/enedis/disjoncteur-hta.jpg" alt="Disjoncteur HTA d'un poste source, sorti de sa cellule" width="584" height="778" loading="lazy"></div>
+            <figcaption>Disjoncteur HTA d'un poste source</figcaption>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">04</p>
+            <h3>Laisser un outil qui dure</h3>
+            <p>Un outil Excel et une fiche de suivi par poste, couplés au planning des techniciens jusqu'en décembre 2025, avec une notice pour la suite.</p>
+            <p class="action-tools">Excel</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <figure class="plate plate--photo" data-reveal>
+      <img src="../images/enedis/transformateur.jpg" alt="Transformateur de puissance dans un poste source" width="809" height="606" loading="lazy">
+      <span class="cote-line" data-reveal></span>
+      <figcaption>Transformateur de tension dans un poste source</figcaption>
     </figure>
 
-    <section class="brief wrap encre" aria-labelledby="t-brief">
-      <div class="head"><h2 id="t-brief">L'essentiel</h2><span class="mono">Contexte, rôle, résultat</span></div>
-      <dl class="bl"><div class="rv"><dt class="mono">Contexte</dt><dd>La maintenance des postes sources repose sur la GMAO-PS. Arborescences incomplètes, schémas unifilaires obsolètes : elle ne reflétait plus fidèlement les installations.</dd></div><div class="rv"><dt class="mono">Mon rôle</dt><dd>Stage technicien : j'ai fiabilisé les données, redessiné les schémas, assuré le suivi et créé un outil pour simplifier la mise à jour.</dd></div><div class="rv"><dt class="mono">Résultat</dt><dd>Des données corrigées, des outils de suivi et un plan d'action remis à l'équipe, avec planning des visites et notice.</dd></div></dl>
-      <figure style="margin-top: 56px"><div class="tally rv" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i><i style="--k:30"></i><i style="--k:31"></i><i style="--k:32"></i><i style="--k:33"></i><i style="--k:34"></i><i style="--k:35"></i><i style="--k:36"></i><i style="--k:37"></i><i style="--k:38"></i><i style="--k:39"></i><i style="--k:40"></i><i style="--k:41"></i><i style="--k:42"></i><i style="--k:43"></i><i style="--k:44"></i><i style="--k:45"></i><i style="--k:46"></i><i style="--k:47"></i><i style="--k:48"></i><i style="--k:49"></i><i style="--k:50"></i><i style="--k:51"></i><i style="--k:52"></i><i style="--k:53"></i><i style="--k:54"></i><i style="--k:55"></i><i style="--k:56"></i><i style="--k:57"></i><i style="--k:58"></i><i style="--k:59"></i><i style="--k:60"></i><i style="--k:61"></i><i style="--k:62"></i><i style="--k:63"></i><i style="--k:64"></i><i style="--k:65"></i><i style="--k:66"></i><i style="--k:67"></i><i style="--k:68"></i><i style="--k:69"></i><i style="--k:70"></i><i style="--k:71"></i><i style="--k:72"></i></div><figcaption class="mono">73 postes sources, un carré par poste</figcaption></figure>
-      <ul class="livr mono rv" aria-label="Livrables"><li>Plan d'actions</li><li>Schémas électriques</li><li>Suivi de projet</li><li>Outil</li></ul>
+    <section class="takeaway" aria-label="À retenir">
+      <p>Le travail des équipes de maintenance est souvent dans l'ombre, mais essentiel au fonctionnement du réseau.</p>
     </section>
 
-    <section class="acts wrap" aria-labelledby="t-acts">
-      <div class="head"><h2 id="t-acts">Ce que j'ai fait</h2><span class="mono">04 étapes</span></div>
-      <div>
-        <article class="act rv">
-          <figure><div class="im"><img src="../images/enedis/iat.webp" width="718" height="958" alt="Interrupteur aérien télécommandé sur un poteau" loading="lazy" decoding="async"></div><figcaption class="mono">Interrupteur aérien télécommandé</figcaption></figure>
-          <div class="tx"><span class="n mono">01</span><h3>Comprendre le terrain</h3><p>Trois semaines de formation, puis des visites de postes sources et des recherches de défauts avec les techniciens, avant de toucher aux données.</p></div>
-        </article>
-        <article class="act rv">
-          <figure class="white"><div class="im"><img src="../images/enedis/completude.webp" width="1401" height="643" alt="Graphique de complétude des arborescences GMAO par poste source, de 35 % à près de 100 %" loading="lazy" decoding="async"></div><figcaption class="mono">Complétude des arborescences par poste source</figcaption></figure>
-          <div class="tx"><span class="n mono">02</span><h3>Réduire avant de corriger</h3><p>Une arborescence de référence bâtie à partir des postes les mieux renseignés et limitée aux composants réellement utilisés, puis les corrections dans Maximo.</p><p class="tools-line mono">Outils — <b>eGMAOPS · Maximo</b></p></div>
-        </article>
-        <article class="act rv">
-          <figure class="white"><div class="im"><img src="../images/enedis/transformateur-tr311.webp" width="542" height="763" alt="Détail d'une cellule transformateur 63/20 kV de 36 MVA sur un schéma unifilaire" loading="lazy" decoding="async"></div><figcaption class="mono">Détail d'une cellule transformateur 63/20 kV, 36 MVA</figcaption></figure>
-          <div class="tx"><span class="n mono">03</span><h3>Redessiner les schémas</h3><p>Les schémas unifilaires refaits sous draw.io, avec une banque de symboles cocréée. Chacun est ensuite vérifié par les techniciens.</p><p class="tools-line mono">Outils — <b>draw.io</b></p></div>
-        </article>
-        <article class="act rv">
-          <figure><div class="im"><img src="../images/enedis/disjoncteur-hta.webp" width="584" height="778" alt="Disjoncteur HTA d'un poste source, sorti de sa cellule" loading="lazy" decoding="async"></div><figcaption class="mono">Disjoncteur HTA d'un poste source</figcaption></figure>
-          <div class="tx"><span class="n mono">04</span><h3>Laisser un outil qui dure</h3><p>Un outil Excel et une fiche de suivi par poste, couplés au planning des techniciens jusqu'en décembre 2025, avec une notice pour la suite.</p><p class="tools-line mono">Outils — <b>Excel</b></p></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap" aria-label="Photos">
-      <div class="gal">
-        <figure class="w-7 rv"><div class="im"><img src="../images/enedis/transformateur.webp" width="809" height="606" alt="Transformateur de puissance dans un poste source" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Transformateur de tension dans un poste source</figcaption></figure><figure class="w-5 rv"><div class="im"><img src="../images/enedis/controle-commande.webp" width="588" height="784" alt="Armoires de contrôle-commande d'un poste source" loading="lazy" decoding="async"></div><figcaption class="mono">Contrôle-commande</figcaption></figure><figure class="w-6 white rv"><div class="im"><img src="../images/enedis/drawio-interface.webp" width="777" height="416" alt="Un schéma unifilaire en cours de dessin sous draw.io" loading="lazy" decoding="async"></div><figcaption class="mono">Un schéma sous draw.io</figcaption></figure><figure class="w-6 rv"><div class="im"><img src="../images/enedis/rdd-machine.webp" width="626" height="469" alt="Machine de recherche de défauts" loading="lazy" decoding="async" class="c"></div><figcaption class="mono">Recherche de défauts avec les techniciens</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="take wrap" aria-label="À retenir">
-      <span class="mono rv">À retenir</span>
-      <p class="st rv">Le travail des équipes de maintenance est souvent dans l'ombre, <em>mais essentiel au fonctionnement du réseau.</em></p>
-    </section>
-
-    <nav class="next encre" aria-label="Projet suivant">
-      <a href="formula-student.html" data-cursor="Projet suivant →"><span class="mono">Projet suivant — 05</span><strong>Formula Student</strong></a>
-    </nav>
+    <a class="case-next" href="formula-student.html" data-theme="encre">
+      <span>Projet suivant</span>
+      <strong>Formula Student</strong>
+    </a>
   </main>
 
-  <div class="sign encre" aria-hidden="true" data-t="Théo Faget"></div>
-  <footer class="mono encre">
-    <span>© 2026 Théo Faget</span>
-    <span>Enedis, AIS de Rodez, 2025</span>
-    <span>46°09′N 1°09′W</span>
+  <footer class="site-footer">
+    <dl class="cartouche">
+      <div><dt>Auteur</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
+      <div><dt>E-mail</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27<wbr>@edu.eigsi.org</a></dd></div>
+      <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
+      <div><dt>Ce site</dt><dd><a class="link" href="ce-site.html">Comment il est fait</a></dd></div>
+    </dl>
+    <p class="site-credit">Conçu par Théo Faget, développé avec Claude Code</p>
   </footer>
-  <div class="xh" id="xh" aria-hidden="true"><i class="h"></i><i class="v"></i><i class="c"></i><span class="t"></span></div>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>
