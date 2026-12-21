@@ -7,28 +7,31 @@ Direction artistique : voir `DESIGN.md`.
 ## Structure
 
 ```
-index.html                Accueil : le portable entouré des 5 fenêtres de projets, puis Profil et Contact
-dossiers/                 Une page par projet, toujours le même plan
-  cea-lmj.html            Stage au CEA/CESTA, avec le tir du laser au défilement
-  advicems.html           Projet AdviCEMS
-  g2e.html                Stage G2E Ingénierie
-  enedis.html             Stage Enedis
-  formula-student.html    Projet Formula Student
-  ce-site.html            Ce portfolio : la vue éclatée et la méthode avec l'IA
+index.html                Accueil : le portable entouré des 5 fenêtres, puis Profil et Contact
+dossiers/                 Les pages, toujours le même plan
+  stages.html             Les trois stages : CEA/CESTA (#cea), G2E Ingénierie (#g2e), Enedis (#enedis)
+  advicems.html           AdviCEMS, avec l'EIGSI en 3D et le dépliant de prospection
+  formula-student.html    Formula Student, avec le rapport complet
+  ce-site.html            Ce portfolio : la vue éclatée, puis la charte graphique
+  cea-lmj.html, g2e.html, enedis.html
+                          Anciennes adresses : elles renvoient vers stages.html#cea, #g2e, #enedis
 css/
   fonts.css               Les polices
   base.css                Commun : couleurs, en-tête, menu Projets, boutons, fenêtre de navigateur, pied de page
   vitrine.css             Accueil
-  dossier.css             Pages projet
-  laser.css               Page CEA : le tir
-  ce-site.css             Page « Ce portfolio » : vue éclatée, section IA
+  dossier.css             Pages projet, dont la maquette 3D et le dépliant
+  stages.css              Page Stages
+  rapport.css             Le rapport Formula Student
+  ce-site.css             Page « Ce portfolio » : vue éclatée, charte graphique
 js/
-  site.js                 Commun : en-tête, menu, apparitions, copie de l'adresse, session de l'agent
+  site.js                 Commun : en-tête, menu, apparitions, copie de l'adresse, sommaire du rapport
   vitrine.js              Accueil : entrée de la scène, profondeur qui suit la souris
-  laser.js                Le tir dessiné au défilement (rythme : tableau T en tête de fichier)
+  maquette.js             La maquette 3D, en WebGL, sans bibliothèque
   ce-site.js              La vue éclatée
 fonts/                    Archivo et Newsreader, auto-hébergées (licence OFL)
 images/                   theo.jpg, bureau-*, un dossier par projet
+  advicems/eigsi.*        La maquette : géométrie (.bin), réglages (.json), ombre (-ombre.png), image fixe (-apercu.jpg)
+docs/                     Le rapport Formula Student en PDF
 cv/CV-Theo-Faget.pdf
 favicon.svg, apple-touch-icon.png, og.jpg (aperçu affiché quand on partage le lien)
 ```
@@ -37,31 +40,38 @@ favicon.svg, apple-touch-icon.png, og.jpg (aperçu affiché quand on partage le 
 
 1. Fichier → Ouvrir le dossier… → `theofaget.github.io`.
 2. Installer l'extension **Live Server**, puis clic droit sur `index.html` → « Open with Live Server ».
-   Une vraie adresse plutôt qu'un double-clic : les polices et les transitions de page en ont besoin.
+   Une vraie adresse plutôt qu'un double-clic : les polices, la maquette 3D et les transitions de page en ont besoin.
 3. Couleurs, polices, arrondis et ombres communs : variables en tête de `css/base.css`.
 
 ## Modifier le contenu
 
-- **Les fenêtres de l'accueil** : `index.html`. Chaque fenêtre est un `<a class="win">` vers une page projet,
+- **Les fenêtres de l'accueil** : `index.html`. Chaque fenêtre est un `<a class="win">` vers une page,
   avec une mini-page dessinée en HTML. Le portable contient la vraie introduction et le bouton CV.
 - **Profil et contact** : sections `id="profil"` et `id="contact"` de `index.html`.
-- **Le menu Projets** : il est recopié dans l'en-tête de chacune des 7 pages. Une modification, c'est 7 fichiers.
-- **Une page projet** : même plan partout. Titre et chapeau, infos (période, lieu, rôle), couverture,
-  Contexte / Mon rôle / Résultat, « Ce que j'ai fait » (2 à 4 actions), projet suivant.
-- **La méthode avec l'IA** : section `id="ia"` de `dossiers/ce-site.html`.
+- **L'en-tête** : Profil, le menu Projets (groupes Stages et Projets) et CV. Il est recopié dans les 5 pages :
+  une modification, c'est 5 fichiers.
+- **Un stage** : un bloc `<article class="stage" id="…">` de `dossiers/stages.html`. À gauche l'en-tête
+  (titre, période, lieu, outils), à droite la couverture, ce que j'ai fait et le résultat.
+- **Une page projet** : même plan partout. Titre et chapeau, infos, couverture,
+  Contexte / Mon rôle / Résultat, « Ce que nous avons fait » (2 à 4 actions), projet suivant.
+- **La maquette 3D** (AdviCEMS) : `<div class="maquette" data-maquette="…/eigsi">`. Les lettres A, B, C sont
+  des `<span data-bat>` : leur position 3D est dans `eigsi.json`, `js/maquette.js` les suit à l'écran.
+  Sans WebGL, l'image fixe reste.
+- **Le dépliant** : section `id="depliant"` de `dossiers/advicems.html`, images `depliant-recto.jpg` et `depliant-verso.jpg`.
+- **Le rapport Formula Student** : section `id="rapport"` de `dossiers/formula-student.html`, le texte du PDF.
+  Barres : `<span style="--v: …">` en pourcentage ; tableaux : `.rtable` ; sommaire : `[data-toc]`.
 - **La vue éclatée** : section `.eclate` de `dossiers/ce-site.html`, une `.eclate-plate` et un bouton `data-layer` par couche.
-- **Le tir du laser** : textes dans `dossiers/cea-lmj.html`, dessin et valeurs dans `js/laser.js`.
-- **Les phases du stage CEA** : liste `.phases` dans `dossiers/cea-lmj.html`.
+- **La charte graphique** : section `id="charte"` de `dossiers/ce-site.html`. Elle affiche les valeurs de `css/base.css` :
+  une couleur changée là se change aussi dans la charte.
 - **Le CV** : remplacer `cv/CV-Theo-Faget.pdf` en gardant le même nom. Tous les boutons CV le téléchargent.
 
 Règle d'écriture : chaque phrase apporte un fait. Pas de phrase de conclusion, pas de chiffre sans contexte.
 
 ## Ajouter des photos
 
-Dans une page projet, chaque action a une image, dans un bloc `<figure class="work-fig">` (modèle : `dossiers/g2e.html`).
+Dans une page projet, chaque action a une image, dans un bloc `<figure class="work-fig">` (modèle : `dossiers/advicems.html`).
 - Photo : `work-fig`, recadrée en 4:3.
 - Plan ou capture : ajouter `work-fig--drawing`, l'image reste entière sur fond blanc.
-- Plan en hauteur ou coupé sur un bord : ajouter aussi `work-fig--excerpt`, il s'affiche en entier et ses bords s'effacent.
 - Pour changer une image : `src`, `alt`, `width`, `height` et la légende.
 - Sur GitHub, respecter exactement les majuscules et minuscules des noms de fichiers.
 - Format conseillé : JPG, 2000 px de large au maximum, moins de 500 Ko (compresser sur squoosh.app).
@@ -70,16 +80,18 @@ Dans une page projet, chaque action a une image, dans un bloc `<figure class="wo
 
 1. Dupliquer une page de `dossiers/` et changer le contenu. Garder la page courte : 2 à 4 actions.
 2. Mettre à jour le lien « Projet suivant » en bas de la page précédente.
-3. Ajouter le projet au menu Projets des 7 pages.
+3. Ajouter le projet au menu Projets des 5 pages.
 4. Créer `images/<nom-du-projet>/`.
 
 L'accueil a 5 fenêtres : un projet de plus se trouve par le menu, ou prend la place d'une fenêtre.
 
-## Droits et confidentialité, avant toute mise en ligne
+## Droits et confidentialité
 
-- **Stage CEA** : le site de Le Barp est un site de défense. Faire valider `dossiers/cea-lmj.html` par le tuteur avant publication.
+- **Stage CEA** : le site de Le Barp est un site de défense. Faire valider le bloc `id="cea"` de `dossiers/stages.html` par le tuteur.
 - **Photos du LMJ** : autorisation confirmée par Théo le 1er novembre 2026. Elles viennent de www-lmj.cea.fr et www-dam.cea.fr, créditées © CEA. Garder la trace de cet accord.
 - **Photos Formula Student** : elles viennent du site de l'EIGSI Formula Team, dont les mentions légales demandent une autorisation écrite de l'association.
+- **Rapport Formula Student** : la carte des fournisseurs du PDF porte un filigrane de banque d'images (123RF) ; elle n'est pas reprise dans la page.
+- **Dépliant AdviCEMS** : travail de l'équipe ; seules les deux faces sont publiées, en image.
 - **Enedis** : ne publier que des photos autorisées (pas de schéma ni de document interne).
 
 ## Mettre en ligne
@@ -92,8 +104,11 @@ Si l'adresse change, remplacer `https://theofaget.github.io` dans les balises `c
 
 ## Qualité
 
-- HTML sémantique, navigation au clavier, lien d'évitement, contour de focus visible, blanc sur les fonds noirs.
-- Sans JavaScript, tout reste lisible : le menu Projets est un `<details>`, le tir devient la liste des six étapes illustrées.
-- `prefers-reduced-motion` : plus d'animation ni de profondeur, image fixe du tir, la vue éclatée ne bouge plus seule.
-- Transitions de page natives (View Transitions) : la fenêtre cliquée sur l'accueil devient la couverture de la page projet.
+- HTML sémantique, navigation au clavier, lien d'évitement, contour de focus visible.
+- Sans JavaScript, tout reste lisible : le menu Projets est un `<details>`, la maquette devient son image fixe,
+  le sommaire du rapport reste une liste de liens.
+- `prefers-reduced-motion` : plus d'animation ni de profondeur ; la maquette et la vue éclatée ne bougent plus seules.
+- Transitions de page natives (View Transitions) : la fenêtre cliquée sur l'accueil devient la couverture de la page,
+  ou celle du stage visé sur la page Stages.
+- Une section avec `data-dark` fait passer l'en-tête en noir quand elle passe dessous.
 - Polices auto-hébergées, aucune ressource externe.

@@ -22,19 +22,19 @@ Fond blanc cassé, noir, rien d'autre : la couleur vient des photos.
 | `--ink-2` | `#6E6C68` | texte secondaire |
 | `--line` | `#E3E2DE` | filets |
 | `--dark` | `#2D2A28` | boutons, cartes sombres (contact, projet suivant) |
-| `--night` | `#121212` | sections noires : le tir du laser, la méthode avec l'IA |
+| `--night` | `#121212` | fonds noirs : logo inversé, couche 3 de la vue éclatée |
 
-Exceptions voulues :
-- les trois points des barres de fenêtre gardent leurs couleurs habituelles (`#FF5F57`, `#FEBC2E`, `#28C840`) ;
-- dans le dessin du laser, infrarouge `#FF4A2A`, ultraviolet `#A78BFF`, source `#FFC20E`.
-  Ces lumières sont invisibles : ces couleurs sont une convention, indiquée sur la page.
+Exception voulue : les trois points des barres de fenêtre gardent leurs couleurs habituelles
+(`#FF5F57`, `#FEBC2E`, `#28C840`). Photos, captures et dépliant gardent les leurs.
+
+La page « Ce portfolio » présente tout cela sous forme de charte graphique (section `id="charte"`).
 
 ## 3. Typographie
 
 - **Newsreader** (serif) : titres, grandes phrases, chiffres. En italique pour les numéros (01, « 2 sur 6 »).
 - **Archivo** (sans) : texte, interface, petites étiquettes en capitales espacées (PÉRIODE, PROFIL).
 
-Deux familles, auto-hébergées. Pas de troisième police ; le code de la section IA est en monospace système.
+Deux familles, auto-hébergées. Pas de troisième police ; les valeurs techniques de la charte (HEX, RVB, tailles) sont en monospace système.
 
 ## 4. Composants
 
@@ -43,7 +43,8 @@ Deux familles, auto-hébergées. Pas de troisième police ; le code de la sectio
 2. **La carte** : blanche, arrondi de 12 px, ombre douce. En version sombre pour le contact et le projet suivant.
 3. **Le bouton pilule** : noir plein pour l'action principale (le CV), contour pour le reste.
    Les étiquettes (outils, compétences) reprennent la pilule en petit.
-4. **Le menu Projets** : miniature, titre en serif, type et année. La page en cours est marquée.
+4. **Le menu Projets** : deux groupes, Stages et Projets ; miniature, titre en serif, type et année. La page en cours est marquée.
+   L'en-tête ne garde que Profil, Projets et CV.
 
 ## 5. Mouvement
 
@@ -51,10 +52,12 @@ Une seule courbe : `cubic-bezier(.2, .7, 0, 1)`.
 - Accueil : fenêtres et portable entrent une fois par visite, puis suivent légèrement la souris et le défilement.
 - Partout : les blocs montent et apparaissent une fois, à leur arrivée à l'écran.
 - D'une page à l'autre : la fenêtre cliquée devient la couverture de la page projet (View Transitions).
-- Page CEA : le tir avance avec le défilement ; au-dessus des sections noires, l'en-tête passe en noir.
+- Page Stages : l'en-tête de chaque stage reste visible pendant qu'on lit le stage.
+- AdviCEMS : la maquette 3D tourne lentement ; on la fait pivoter au doigt, à la souris ou au clavier.
+- Formula Student : le sommaire du rapport suit la lecture.
 - Page « Ce portfolio » : les couches s'écartent au défilement ; un curseur et une légende pour les manipuler.
 
-`prefers-reduced-motion` coupe tout : scène fixe, image fixe du tir, vue éclatée immobile.
+`prefers-reduced-motion` coupe tout : scène fixe, maquette et vue éclatée immobiles.
 
 ## 6. Structure
 
@@ -65,9 +68,13 @@ index.html        scène (portable + 5 fenêtres)
 dossiers/*.html   retour, type et année, titre, chapeau, infos, couverture dans une fenêtre,
                   Contexte / Mon rôle / Résultat, Ce que j'ai fait (2 à 4 actions, image et texte en alternance),
                   projet suivant
-cea-lmj.html      en plus : le tir du laser, les phases du stage, ce que Théo y apporte, la galerie
-ce-site.html      la vue éclatée en grand, puis la méthode avec l'IA :
-                  la session de l'agent, Cadrer / Déléguer / Contrôler, qui fait quoi
+stages.html       les trois stages sur une page : sommaire, puis un bloc par stage
+                  (en-tête collant, couverture, ce que j'ai fait, résultat)
+advicems.html     en plus : l'EIGSI en 3D, le dépliant de prospection
+formula-student.html
+                  en plus : le rapport complet en anglais, sommaire, graphiques et tableaux refaits en HTML
+ce-site.html      la vue éclatée en grand, puis la charte graphique :
+                  logo, couleurs, typographie, composants, mouvement
 ```
 
 Sur téléphone : la scène se resserre (les fenêtres latérales débordent de l'écran), le menu Projets
@@ -84,3 +91,6 @@ s'ouvre sur toute la largeur, les blocs passent en une colonne.
 
 - Décembre 2026 : refonte « vitrine », fond blanc cassé et fenêtres de navigateur. Elle remplace la
   « planche technique » de l'automne 2026 (calque gris, encre, jaune signal, arrondis nuls, GSAP et Lenis).
+- 22 décembre 2026 : une seule page Stages au lieu de trois (859 mots → 370), le rapport Formula Student complet,
+  l'EIGSI en 3D et le dépliant sur AdviCEMS, la charte graphique sur « Ce portfolio ».
+  Le tir du laser et la section sur l'IA sont retirés (ils restent dans l'historique git).

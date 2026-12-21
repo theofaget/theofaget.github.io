@@ -1,7 +1,7 @@
 /* =====================================================================
    SITE — commun à toutes les pages
-   En-tête, menu Projets, apparitions, carrés, copie de l'adresse,
-   session de l'agent. Sans bibliothèque.
+   En-tête, menu Projets, apparitions, carrés, sommaire des longs
+   documents, copie de l'adresse. Sans bibliothèque.
    ===================================================================== */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,18 +55,19 @@
     reveals.forEach(el => el.classList.add('is-shown'));
   }
 
-  /* ---- La session de l'agent : les lignes arrivent une par une */
-  document.querySelectorAll('[data-term]').forEach(term => {
-    const lines = [...term.querySelectorAll('.term-line')];
-    const play = () => lines.forEach((l, i) => setTimeout(() => l.classList.add('is-on'), 300 + i * 480));
-    if (watch) {
-      const io = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) { play(); io.disconnect(); }
-      }, { threshold: .3 });
-      io.observe(term);
-    } else {
-      lines.forEach(l => l.classList.add('is-on'));
-    }
+  /* ---- Sommaire d'un long document : le passage en cours est surligné */
+  document.querySelectorAll('[data-toc]').forEach(toc => {
+    const pairs = [...toc.querySelectorAll('a[href^="#"]')]
+      .map(a => [a, document.getElementById(a.hash.slice(1))]).filter(p => p[1]);
+    let tick = 0;
+    const spy = () => {
+      tick = 0;
+      let cur = null;
+      pairs.forEach(([a, s]) => { if (s.getBoundingClientRect().top <= innerHeight * .3) cur = a; });
+      pairs.forEach(([a]) => { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true });
+    spy();
   });
 
   /* ---- Copier l'adresse e-mail */

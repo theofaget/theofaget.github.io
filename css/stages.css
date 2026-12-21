@@ -1,0 +1,68 @@
+/* =====================================================================
+   PAGE « STAGES » : les trois stages sur une page.
+   Un sommaire en haut, puis un bloc par stage : l'en-tête reste à
+   l'écran (colonne de gauche) pendant qu'on lit le reste.
+   ===================================================================== */
+
+/* ------------------------------------------------------------ Sommaire */
+.stage-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.stage-index a {
+  position: relative; display: grid; align-content: start; gap: .35rem;
+  padding: 1.3rem 1.4rem 1.4rem; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow-soft);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.stage-index a:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.stage-index span { font: italic 400 1.05rem/1 var(--f-serif); color: var(--ink-2); }
+.stage-index b { margin-top: .4rem; font: 400 clamp(1.5rem, 2.4vw, 1.9rem)/1.1 var(--f-serif); letter-spacing: -.01em; }
+.stage-index b::after { content: " ↓"; font: 400 .6em/1 var(--f-sans); color: var(--ink-2); }
+.stage-index small { font-size: .875rem; color: var(--ink-2); }
+.stage-index i { position: absolute; top: 1.15rem; right: 1.2rem; padding: .3rem .6rem; border-radius: 999px; background: var(--ink); color: #fff; font: 600 .625rem/1 var(--f-sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ------------------------------------------------------------ Un stage */
+.stage {
+  display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.6fr); gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(4.5rem, 9vw, 7rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--ink);
+}
+.stage-head { position: sticky; top: 6.5rem; align-self: start; }
+.stage-n { font: italic 300 clamp(3rem, 6vw, 4.6rem)/.9 var(--f-serif); color: #CFCDC8; letter-spacing: -.02em; margin-bottom: 1.4rem; }
+.stage-name { margin-top: .9rem; font: 400 clamp(2.4rem, 4.6vw, 3.9rem)/1 var(--f-serif); letter-spacing: -.03em; }
+.stage-sub { margin-top: .8rem; max-width: 22rem; color: var(--ink-2); line-height: 1.5; }
+.stage-meta { margin-top: 1.8rem; border-top: 1px solid var(--line); }
+.stage-meta > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.stage-meta dt { padding-top: .2rem; font: 600 .6875rem/1.4 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.stage-meta dd { font-size: .9375rem; }
+.stage-head .tags { margin-top: 1.4rem; }
+.stage-head .tags li { color: var(--ink-2); }
+
+.stage-main .case-cover { margin-top: 0; }
+.stage-main .case-cover .bw-media { aspect-ratio: 16 / 9; }
+.stage-main .bw-split { aspect-ratio: 16 / 9; }
+.stage-main .bw-panel { padding: clamp(1.25rem, 3vw, 2.5rem); }
+
+.stage-body { margin-top: clamp(2rem, 4vw, 3rem); }
+.stage-h3 { font: 600 .6875rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.stage-list { margin-top: 1.1rem; border-top: 1px solid var(--line); }
+.stage-list li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
+.stage-list b { font: 400 1.25rem/1.3 var(--f-serif); }
+.stage-list span { color: var(--ink-2); line-height: 1.6; }
+.stage-result { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; margin-top: 1.6rem; padding: 1.4rem 1.5rem; border-radius: 14px; background: var(--dark); color: #fff; }
+.stage-result b { padding-top: .35rem; font: 600 .6875rem/1.4 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #A7A39D; }
+.stage-result span { font: 400 clamp(1.15rem, 1.6vw, 1.4rem)/1.4 var(--f-serif); }
+
+.stage-fig { margin-top: 1.6rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 14px; background: var(--paper); box-shadow: var(--shadow-soft); }
+.stage-fig figcaption { margin-top: 1rem; font-size: .8125rem; color: var(--ink-2); }
+
+/* ------------------------------------------------------------ Écrans */
+@media (max-width: 1000px) {
+  .stage { grid-template-columns: 1fr; gap: 2rem; }
+  .stage-head { position: static; }
+  .stage-n { margin-bottom: .8rem; }
+  .stage-sub { max-width: none; }
+}
+@media (max-width: 760px) {
+  .stage-index { grid-template-columns: 1fr; }
+  .stage-list li, .stage-result { grid-template-columns: 1fr; gap: .35rem; }
+  .stage-result b { padding-top: 0; }
+  .stage-main .case-cover .bw-media { aspect-ratio: 4 / 3; }
+  .stage-main .bw-split { aspect-ratio: auto; }
+}
