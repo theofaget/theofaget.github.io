@@ -54,7 +54,7 @@
 
 /* ------------------------------------------------------------ Écrans */
 @media (max-width: 1000px) {
-  .stage { grid-template-columns: 1fr; gap: 2rem; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .stage-head { position: static; }
   .stage-n { margin-bottom: .8rem; }
   .stage-sub { max-width: none; }

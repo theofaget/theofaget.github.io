@@ -18,14 +18,15 @@
 
   var manual = reduced;   // true : le défilement ne commande plus l'écartement
   var pinned = null;      // la couche choisie au clic ou au clavier
+  var pct = document.documentElement.lang === 'en' ? '%' : '\u00a0%';   // 70 % en français, 70% en anglais
   var queued = false;
 
   function spread(value) {
     var v = Math.round(value);
     stage.style.setProperty('--x', (v / 100).toFixed(2));
     range.value = v;
-    out.textContent = v + ' %';
-    range.setAttribute('aria-valuetext', v + ' %');
+    out.textContent = v + pct;
+    range.setAttribute('aria-valuetext', v + pct);
   }
 
   function highlight(layer) {

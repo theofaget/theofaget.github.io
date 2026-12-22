@@ -71,16 +71,22 @@
   });
 
   /* ---- Copier l'adresse e-mail */
+  const en = document.documentElement.lang === 'en';
   document.querySelectorAll('[data-copy]').forEach(btn => {
     const status = document.querySelector('.copy-status');
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
-        if (status) status.textContent = 'Adresse copiée.';
+        if (status) status.textContent = en ? 'Address copied.' : 'Adresse copiée.';
       } catch {
         if (status) status.textContent = btn.dataset.copy;
       }
       setTimeout(() => { if (status) status.textContent = ''; }, 3000);
     });
   });
+
+  /* ---- Changer de langue sans perdre sa place : l'ancre suit (#g2e, #rapport…) */
+  document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+    if (location.hash && !a.hash) a.hash = location.hash;
+  }));
 })();

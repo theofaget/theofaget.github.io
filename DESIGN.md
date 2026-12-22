@@ -44,7 +44,9 @@ Deux familles, auto-hébergées. Pas de troisième police ; les valeurs techniqu
 3. **Le bouton pilule** : noir plein pour l'action principale (le CV), contour pour le reste.
    Les étiquettes (outils, compétences) reprennent la pilule en petit.
 4. **Le menu Projets** : deux groupes, Stages et Projets ; miniature, titre en serif, type et année. La page en cours est marquée.
-   L'en-tête ne garde que Profil, Projets et CV.
+   L'en-tête ne garde que Profil, Projets, la langue et CV.
+5. **Le sélecteur de langue** : FR | EN dans une pilule à filet, la langue de la page sur fond blanc.
+   Sur téléphone, le nom à côté du monogramme s'efface pour lui laisser la place.
 
 ## 5. Mouvement
 
@@ -77,6 +79,8 @@ ce-site.html      la vue éclatée en grand, puis la charte graphique :
                   logo, couleurs, typographie, composants, mouvement
 ```
 
+Chaque page a sa version anglaise dans `en/`, même structure, mêmes images.
+
 Sur téléphone : la scène se resserre (les fenêtres latérales débordent de l'écran), le menu Projets
 s'ouvre sur toute la largeur, les blocs passent en une colonne.
 
@@ -94,3 +98,4 @@ s'ouvre sur toute la largeur, les blocs passent en une colonne.
 - 22 décembre 2026 : une seule page Stages au lieu de trois (859 mots → 370), le rapport Formula Student complet,
   l'EIGSI en 3D et le dépliant sur AdviCEMS, la charte graphique sur « Ce portfolio ».
   Le tir du laser et la section sur l'IA sont retirés (ils restent dans l'historique git).
+- 22 décembre 2026 : version anglaise de tout le site (`en/`), bouton FR | EN dans l'en-tête.

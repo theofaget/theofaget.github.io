@@ -157,7 +157,7 @@
 }
 @media (max-width: 760px) {
   .case-cover .bw-media { aspect-ratio: 4 / 3; }
-  .bw-split { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .bw-split { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; }
   .bw-split > img { aspect-ratio: 4 / 3; }
   .case-meta { grid-template-columns: 1fr 1fr; }
   .brief-grid { grid-template-columns: 1fr; }

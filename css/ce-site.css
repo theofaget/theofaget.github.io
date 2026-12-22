@@ -218,12 +218,12 @@
 .ch-durations dd { font: 400 1.45rem/1 var(--f-serif); white-space: nowrap; }
 
 @media (max-width: 1000px) {
-  .ch-block { grid-template-columns: 1fr; gap: 1.4rem; }
+  .ch-block { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
   .ch-label p { max-width: 34rem; }
-  .ch-anatomy { grid-template-columns: 1fr; }
+  .ch-anatomy { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .ch-logo-grid, .ch-fonts, .ch-motion, .ch-comp { grid-template-columns: 1fr; }
+  .ch-logo-grid, .ch-fonts, .ch-motion, .ch-comp { grid-template-columns: minmax(0, 1fr); }
   .ch-swatches { grid-template-columns: 1fr 1fr; gap: .75rem; }
   .ch-swatch dl div { flex-direction: column; gap: 0; }
   .ch-scale li { grid-template-columns: 1fr; }

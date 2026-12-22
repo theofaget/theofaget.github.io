@@ -15,6 +15,7 @@ dossiers/                 Les pages, toujours le même plan
   ce-site.html            Ce portfolio : la vue éclatée, puis la charte graphique
   cea-lmj.html, g2e.html, enedis.html
                           Anciennes adresses : elles renvoient vers stages.html#cea, #g2e, #enedis
+en/                       La version anglaise : mêmes pages, mêmes noms (en/index.html, en/dossiers/…)
 css/
   fonts.css               Les polices
   base.css                Commun : couleurs, en-tête, menu Projets, boutons, fenêtre de navigateur, pied de page
@@ -33,8 +34,20 @@ images/                   theo.jpg, bureau-*, un dossier par projet
   advicems/eigsi.*        La maquette : géométrie (.bin), réglages (.json), ombre (-ombre.png), image fixe (-apercu.jpg)
 docs/                     Le rapport Formula Student en PDF
 cv/CV-Theo-Faget.pdf
-favicon.svg, apple-touch-icon.png, og.jpg (aperçu affiché quand on partage le lien)
+favicon.svg, apple-touch-icon.png
+og.jpg, og-en.jpg         Aperçu affiché quand on partage le lien, en français et en anglais
 ```
+
+## Deux langues
+
+Chaque page existe en français (à la racine) et en anglais (dans `en/`).
+**Une modification de contenu se fait dans les deux fichiers** : `dossiers/stages.html` et `en/dossiers/stages.html`, etc.
+- Les pages anglaises utilisent les mêmes images, CSS et JS, avec un `../` de plus dans les chemins.
+- Le bouton FR | EN de l'en-tête (`.lang`) mène à la même page dans l'autre langue ; l'ancre suit (`#g2e`, `#rapport`…).
+- Chaque `<head>` déclare les deux versions (`hreflang`), pour les moteurs de recherche.
+- Le CV n'existe qu'en français : les boutons anglais disent « Download CV (FR) ». Pour un CV anglais,
+  ajouter `cv/CV-Theo-Faget-EN.pdf` et changer les liens CV des pages de `en/`.
+- Le rapport Formula Student est en anglais dans les deux versions ; le dépliant AdviCEMS reste en français.
 
 ## Travailler dans VSCode
 
@@ -48,8 +61,8 @@ favicon.svg, apple-touch-icon.png, og.jpg (aperçu affiché quand on partage le 
 - **Les fenêtres de l'accueil** : `index.html`. Chaque fenêtre est un `<a class="win">` vers une page,
   avec une mini-page dessinée en HTML. Le portable contient la vraie introduction et le bouton CV.
 - **Profil et contact** : sections `id="profil"` et `id="contact"` de `index.html`.
-- **L'en-tête** : Profil, le menu Projets (groupes Stages et Projets) et CV. Il est recopié dans les 5 pages :
-  une modification, c'est 5 fichiers.
+- **L'en-tête** : Profil, le menu Projets (groupes Stages et Projets), FR | EN et CV. Il est recopié dans les 10 pages
+  (5 en français, 5 en anglais) : une modification, c'est 10 fichiers.
 - **Un stage** : un bloc `<article class="stage" id="…">` de `dossiers/stages.html`. À gauche l'en-tête
   (titre, période, lieu, outils), à droite la couverture, ce que j'ai fait et le résultat.
 - **Une page projet** : même plan partout. Titre et chapeau, infos, couverture,
@@ -80,7 +93,7 @@ Dans une page projet, chaque action a une image, dans un bloc `<figure class="wo
 
 1. Dupliquer une page de `dossiers/` et changer le contenu. Garder la page courte : 2 à 4 actions.
 2. Mettre à jour le lien « Projet suivant » en bas de la page précédente.
-3. Ajouter le projet au menu Projets des 5 pages.
+3. Ajouter le projet au menu Projets des 10 pages, et faire la page anglaise dans `en/dossiers/`.
 4. Créer `images/<nom-du-projet>/`.
 
 L'accueil a 5 fenêtres : un projet de plus se trouve par le menu, ou prend la place d'une fenêtre.
@@ -99,7 +112,7 @@ L'accueil a 5 fenêtres : un projet de plus se trouve par le menu, ou prend la p
 GitHub Pages publie la branche `main`, dossier racine. Commit puis push (dans VSCode : Source Control → Commit → Sync) :
 le site est à jour en 1 à 2 minutes.
 
-Si l'adresse change, remplacer `https://theofaget.github.io` dans les balises `canonical` et `og:` de chaque page
+Si l'adresse change, remplacer `https://theofaget.github.io` dans les balises `canonical`, `alternate` et `og:` de chaque page
 (Ctrl+Shift+H dans VSCode pour remplacer partout).
 
 ## Qualité
