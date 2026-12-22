@@ -1,7 +1,7 @@
 /* =====================================================================
    DOSSIER — les pages projet
-   Toujours le même plan : couverture, l'essentiel, ce que j'ai fait,
-   projet suivant. Les éléments propres à une page sont en fin de fichier.
+   Toujours le même plan : couverture, l'essentiel, ce que j'ai fait.
+   Les éléments propres à une page sont en fin de fichier.
    ===================================================================== */
 
 /* ------------------------------------------------------------ Couverture */
@@ -62,6 +62,10 @@
   -webkit-mask-image: var(--fade); mask-image: var(--fade);
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
+/* Schéma chargé de texte : affiché en entier, sur une colonne plus large */
+.work-item:has(.work-fig--chart) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.work-fig--chart .work-media { aspect-ratio: auto; padding: clamp(.6rem, 1.5vw, 1.1rem); background: #fff; }
+.work-fig--chart .work-media > img { height: auto; object-fit: contain; }
 .work-fig figcaption { margin-top: .75rem; font-size: .8125rem; color: var(--ink-2); }
 .work-n { font: italic 400 1.35rem/1 var(--f-serif); color: var(--ink-2); }
 .work-text h3 { margin-top: .8rem; font: 400 clamp(1.7rem, 2.6vw, 2.3rem)/1.1 var(--f-serif); letter-spacing: -.015em; }
@@ -74,23 +78,9 @@
 .plate .work-media { aspect-ratio: auto; padding: clamp(1rem, 3vw, 2.5rem); }
 .plate figcaption { margin-top: .75rem; font-size: .8125rem; color: var(--ink-2); }
 
-/* ------------------------------------------------------------ Projet suivant */
-.next {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
-  margin: clamp(5rem, 10vw, 8rem) 0 clamp(4rem, 8vw, 6rem);
-  padding: clamp(1.75rem, 4vw, 3.5rem);
-  border-radius: 18px; background: var(--dark); color: #fff;
-  transition: transform .7s var(--ease), box-shadow .7s var(--ease);
-}
-.next:hover { transform: translateY(-4px); box-shadow: 0 30px 70px -30px rgba(0,0,0,.45); }
-.next .kicker { color: #A7A39D; }
-.next-title { margin-top: .9rem; font: 400 clamp(2.2rem, 5vw, 4rem)/1 var(--f-serif); letter-spacing: -.025em; }
-.next-go { display: inline-flex; gap: .5em; margin-top: 1.6rem; font-size: .9375rem; color: #C9C6C1; }
-.next-go span { transition: transform .4s var(--ease); }
-.next:hover .next-go span { transform: translateX(4px); }
-.next-img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); }
-.next-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.next:hover .next-img img { transform: scale(1.04); }
+/* Capture d'écran entière dans une fenêtre (AdviCEMS : l'outil) */
+.shot { margin-top: 0; }
+.shot-img { display: block; width: 100%; height: auto; }
 
 /* ------------------------------------------------------------ Notes et crédits */
 .case-note { margin-top: 2rem; max-width: 46rem; font-size: .8125rem; color: var(--ink-2); }
@@ -100,44 +90,11 @@
    ÉLÉMENTS PROPRES À UNE PAGE
    ===================================================================== */
 
-/* G2E : l'étiquette énergie, de B (actuel) à A (simulé) */
-.dpe { display: grid; gap: 6px; width: 100%; }
-.dpe li { display: flex; align-items: center; gap: .9rem; }
-.dpe span { flex: none; display: flex; align-items: center; width: var(--w); height: clamp(1.7rem, 3vw, 2.2rem); padding-left: .8rem; border-radius: 4px 999px 999px 4px; background: #ECEBE7; font: 600 .875rem/1 var(--f-sans); color: var(--ink-2); }
-.dpe em { font-style: normal; font-size: .8125rem; color: var(--ink-2); white-space: nowrap; }
-.dpe .is-now span { background: #8E8B86; color: #fff; }
-.dpe .is-after span { background: var(--ink); color: #fff; }
-.dpe .is-now em, .dpe .is-after em { color: var(--ink); font-weight: 500; }
-.js .dpe span { transform: scaleX(.2); transform-origin: left; transition: transform 1.2s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
-.js .is-shown .dpe span { transform: none; }
-
 /* Enedis : 73 carrés, un par poste source */
 .tally { display: grid; grid-template-columns: repeat(var(--cols, 15), minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 30rem; }
 .tally i { aspect-ratio: 1; border-radius: 3px; background: var(--ink); }
 .js .tally i { opacity: 0; transform: scale(.4); transition: opacity .5s, transform .7s var(--ease); transition-delay: calc(var(--k) * 14ms + .3s); }
 .js .is-shown .tally i { opacity: 1; transform: none; }
-
-/* AdviCEMS : le pivot */
-.pivot { display: grid; gap: 1rem; width: 100%; }
-.pivot > div { padding: 1.3rem 1.4rem; border-radius: 10px; background: var(--bg); }
-.pivot > div.is-after { background: var(--ink); color: #fff; }
-.pivot span { font: 600 .6875rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
-.pivot .is-after span { color: #A7A39D; }
-.pivot strong { display: block; margin-top: .6rem; font: 400 clamp(1.15rem, 1.8vw, 1.45rem)/1.25 var(--f-serif); }
-.pivot i { justify-self: center; font: normal 1.4rem/1 var(--f-sans); color: var(--ink-2); }
-
-/* Formula Student : la répartition des 229 kg */
-.split { padding: clamp(1.75rem, 4vw, 3rem); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow-soft); }
-.split-total { display: flex; align-items: baseline; gap: .25em; font: 300 clamp(4rem, 11vw, 8.5rem)/.9 var(--f-serif); letter-spacing: -.04em; }
-.split-total small { font: italic 400 .26em var(--f-serif); letter-spacing: 0; color: var(--ink-2); }
-.split-track { display: flex; gap: 3px; height: clamp(2.6rem, 5vw, 3.6rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); border-radius: 10px; overflow: hidden; }
-.split-track span { flex: var(--p) 1 0; background: var(--c); }
-.js .split-track { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease) .2s; }
-.js .is-shown .split-track { clip-path: inset(0); }
-.split-legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
-.split-legend li { display: grid; gap: .3rem; padding-top: .8rem; border-top: 3px solid var(--c); font-size: .875rem; color: var(--ink-2); }
-.split-legend b { font: 400 1.6rem/1 var(--f-serif); color: var(--ink); }
-.split figcaption { margin-top: 1.6rem; font-size: .8125rem; color: var(--ink-2); }
 
 /* AdviCEMS : le dépliant de prospection, recto et verso, posés comme des feuilles imprimées */
 .leaflet { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); align-items: start; padding: clamp(1.25rem, 3.5vw, 3rem); border-radius: 18px; background: #E9E8E4; }
@@ -152,9 +109,6 @@
 /* =====================================================================
    TABLETTE ET TÉLÉPHONE
    ===================================================================== */
-@media (max-width: 1000px) {
-  .split-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 760px) {
   .case-cover .bw-media { aspect-ratio: 4 / 3; }
   .bw-split { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; }
@@ -163,15 +117,12 @@
   .brief-grid { grid-template-columns: 1fr; }
   .work-item { grid-template-columns: 1fr; }
   .work-item:nth-child(even) .work-fig { order: 0; }
-  .next { grid-template-columns: 1fr; }
-  .next-img { order: -1; }
-  .split-legend { grid-template-columns: 1fr 1fr; }
+  .work-item:has(.work-fig--chart) { grid-template-columns: 1fr; }
   .leaflet { grid-template-columns: 1fr; }
   .leaflet-face:nth-child(2) { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js .case-cover .bw, .js .dpe span, .js .tally i { transform: none; opacity: 1; }
-  .js .split-track { clip-path: none; }
+  .js .case-cover .bw, .js .tally i { transform: none; opacity: 1; }
 }
 
 /* ------------------------------------------------------------ Maquette 3D (js/maquette.js) */

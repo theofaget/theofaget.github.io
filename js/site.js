@@ -1,7 +1,7 @@
 /* =====================================================================
    SITE — commun à toutes les pages
-   En-tête, menu Projets, apparitions, carrés, sommaire des longs
-   documents, copie de l'adresse. Sans bibliothèque.
+   En-tête, menu Projets, apparitions, carrés, frise des stages,
+   copie de l'adresse. Sans bibliothèque.
    ===================================================================== */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,19 +55,12 @@
     reveals.forEach(el => el.classList.add('is-shown'));
   }
 
-  /* ---- Sommaire d'un long document : le passage en cours est surligné */
-  document.querySelectorAll('[data-toc]').forEach(toc => {
-    const pairs = [...toc.querySelectorAll('a[href^="#"]')]
-      .map(a => [a, document.getElementById(a.hash.slice(1))]).filter(p => p[1]);
-    let tick = 0;
-    const spy = () => {
-      tick = 0;
-      let cur = null;
-      pairs.forEach(([a, s]) => { if (s.getBoundingClientRect().top <= innerHeight * .3) cur = a; });
-      pairs.forEach(([a]) => { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    };
-    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true });
-    spy();
+  /* ---- Frise des stages : le repère « Aujourd'hui », à sa place entre deux dates */
+  document.querySelectorAll('[data-frise]').forEach(f => {
+    const [a, b] = f.dataset.frise.split('/').map(d => Date.parse(d));
+    const x = (Date.now() - a) / (b - a);
+    const now = f.querySelector('.xp-now');
+    if (now && x > 0 && x < 1) { now.style.setProperty('--x', (x * 100).toFixed(2) + '%'); now.hidden = false; }
   });
 
   /* ---- Copier l'adresse e-mail */
@@ -85,7 +78,7 @@
     });
   });
 
-  /* ---- Changer de langue sans perdre sa place : l'ancre suit (#g2e, #rapport…) */
+  /* ---- Changer de langue sans perdre sa place : l'ancre suit (#g2e, #outil…) */
   document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
     if (location.hash && !a.hash) a.hash = location.hash;
   }));

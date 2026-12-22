@@ -136,9 +136,6 @@
 .ch-sizes { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: clamp(1.2rem, 3vw, 2.2rem); }
 .ch-sizes > span { display: grid; justify-items: center; gap: .7rem; }
 .ch-sizes small { font-size: .75rem; color: var(--ink-2); white-space: nowrap; }
-.ch-donts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.ch-donts li { position: relative; display: grid; justify-items: center; gap: .9rem; padding: 1.4rem .8rem 1.1rem; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow-soft); font-size: .8125rem; text-align: center; color: var(--ink-2); }
-.ch-donts li::after { content: ""; position: absolute; left: 50%; top: 2.7rem; width: 5.2rem; height: 2px; border-radius: 2px; background: #C8453A; transform: translate(-50%, -50%) rotate(-32deg); }
 
 /* 02 · Couleurs */
 .ch-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
@@ -228,8 +225,6 @@
   .ch-swatch dl div { flex-direction: column; gap: 0; }
   .ch-scale li { grid-template-columns: 1fr; }
   .ch-scale-s { grid-column: auto; }
-  .ch-donts { gap: .6rem; }
-  .ch-donts li { padding-inline: .4rem; font-size: .75rem; }
 }
 
 /* ------------------------------------------------------------ Écrans */
