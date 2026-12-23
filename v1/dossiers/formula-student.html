@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Formula Student — Théo Faget</title>
-  <meta name="description" content="Premier bilan carbone de la monoplace de l&#x27;EIGSI Formula Team pour Formula Student 2025 : analyse du berceau à la sortie d&#x27;usine du châssis et de l&#x27;aérodynamique, 229 kg CO₂e.">
+  <title>Formula Student, bilan carbone — Théo Faget</title>
+  <meta name="description" content="Le premier bilan carbone de la monoplace de l'EIGSI Formula Team pour Formula Student 2025&#160;: 229 kg CO₂e, châssis et aérodynamique, et mon rapport en PDF.">
   <meta name="robots" content="noindex">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Formula Student — Théo Faget">
-  <meta property="og:description" content="Le premier bilan carbone d&#x27;une monoplace étudiante : 229 kg CO₂e, et un levier clair, les matériaux.">
+  <meta property="og:title" content="Formula Student, bilan carbone — Théo Faget">
+  <meta property="og:description" content="Le premier bilan carbone d'une monoplace étudiante, et mon rapport à télécharger.">
   <meta property="og:url" content="https://theofaget.github.io/v1/dossiers/formula-student.html">
   <meta property="og:image" content="https://theofaget.github.io/v1/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/textes.css">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body class="case">
@@ -57,16 +58,18 @@
       <h1 class="case-title" id="case-title" style="--case-title-size: 13.5vw">Formula Student</h1>
       <p class="case-lead">Mesurer pour la première fois l'empreinte carbone de notre monoplace, pour savoir où agir.</p>
       <div class="case-graphic">
-        <figure class="case-render">
-          <img src="../images/formula-student/maquette.jpg" alt="Maquette numérique de la monoplace, vue de trois quarts avant" width="1440" height="960">
-          <figcaption>Maquette numérique de la monoplace. Image EIGSI Formula Team</figcaption>
+        <figure class="case-render case-render--court">
+          <img src="../../images/formula-student/maquette.jpg" alt="Maquette numérique de la monoplace, vue de trois quarts avant" width="1440" height="960">
+          <figcaption>La maquette numérique. Image EIGSI Formula Team</figcaption>
         </figure>
       </div>
-      <dl class="cartouche">
+      <a class="cover-cue link" href="../../docs/carbon-footprint-formula-student-2025.pdf" download>Télécharger mon rapport ↓</a>
+      <dl class="cartouche cartouche--fs">
         <div class="cartouche-key"><dt>Projet</dt><dd>2024–2025</dd></div>
         <div><dt>Équipe</dt><dd>Cost Report Team</dd></div>
         <div><dt>Cadre</dt><dd>Formula Student UK, 2025</dd></div>
-        <div><dt>EIGSI Formula Team</dt><dd>8ᵉ sur 41, Concept Class</dd></div>
+        <div><dt>EIGSI Formula Team</dt><dd>8ᵉ sur 41 en Concept Class, 1<sup>re</sup> équipe française</dd></div>
+        <div><dt>Jugements</dt><dd>8ᵉ en Design et Cost judging</dd></div>
       </dl>
     </section>
 
@@ -74,88 +77,37 @@
     <section class="brief" data-theme="encre" aria-label="L'essentiel">
       <dl class="brief-lines">
         <div><dt>Contexte</dt><dd>En 2025, Formula Student impose pour la première fois un bilan carbone du prototype à toutes les équipes.</dd></div>
-        <div><dt>Mon rôle</dt><dd>J'ai réalisé seul tout le bilan carbone du châssis et de l'aérodynamique, au sein de la Cost Report Team.</dd></div>
-        <div><dt>Résultat</dt><dd>Le nez et le fond plat concentrent 78&#160;% des émissions. Le premier levier, ce sont les matériaux.</dd></div>
+        <div><dt>Mon rôle</dt><dd>J'ai réalisé le bilan carbone du châssis et de l'aérodynamique, au sein de la Cost Report Team.</dd></div>
+        <div><dt>Résultat</dt><dd>Le nez et le fond plat concentrent 78&#160;% des émissions&#160;: le premier levier, ce sont les matériaux.</dd></div>
       </dl>
-
-      <figure class="breakdown" data-reveal aria-label="Répartition des 229 kg de CO₂ équivalent : nez 40,9 %, fond plat 37 %, châssis 12,2 %, entoilage 7,8 %, transport aéro 2,1 %.">
-        <p class="breakdown-total"><span data-count="229">229</span><span class="cote-unit">kg CO<sub>2</sub>e</span></p>
-        <div class="breakdown-bar" aria-hidden="true">
-          <span data-part="nez" style="--p: 40.9; --c: var(--signal)"></span>
-          <span data-part="fond" style="--p: 37; --c: var(--calque)"></span>
-          <span data-part="chassis" style="--p: 12.2; --c: #9AA1AC"></span>
-          <span data-part="ent" style="--p: 7.8; --c: #575E69"></span>
-          <span data-part="trans" style="--p: 2.1; --c: #2E3644"></span>
-        </div>
-        <ul class="breakdown-legend" aria-hidden="true">
-          <li data-part="nez" style="--c: var(--signal)"><i></i><b>40,9&#160;%</b><span>Le nez</span></li>
-          <li data-part="fond" style="--c: var(--calque)"><i></i><b>37&#160;%</b><span>Le fond plat</span></li>
-          <li>
-            <ul class="breakdown-rest">
-              <li data-part="chassis" style="--c: #9AA1AC"><i></i><b>12,2&#160;%</b><span>Le châssis</span></li>
-              <li data-part="ent" style="--c: #575E69"><i></i><b>7,8&#160;%</b><span>L'entoilage</span></li>
-              <li data-part="trans" style="--c: #2E3644"><i></i><b>2,1&#160;%</b><span>Transport aéro</span></li>
-            </ul>
-          </li>
-        </ul>
-        <figcaption class="breakdown-note">Pièces de châssis et d'aérodynamique analysées, du berceau à la sortie d'usine. Le groupe motopropulseur et l'électronique ne font pas partie du périmètre.</figcaption>
-      </figure>
     </section>
 
-    <!-- ======================================================== CE QUE J'AI FAIT -->
-    <section class="actions" aria-labelledby="fait-title">
-      <h2 class="section-title" id="fait-title">Ce que j'ai fait</h2>
-      <div class="action-list">
-        <article class="action">
-          <figure class="action-fig" data-reveal>
-            <div class="action-media"><img src="../images/formula-student/chassis.jpg" alt="Châssis tubulaire de la monoplace en cours de montage" width="900" height="1200" loading="lazy"></div>
-            <figcaption>Le châssis en cours de montage. Photo EIGSI Formula Team</figcaption>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">01</p>
-            <h3>Cadrer le périmètre</h3>
-            <p>Une analyse «&#160;cradle-to-gate&#160;», comme l'impose le règlement&#160;: matières premières, fabrication et transport entre chaque étape.</p>
-            <p class="action-tools">Règlement Formula Student 2025</p>
-          </div>
-        </article>
-
-        <article class="action">
-          <figure class="action-fig" data-reveal>
-            <div class="action-media"><img src="../images/formula-student/fond-plat.jpg" alt="Le fond plat sous bâche à vide pendant l'infusion, tissu de lin sur le moule" width="900" height="1200" loading="lazy"></div>
-            <figcaption>Le fond plat sous bâche à vide. Photo EIGSI Formula Team</figcaption>
-          </figure>
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">02</p>
-            <h3>Suivre chaque pièce</h3>
-            <p>Chaque étape reçoit un code de référence. Quantités issues de la CAO, des fiches techniques et de l'équipe, multipliées par des facteurs d'émission reconnus.</p>
-            <p class="action-tools">ADEME Base Carbone, Ecoinvent v3.9</p>
-          </div>
-        </article>
-
-        <article class="action action--text">
-          <div class="action-text">
-            <p class="action-n" aria-hidden="true">03</p>
-            <h3>Lire le résultat avec recul</h3>
-            <p>Sur l'aérodynamique, 95,8&#160;% des émissions viennent des matières premières, et le transport reste marginal. Certaines données restent estimées&#160;: le rapport les signale et propose de les relever dès la conception. L'écurie termine 8ᵉ sur 41 en Concept Class, 1<sup>re</sup> équipe française, 5ᵉ en Business Plan et 8ᵉ en Design et Cost judging.</p>
-          </div>
-        </article>
+    <section class="case-section" aria-label="Photos de l'écurie">
+      <div class="strip2">
+        <figure><img src="../../images/formula-student/chassis.jpg" alt="Châssis tubulaire de la monoplace en cours de montage" width="900" height="1200" loading="lazy"><figcaption>Le châssis en cours de montage</figcaption></figure>
+        <figure><img src="../../images/formula-student/fond-plat.jpg" alt="Le fond plat sous bâche à vide pendant l'infusion, tissu de lin sur le moule" width="900" height="1200" loading="lazy"><figcaption>Le fond plat sous bâche à vide</figcaption></figure>
       </div>
+      <p class="case-note2">Photos et images&#160;: EIGSI Formula Team.</p>
     </section>
 
     <figure class="plate plate--photo" data-reveal>
-      <img src="../images/formula-student/piste.jpg" alt="La monoplace de l'écurie poussée par l'équipe sur la piste de Silverstone" width="1500" height="1000" loading="lazy">
+      <img src="../../images/formula-student/piste.jpg" alt="La monoplace de l'écurie poussée par l'équipe sur la piste de Silverstone" width="1500" height="1000" loading="lazy">
       <span class="cote-line" data-reveal></span>
       <figcaption>La monoplace de l'écurie à Silverstone. Photo EIGSI Formula Team</figcaption>
     </figure>
 
-    <section class="takeaway" aria-label="À retenir">
-      <p>Le choix des matériaux et la conception sont les premiers leviers pour réduire l'empreinte d'une monoplace.</p>
+    <!-- ======================================================== MON RAPPORT, EN PDF -->
+    <section class="case-section" id="rapport" aria-labelledby="rapport-title">
+      <div class="report1-grid">
+        <figure class="report1-cover"><img src="../../images/formula-student/rapport/logo.png" alt="" width="480" height="480" loading="lazy"></figure>
+        <div>
+          <p class="report1-k">Mon rapport</p>
+          <h2 class="section-title" id="rapport-title">Carbon Footprint, Formula Student 2025</h2>
+          <p class="report1-lead">Mon rapport, en anglais&#160;: méthode, résultats, analyse critique et annexes.</p>
+          <p class="report1-actions"><a class="btn btn--fill" href="../../docs/carbon-footprint-formula-student-2025.pdf" download>Télécharger le PDF</a><span>19 pages · 0,9 Mo</span></p>
+        </div>
+      </div>
     </section>
-
-    <a class="case-next" href="cea-lmj.html" data-theme="encre">
-      <span>Projet suivant</span>
-      <strong>Laser Mégajoule</strong>
-    </a>
   </main>
 
   <footer class="site-footer">
@@ -165,7 +117,7 @@
       <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
       <div><dt>Ce site</dt><dd><a class="link" href="ce-site.html">Comment il est fait</a></dd></div>
     </dl>
-    <p class="site-credit">Conçu par Théo Faget, développé avec Claude Code</p>
+    <p class="site-credit">Conçu par moi, écrit avec Claude Code</p>
   </footer>
 
   <div class="cursor" aria-hidden="true"></div>

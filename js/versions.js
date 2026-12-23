@@ -26,7 +26,7 @@
     const p = en ? path.slice(3) : path;
     if (p === 'dossiers/experiences.html') {
       other = 'v1/dossiers/' + ({ g2e: 'g2e', enedis: 'enedis' }[hash] || 'cea-lmj') + '.html';
-    } else if (['dossiers/advicems.html', 'dossiers/formula-student.html', 'dossiers/ce-site.html'].includes(p)) {
+    } else if (['dossiers/advicems.html', 'dossiers/formula-student.html', 'dossiers/startpage.html', 'dossiers/ce-site.html'].includes(p)) {
       other = 'v1/' + p;
     } else {
       other = 'v1/';

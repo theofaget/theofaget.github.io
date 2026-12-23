@@ -17,7 +17,7 @@ dossiers/                 Les pages, toujours le même plan
   stages.html, cea-lmj.html, g2e.html, enedis.html
                           Anciennes adresses : elles renvoient vers experiences.html (et son ancre)
 en/                       La version anglaise : mêmes pages, mêmes noms (en/index.html, en/dossiers/…)
-v1/                       L'ancienne version (avant la refonte de décembre 2026), gardée telle quelle pour comparer
+v1/                       L'ancienne version (son design de novembre 2026, avec les textes de la nouvelle), pour comparer
 css/
   fonts.css               Les polices
   base.css                Commun : couleurs, en-tête, menu Projets, boutons, fenêtre de navigateur, pied de page
@@ -56,12 +56,18 @@ Chaque page existe en français (à la racine) et en anglais (dans `en/`).
 
 ## Deux versions, le temps de choisir
 
-L'ancienne version du site (commit `716d80d`, « planche technique » de novembre 2026) est servie dans `v1/`.
+L'ancienne version du site (le design « planche technique » de novembre 2026, commit `716d80d`) est servie dans `v1/`.
+Elle porte les mêmes textes que la nouvelle : seul le design change entre les deux.
 Un sélecteur « Ancienne | Nouvelle » (`js/versions.js`) est posé sur chaque page des deux versions : en haut au centre
 sur ordinateur, en bas à gauche sur téléphone (au-dessus des barres fixes). Il mène à la page équivalente de l'autre version
-(les trois stages de `v1/` ↔ `experiences.html#cea`, `#g2e`, `#enedis` ; Startpage, qui n'existe pas dans `v1/`, ↔ l'accueil).
+(les trois stages de `v1/` ↔ `experiences.html#cea`, `#g2e`, `#enedis` ; les autres pages ↔ la page du même nom).
 - Les pages de `v1/` sont en `noindex` : les moteurs de recherche ne référencent que la nouvelle version.
-- `v1/` n'est plus modifiée : ses textes et photos sont ceux de novembre.
+- Les pages de `v1/` reprennent celles de `716d80d` : même habillage (en-tête, cadre, pied, composants),
+  avec les textes de la nouvelle version. Les composants
+  ajoutés (mosaïque, dépliant, maquette 3D, rapport, schéma de Startpage) sont dans `v1/css/textes.css`.
+- Un texte changé dans la nouvelle version doit être reporté dans `v1/` tant que les deux coexistent.
+- Retirés de `v1/` en décembre, comme dans la nouvelle version : le tir du laser, le DPE de l'Esterel, les loisirs
+  (« Ce qui m'alimente »), le détail du bilan carbone, la section IA et les captures du portfolio. Ils restent dans `716d80d`.
 - **Une fois la version choisie** : supprimer `v1/` et `js/versions.js`, et retirer la ligne `versions.js` des pages
   (le gabarit `page()` du générateur, `index.html`, puis reconstruire l'anglais). Si l'ancienne gagne, la remettre à la racine.
 

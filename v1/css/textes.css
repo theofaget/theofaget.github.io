@@ -1,0 +1,137 @@
+/* =====================================================================
+   v1 : COMPOSANTS AJOUTÉS (décembre 2026)
+   L'ancienne version reprend les textes de la nouvelle. Ces règles
+   habillent, dans son style (angles droits, jaune signal, encre), ce
+   qu'elle n'avait pas : mosaïque de photos, dépliant, capture d'outil,
+   bloc du rapport, maquette 3D, schéma et chiffres de Startpage.
+   ===================================================================== */
+
+/* Quatre missions sur une ligne */
+.phases--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Couverture G2E : le bureau et deux relevés */
+.mosaic-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px; aspect-ratio: 16 / 10; max-height: 28svh; }
+.mosaic-grid img { width: 100%; height: 100%; min-height: 0; object-fit: cover; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; transition: filter var(--t) var(--ease); }
+.mosaic-grid img:first-child { grid-row: span 2; }
+.mosaic-grid:hover img { filter: none; mix-blend-mode: normal; }
+.mosaic figcaption, .shot-plate figcaption, .leaflet2 figcaption, .strip2 figcaption, .maquette-fig figcaption {
+  margin-top: .6rem; font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); line-height: 1.35; color: var(--fg-2);
+}
+
+/* Startpage : la capture de l'accueil, en couleur, dans un filet */
+.plate--shot img { height: auto; border: 1px solid var(--line); }
+
+/* Une capture d'écran pleine largeur */
+.shot-plate img { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.shot-plate > .cote-line { margin: 1.1rem 0 .7rem; }
+
+/* Le dépliant, ses deux faces */
+.leaflet2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.leaflet2 img { width: 100%; height: auto; border: 1px solid var(--line); }
+.leaflet2 a { display: block; }
+.case-note2 { margin-top: 1.4rem; max-width: 62ch; font-family: var(--f-serif); font-style: italic; color: var(--fg-2); }
+
+/* Formula Student : deux photos de l'atelier */
+.strip2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.strip2 img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 75%; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; transition: filter var(--t) var(--ease); }
+.strip2 img:hover { filter: none; mix-blend-mode: normal; }
+
+/* Formula Student : la maquette un peu plus basse, et la case longue du cartouche plus large */
+.case-render--court img { max-height: 28svh; }
+@media (min-width: 1100px) { .cartouche--fs { grid-template-columns: 1fr 1fr 1.1fr 2fr 1.2fr; } }
+
+/* Startpage : sans image en couverture, le chapeau prend la place libre */
+@media (min-width: 701px) { .case-lead--large { grid-column: 1 / span 9; max-width: 40ch; } }
+
+/* Une adresse longue se coupe plutôt que de pousser la page sur petit écran */
+.case-cover .cartouche dd { overflow-wrap: anywhere; }
+
+/* Lien d'action posé sur une couverture, comme « Aller directement au stage » */
+.cover-cue { grid-column: 8 / -1; grid-row: 2; align-self: end; justify-self: end; font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; }
+
+/* Le rapport Formula Student */
+.report1-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gutter); align-items: center; }
+.report1-cover { border: 1px solid var(--line); background: #fff; padding: clamp(1rem, 3vw, 2.5rem); }
+.report1-cover img { width: 100%; height: auto; }
+.report1-k { font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; margin-bottom: 1rem; }
+.report1-k::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; background: var(--signal); }
+.report1-lead { max-width: 40ch; font-family: var(--f-serif); font-size: clamp(1.25rem, 1.75vw, 1.65rem); font-weight: 330; line-height: 1.28; }
+.report1-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
+.report1-actions span { font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); color: var(--fg-2); }
+
+/* La maquette 3D d'AdviCEMS (script : js/maquette.js de la nouvelle version) */
+.maquette { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(120% 95% at 50% 30%, #F1F2EE 0%, var(--calque) 70%); }
+.maquette canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity .9s var(--ease); }
+.maquette canvas:active { cursor: grabbing; }
+.maquette-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: opacity .9s var(--ease); }
+.maquette.is-ready canvas { opacity: 1; }
+.maquette.is-ready .maquette-still { opacity: 0; }
+.maquette-bat {
+  position: absolute; left: 0; top: 0; margin: calc(-1.7rem - 14px) 0 0 -.85rem; width: 1.7rem; height: 1.7rem;
+  display: grid; place-items: center; background: var(--signal); color: var(--encre);
+  font-stretch: var(--wdth-condensed); font-weight: 700; font-size: .95rem; line-height: 1; pointer-events: none; opacity: 0; transition: opacity .5s;
+}
+.maquette-bat::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: var(--encre); }
+.maquette.is-ready .maquette-bat { opacity: 1; }
+.maquette-hint { position: absolute; left: 1rem; bottom: .8rem; font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; color: var(--fg-2); pointer-events: none; transition: opacity .6s; }
+.maquette.is-touched .maquette-hint, .maquette:not(.is-ready) .maquette-hint { opacity: 0; }
+
+/* Startpage : deux téléphones dans une même figure */
+.action-fig--phones .action-media { display: flex; justify-content: center; align-items: stretch; gap: 1rem; padding: .8rem 0; }
+.action-fig--phones .action-media > img { position: relative; inset: auto; width: auto; height: 100%; max-width: 48%; object-fit: contain; border: 1px solid var(--line); }
+
+/* Startpage : le schéma, trois blocs reliés */
+.archi1 { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 10vw, 9rem) minmax(0, 1fr) clamp(6rem, 10vw, 9rem) minmax(0, 1fr); align-items: stretch; }
+.archi1-node { padding-top: .9rem; border-top: 1px solid var(--line); }
+.archi1-node.is-key { border-top: 4px solid var(--signal); padding-top: calc(.9rem - 3px); }
+.archi1-k { font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; color: var(--fg-2); }
+.archi1-node h3 { margin-top: .4rem; font-size: clamp(1.7rem, 2.6vw, 2.75rem); font-stretch: var(--wdth-condensed); font-weight: 620; line-height: 1; }
+.archi1-node ul { margin-top: 1rem; display: grid; gap: .5rem; }
+.archi1-node li { position: relative; padding-left: 1rem; font-family: var(--f-serif); font-size: 1.05rem; line-height: 1.34; }
+.archi1-node li::before { content: ""; position: absolute; left: 0; top: .62em; width: .45rem; height: 1px; background: currentColor; }
+.archi1-link { position: relative; display: grid; place-items: center; padding: 0 .6rem; }
+.archi1-link::before { content: ""; position: absolute; left: .5rem; right: .5rem; top: 3.2rem; height: 2px; background: var(--fg); }
+.archi1-link::after { content: "⇄"; position: absolute; top: 3.2rem; left: 50%; transform: translate(-50%, -50%); padding: 0 .35rem; background: var(--bg); font-size: 1.1rem; line-height: 1; }
+.archi1-link span { position: absolute; top: .9rem; left: .4rem; right: .4rem; text-align: center; font-stretch: var(--wdth-expanded); font-size: .6875rem; line-height: 1.3; color: var(--fg-2); }
+.archi1-side { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.archi1-side h3 { font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; color: var(--fg-2); padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+.archi1-side li { padding: .55rem 0; border-bottom: 1px solid var(--line); font-family: var(--f-serif); font-size: 1.05rem; line-height: 1.3; }
+
+/* Startpage : les chiffres */
+.sp1-nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); margin-top: clamp(3rem, 6vw, 5rem); }
+.sp1-nums div { display: flex; flex-direction: column-reverse; padding-top: .9rem; border-top: 1px solid var(--line); }
+.sp1-nums dd { font-size: clamp(3rem, 6.5vw, 7rem); font-stretch: var(--wdth-condensed); font-weight: 620; line-height: .9; letter-spacing: -.02em; }
+.sp1-nums dt { margin-top: .5rem; font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; color: var(--fg-2); }
+.sp1-nums div:first-child { border-top: 4px solid var(--signal); padding-top: calc(.9rem - 3px); }
+.sp1-stack { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 2rem; font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 500; color: var(--fg-2); }
+.sp1-stack li::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .45rem; background: var(--signal); }
+
+/* Profil de l'accueil : le parcours est désormais le dernier bloc */
+.pf .pf-block:last-child { margin-bottom: 0; }
+
+/* Compétences de l'accueil : le titre et les projets, sans description */
+.skills--court li h3 + .skills-proof { margin-top: .6rem; }
+
+/* ------------------------------------------------------------ Écrans */
+@media (max-width: 1099px) {
+  .phases--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp1-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+}
+@media (max-width: 900px) {
+  .archi1 { grid-template-columns: minmax(0, 1fr); }
+  .archi1-link { height: 4.5rem; }
+  .archi1-link::before { left: 1rem; right: auto; top: .3rem; bottom: .3rem; width: 2px; height: auto; }
+  .archi1-link::after { top: 50%; left: 1rem; transform: translate(-50%, -50%) rotate(90deg); }
+  .archi1-link span { top: 50%; left: 2.4rem; right: 0; transform: translateY(-50%); text-align: left; }
+  .archi1-side { grid-template-columns: minmax(0, 1fr); }
+  .report1-grid { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+  .report1-cover { max-width: 16rem; }
+}
+@media (max-width: 700px) {
+  .phases--4 { grid-template-columns: minmax(0, 1fr); }
+  .leaflet2, .strip2 { grid-template-columns: minmax(0, 1fr); }
+  .sp1-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cover-cue { grid-column: 1; grid-row: auto; justify-self: start; }
+  .mosaic-grid { max-height: none; }
+  .maquette { aspect-ratio: 4 / 5; }
+}
