@@ -155,7 +155,7 @@ html[data-scrolled] .site-header { background: var(--ui-bg); border-bottom-color
 /* Le nom : THÉO / FAGET à la même taille, sur deux lignes, à gauche du portrait.
    main.js règle la taille : le mot le plus long prend la largeur de la colonne, sans manquer de place en hauteur. */
 .hero-name {
-  grid-column: 1 / span 8; grid-row: 4; align-self: end; z-index: 2; position: relative;
+  grid-column: 1 / span 8; grid-row: 4; align-self: center; z-index: 2; position: relative;
   display: flex; flex-direction: column; align-items: flex-start; row-gap: .07em;
   font-size: clamp(4rem, 16vw, 18rem); font-stretch: var(--wdth-condensed); font-weight: 560;
   line-height: .74; letter-spacing: 0;
