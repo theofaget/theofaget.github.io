@@ -41,7 +41,8 @@ Deux familles, auto-hébergées. Pas de troisième police ; les valeurs techniqu
 1. **La fenêtre de navigateur** (`.bw`, `.win`) : barre à trois points et adresse. C'est la signature du site :
    fenêtres de l'accueil, couverture de chaque page projet, plaques de la vue éclatée.
 2. **La carte** : blanche, arrondi de 12 px, ombre douce. En version sombre pour le contact.
-   **La feuille** : une grande carte de 22 px d'arrondi, une par stage, avec son numéro géant en filigrane.
+   **La feuille** : une carte de 22 px d'arrondi, une par stage, compacte pour tenir dans un écran (1366 × 768 compris) :
+   le nom (2 à 2,9 rem) et les faits à gauche, la photo à droite, les quatre missions en cartes dessous.
 3. **Le bouton pilule** : noir plein pour l'action principale (le CV), contour pour le reste.
    Les étiquettes (outils, compétences) reprennent la pilule en petit.
 4. **Le menu Projets** : une liste de cinq pages (Expériences professionnelles, AdviCEMS, Formula Student, Startpage,
@@ -103,3 +104,6 @@ s'ouvre sur toute la largeur, les blocs passent en une colonne.
 - 22 décembre 2026 : page « Expériences professionnelles » (frise et feuilles) à la place de « Stages », menu Projets à plat,
   plus de lien « projet suivant ». AdviCEMS : Pléiades, vraie photo du bâtiment, l'outil en fin de page, sans le pivot.
   Formula Student : le texte du rapport est retiré, le PDF reste. Nouvelle page Startpage.
+- 23 décembre 2026 : feuilles des stages compactes (un stage par écran). AdviCEMS : « Le projet » et « Pourquoi »
+  à la place de « Mon rôle ». Formula Student : « mon rapport ». L'ancienne version revient dans `v1/`,
+  avec un sélecteur « Ancienne | Nouvelle » sur toutes les pages, le temps de choisir.

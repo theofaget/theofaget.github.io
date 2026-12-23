@@ -17,6 +17,7 @@ dossiers/                 Les pages, toujours le même plan
   stages.html, cea-lmj.html, g2e.html, enedis.html
                           Anciennes adresses : elles renvoient vers experiences.html (et son ancre)
 en/                       La version anglaise : mêmes pages, mêmes noms (en/index.html, en/dossiers/…)
+v1/                       L'ancienne version (avant la refonte de décembre 2026), gardée telle quelle pour comparer
 css/
   fonts.css               Les polices
   base.css                Commun : couleurs, en-tête, menu Projets, boutons, fenêtre de navigateur, pied de page
@@ -31,6 +32,7 @@ js/
   vitrine.js              Accueil : entrée de la scène, profondeur qui suit la souris
   maquette.js             La maquette 3D, en WebGL, sans bibliothèque
   ce-site.js              La vue éclatée
+  versions.js             Le sélecteur « Ancienne | Nouvelle », chargé par les pages des deux versions
 fonts/                    Archivo et Newsreader, auto-hébergées (licence OFL)
 images/                   theo.jpg, bureau-*, un dossier par projet
   advicems/eigsi.*        La maquette : géométrie (.bin), réglages (.json), ombre (-ombre.png), image fixe (-apercu.jpg)
@@ -51,6 +53,17 @@ Chaque page existe en français (à la racine) et en anglais (dans `en/`).
   ajouter `cv/CV-Theo-Faget-EN.pdf` et changer les liens CV des pages de `en/`.
 - Restent en français dans les deux versions : le dépliant AdviCEMS, le schéma Pléiades, la capture de l'outil et celles de Startpage.
   Le rapport Formula Student (PDF) est en anglais.
+
+## Deux versions, le temps de choisir
+
+L'ancienne version du site (commit `716d80d`, « planche technique » de novembre 2026) est servie dans `v1/`.
+Un sélecteur « Ancienne | Nouvelle » (`js/versions.js`) est posé sur chaque page des deux versions : en haut au centre
+sur ordinateur, en bas à gauche sur téléphone (au-dessus des barres fixes). Il mène à la page équivalente de l'autre version
+(les trois stages de `v1/` ↔ `experiences.html#cea`, `#g2e`, `#enedis` ; Startpage, qui n'existe pas dans `v1/`, ↔ l'accueil).
+- Les pages de `v1/` sont en `noindex` : les moteurs de recherche ne référencent que la nouvelle version.
+- `v1/` n'est plus modifiée : ses textes et photos sont ceux de novembre.
+- **Une fois la version choisie** : supprimer `v1/` et `js/versions.js`, et retirer la ligne `versions.js` des pages
+  (le gabarit `page()` du générateur, `index.html`, puis reconstruire l'anglais). Si l'ancienne gagne, la remettre à la racine.
 
 ## Travailler dans VSCode
 

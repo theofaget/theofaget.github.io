@@ -1,7 +1,7 @@
 /* =====================================================================
    PAGE « EXPÉRIENCES PROFESSIONNELLES » : les trois stages sur une page.
-   Une frise en haut, puis une grande feuille par stage. Le premier, le
-   stage de fin d'études, est sur fond Nuit.
+   Une frise en haut, puis une feuille compacte par stage, qui tient dans
+   un écran. Le premier, le stage de fin d'études, est sur fond Nuit.
    ===================================================================== */
 
 /* ------------------------------------------------------------ En-tête */
@@ -53,79 +53,76 @@
   font: 600 .5625rem/1 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
 }
 
-/* ------------------------------------------------------------ Une feuille par stage */
-.xp { margin-top: clamp(3rem, 6vw, 5rem); scroll-margin-top: 5rem; }
+/* ------------------------------------------------------------ Une feuille par stage
+   Compacte, pour tenir dans un écran : le nom et les faits à gauche, la photo
+   à droite, puis les missions en quatre cartes et le pied (objectif, outils). */
+.xp { margin-top: clamp(2rem, 4vw, 3rem); scroll-margin-top: 4.75rem; }
 .xp-sheet {
-  position: relative; overflow: hidden;
-  padding: clamp(1.5rem, 4.5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
   border-radius: 22px; background: var(--paper); box-shadow: var(--shadow-soft);
 }
-.xp-n {
-  position: absolute; top: clamp(.5rem, 1.5vw, 1.25rem); right: clamp(1.25rem, 3.5vw, 3rem);
-  font: italic 300 clamp(5rem, 14vw, 12rem)/.9 var(--f-serif); letter-spacing: -.04em;
-  color: rgba(28, 27, 26, .07); pointer-events: none; user-select: none;
-}
-.xp-head { position: relative; }
+.xp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
+.xp-num { font: italic 400 .875rem/1 var(--f-serif); letter-spacing: 0; text-transform: none; margin-right: .35rem; }
 .xp-badge {
-  display: inline-block; margin-left: .7rem; padding: .3rem .6rem; border-radius: 999px; vertical-align: .1em;
-  background: var(--ink); color: #fff; font: 600 .625rem/1 var(--f-sans); letter-spacing: .14em;
+  display: inline-block; margin-left: .5rem; padding: .28rem .55rem; border-radius: 999px; vertical-align: .1em;
+  background: var(--ink); color: #fff; font: 600 .5938rem/1 var(--f-sans); letter-spacing: .14em;
 }
-.xp-name { margin-top: 1rem; font: 400 clamp(3rem, 9vw, 7.5rem)/.92 var(--f-serif); letter-spacing: -.035em; overflow-wrap: break-word; }
-.xp-sub { margin-top: 1rem; max-width: 34rem; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--ink-2); }
+.xp-name { margin-top: .7rem; font: 400 clamp(2rem, 3.4vw, 2.9rem)/1 var(--f-serif); letter-spacing: -.025em; overflow-wrap: break-word; }
+.xp-sub { margin-top: .5rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
 
-.xp-sheet .case-cover { margin-top: clamp(2rem, 4vw, 3rem); }
-.xp-sheet .case-cover .bw { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 24px 60px -28px rgba(0,0,0,.4); }
+.xp-facts { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+.xp-facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.xp-facts dt { font: 600 .6563rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.xp-facts dd { font: 400 1.05rem/1.35 var(--f-serif); }
 
-.xp-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; margin-top: clamp(2rem, 4vw, 2.75rem); border-top: 1px solid var(--line); }
-.xp-facts > div { padding-top: 1rem; }
-.xp-facts dt { font: 600 .6875rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
-.xp-facts dd { margin-top: .55rem; font: 400 clamp(1.1rem, 1.5vw, 1.3rem)/1.35 var(--f-serif); }
+.xp-sheet .case-cover { margin-top: 0; }
+.xp-sheet .case-cover .bw-media, .xp-sheet .bw-split, .xp-sheet .bw-mosaic { aspect-ratio: 16 / 9; }
+.xp-sheet .case-cover .bw { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 18px 40px -24px rgba(0,0,0,.4); }
+.xp-sheet .case-cover figcaption { margin-top: .5rem; font-size: .75rem; }
+.xp-sheet .bw-panel { gap: .8rem; padding: clamp(1rem, 2vw, 1.5rem); }
+.xp-sheet .bw-panel p { font-size: .75rem; }
+.xp-sheet .tally { gap: 3px; }
 
-.xp-h3 { margin-top: clamp(2.75rem, 5vw, 3.75rem); font: 600 .6875rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
-.xp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.4vw, 1.1rem); margin-top: 1.2rem; }
-.xp-cards li { display: grid; align-content: start; gap: .5rem; padding: 1.3rem 1.3rem 1.5rem; border-radius: 16px; background: var(--bg); }
-.xp-cards span { font: italic 400 1.05rem/1 var(--f-serif); color: var(--ink-2); }
-.xp-cards h4 { margin-top: .35rem; font: 400 clamp(1.3rem, 1.8vw, 1.55rem)/1.15 var(--f-serif); letter-spacing: -.01em; }
-.xp-cards p { font-size: .9375rem; line-height: 1.6; color: var(--ink-2); }
+.xp-h3 { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); font: 600 .6563rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.xp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: .8rem; }
+.xp-cards li { display: grid; align-content: start; gap: .3rem; padding: .85rem 1rem 1rem; border-radius: 14px; background: var(--bg); }
+.xp-cards span { font: italic 400 .875rem/1 var(--f-serif); color: var(--ink-2); }
+.xp-cards h4 { margin: .15rem 0 0; font: 400 1.15rem/1.2 var(--f-serif); letter-spacing: -.01em; }
+.xp-cards p { font-size: .8438rem; line-height: 1.5; color: var(--ink-2); }
 
-.xp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(1.75rem, 3vw, 2.25rem); }
-.xp-foot:not(:has(.xp-result)) { justify-content: flex-end; }
-.xp-result { flex: 1 1 26rem; display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.2rem; align-items: baseline; }
-.xp-result b { font: 600 .6875rem/1.4 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
-.xp-result span { font: 400 clamp(1.15rem, 1.6vw, 1.4rem)/1.4 var(--f-serif); }
+.xp-foot { display: grid; gap: 1rem; margin-top: .6rem; }
+.xp-result { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.xp-result b { font: 600 .6563rem/1.4 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.xp-result span { font: 400 1.05rem/1.35 var(--f-serif); }
+.xp-foot .tags { margin-top: .2rem; }
 .xp-foot .tags li { color: var(--ink-2); }
 
 /* ------------------------------------------------------------ Feuille Nuit */
 .xp-sheet.is-night { background: var(--night); color: #EDEBE7; box-shadow: 0 30px 80px -40px rgba(0,0,0,.6); }
-.is-night .xp-n { color: rgba(255, 255, 255, .07); }
 .is-night .kicker, .is-night .xp-facts dt, .is-night .xp-h3, .is-night .xp-result b, .is-night .xp-cards span { color: #8F8B85; }
 .is-night .xp-sub, .is-night .xp-cards p, .is-night .case-cover figcaption { color: #A7A39D; }
 .is-night .xp-badge { background: #EDEBE7; color: var(--night); }
-.is-night .xp-facts { border-top-color: rgba(255, 255, 255, .14); }
+.is-night .xp-facts, .is-night .xp-facts > div, .is-night .xp-result { border-color: rgba(255, 255, 255, .14); }
 .is-night .xp-cards li { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
 .is-night .tags li { border-color: rgba(255, 255, 255, .2); color: #C9C6C1; }
 .is-night .case-cover .bw { box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
 
 /* ------------------------------------------------------------ G2E : le bureau et deux relevés */
-.bw-mosaic { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; aspect-ratio: 21 / 9; background: var(--paper); }
+.bw-mosaic { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--paper); }
 .bw-mosaic img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
 .bw-mosaic img:first-child { grid-row: span 2; }
 
 /* ------------------------------------------------------------ Écrans */
 @media (max-width: 1000px) {
+  .xp-top { grid-template-columns: minmax(0, 1fr); }
   .xp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .xp-facts { grid-template-columns: minmax(0, 1fr); }
-  .xp-facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-  .is-night .xp-facts > div { border-bottom-color: rgba(255, 255, 255, .14); }
-  .xp-facts dd { margin-top: 0; font-size: 1.05rem; }
   .xp-cards { grid-template-columns: minmax(0, 1fr); }
-  .xp-cards li { padding: 1.1rem 1.2rem 1.25rem; gap: .35rem; }
-  .xp-cards h4 { margin-top: .2rem; }
-  .xp-result { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .bw-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; aspect-ratio: auto; }
-  .bw-mosaic img:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 4 / 3; }
+  .xp-sheet .bw-split { aspect-ratio: auto; }
+  .bw-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .xp-sheet .bw-mosaic { aspect-ratio: auto; }
+  .bw-mosaic img:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 16 / 9; }
   .bw-mosaic img { aspect-ratio: 4 / 3; }
 }
 /* Sur téléphone, chaque stage de la frise passe sur deux lignes : le nom, puis la barre */
