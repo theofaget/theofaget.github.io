@@ -124,7 +124,7 @@ Le jaune signal reste l'unique accent de l'interface.
 
 ```
 index.html
- Accueil       phrase, 2 boutons, portrait, FAGET, cartouche
+ Accueil       phrase, 2 boutons, portrait, THÉO / FAGET sur deux lignes, cartouche
  01 Projets    panneau CEA avec faisceaux, puis 6 cartes identiques sur 3 colonnes :
                AdviCEMS, G2E, Enedis, Formula Student, Startpage, Ce portfolio
  02 Compétences 5 domaines reliés aux projets, roue des logiciels
@@ -138,8 +138,14 @@ dossiers/formula-student.html  photos, puis mon rapport à télécharger
 dossiers/startpage.html    l'appli, puis comment elle est faite (schéma, chiffres, technologies)
 dossiers/ce-site.html      vue éclatée, couleurs, caractères, la roue en petit
 cv/                        le CV en page web, et son PDF
-en/                        la version anglaise, page pour page
+en/                        la version anglaise, page pour page, CV compris (en/cv/)
 ```
+
+- **Le nom, sur deux lignes** (23/12) : THÉO au-dessus de FAGET, à la même taille, en Archivo étroit (62 %),
+  dans les 8 colonnes à gauche du portrait. FAGET ne traverse plus la page et le prénom n'est plus un petit libellé.
+  `main.js` règle la taille : le mot le plus long remplit sa colonne, sans empiéter sur la phrase et le cartouche.
+  Les lettres montent toujours de leur masque, ligne par ligne, et s'épaississent sous le curseur.
+  Au téléphone, les deux lignes passent sous le portrait, à l'horizontale.
 
 - **Une fiche de stage = un écran** (`.xp1`, `css/textes.css`) : en-tête (numéro, nom, sous-titre, période / durée / lieu)
   à gauche, image à droite (mosaïque G2E, transformateur et 73 carrés), puis 4 phases et le résultat.

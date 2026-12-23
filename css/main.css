@@ -152,28 +152,26 @@ html[data-scrolled] .site-header { background: var(--ui-bg); border-bottom-color
 .hero-portrait figcaption { top: auto; bottom: 100%; padding-bottom: .5rem; }
 .hero-portrait figcaption span { margin-left: .6rem; color: var(--fg); }
 
-.hero-first {
-  grid-column: 1 / span 4; grid-row: 3; z-index: 2;
-  font-stretch: var(--wdth-expanded); font-weight: 400; font-size: var(--fs-lead);
-  letter-spacing: .01em; margin-bottom: .2em; padding-left: .35vw;
-}
+/* Le nom : THÉO / FAGET à la même taille, sur deux lignes, à gauche du portrait.
+   main.js règle la taille : le mot le plus long prend la largeur de la colonne, sans manquer de place en hauteur. */
 .hero-name {
-  grid-column: 1 / -1; grid-row: 4; z-index: 2; position: relative;
-  display: flex; justify-content: space-between;
-  font-size: var(--fs-mega); font-stretch: var(--wdth-condensed); font-weight: 560;
+  grid-column: 1 / span 8; grid-row: 4; align-self: end; z-index: 2; position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; row-gap: .07em;
+  font-size: clamp(4rem, 16vw, 18rem); font-stretch: var(--wdth-condensed); font-weight: 560;
   line-height: .74; letter-spacing: 0;
   margin-bottom: -.035em;
   pointer-events: none; user-select: none;
 }
-.hero-name span {
+.hero-word { display: flex; }
+.hero-name .l {
   display: inline-block;
   font-weight: var(--w, 560);
   will-change: font-weight;
 }
-/* Ouverture : lettres qui montent de leur masque */
-.js .hero-name { clip-path: inset(0 0 0 0); }
-.js .hero-name span { transform: translateY(105%); }
-.is-ready .hero-name span {
+/* Ouverture : les lettres montent de leur masque, ligne par ligne (le masque laisse passer l'accent du É) */
+.js .hero-word { clip-path: inset(-.4em -.2em 0 -.2em); }
+.js .hero-name .l { transform: translateY(140%); }
+.is-ready .hero-name .l {
   transform: none; transition: transform 1.25s var(--ease);
   transition-delay: calc(.25s + var(--i, 0) * .08s);
 }
@@ -542,7 +540,7 @@ html[data-scrolled] .site-header { background: var(--ui-bg); border-bottom-color
 
 @media print {
   .frame, .site-header, .quickbar, .cursor { display: none !important; }
-  .js .hero-name span, .js .g-bar, .js .cote-line { transform: none !important; }
+  .js .hero-name .l, .js .g-bar, .js .cote-line { transform: none !important; }
 }
 
 
@@ -919,6 +917,7 @@ html.lenis { scroll-behavior: auto; height: auto; }
   .hero-intro { grid-column: 1 / span 9; }
   .hero-portrait { grid-column: 7 / -1; }
   .hero-portrait img { max-height: 60svh; }
+  .hero-name { grid-column: 1 / span 6; }
   .planche-head { row-gap: 1.2rem; }
   .planche-num { grid-column: 1 / span 3; }
   .planche-title { grid-column: 4 / -1; }
@@ -931,6 +930,7 @@ html.lenis { scroll-behavior: auto; height: auto; }
 @media (min-width: 701px) and (max-width: 1099px) and (orientation: landscape) {
   .hero-intro { grid-column: 1 / span 7; }
   .hero-portrait { grid-column: 8 / -1; }
+  .hero-name { grid-column: 1 / span 7; }
 }
 
 /* ---------------------------------------------------------------- Téléphone */
@@ -949,12 +949,11 @@ html.lenis { scroll-behavior: auto; height: auto; }
   .quickbar a { display: grid; place-items: center; min-height: 3rem; font-weight: 650; font-size: .9375rem; text-decoration: none; border-left: 1px solid #2E3644; }
   .quickbar a:first-child { background: var(--signal); color: var(--encre); border-left: 0; }
 
-  /* Accueil : FAGET devient vertical, le long du bord droit */
+  /* Accueil : le portrait, puis THÉO / FAGET sur deux lignes, sur toute la largeur */
   .hero {
     min-height: calc(100svh - 3.1rem - var(--frame));
-    grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto auto;
-    padding-right: calc(var(--frame) + .4rem);
   }
   .hero-intro { grid-column: 1; grid-row: 1; }
   .hero-statement { font-size: clamp(1.3rem, 5.8vw, 1.7rem); max-width: none; }
@@ -966,17 +965,8 @@ html.lenis { scroll-behavior: auto; height: auto; }
   .hero-portrait img { aspect-ratio: 4 / 5; max-height: 25svh; }
   .hero-portrait figcaption { display: none; }
   .portrait-bar { left: -1.25rem; }
-  .hero-first { grid-column: 1; grid-row: 3; align-self: end; margin-bottom: .4rem; }
-  .hero-name {
-    grid-column: 2; grid-row: 1 / 4;
-    justify-content: space-between;
-    writing-mode: vertical-rl; transform: rotate(180deg);
-    font-size: clamp(5rem, 28vw, 8rem); line-height: .78; margin: 0;
-  }
-  .hero-name span { transform-origin: center; }
-  .js .hero-name span { transform: translateX(-105%); }
-  .is-ready .hero-name span { transform: none; }
-  .cartouche--hero { grid-column: 1 / -1; grid-row: 4; margin-top: .75rem; margin-right: calc(-1 * (var(--frame) + .4rem)); grid-template-columns: 1fr 1fr; }
+  .hero-name { grid-column: 1; grid-row: 3; margin-top: .2em; font-size: clamp(4rem, 30vw, 8rem); }
+  .cartouche--hero { grid-column: 1 / -1; grid-row: 4; margin-top: .75rem; grid-template-columns: 1fr 1fr; }
   .cartouche--hero > div { padding: .45rem .75rem .55rem; border-top: 1px solid var(--line); }
   .cartouche--hero > div:nth-child(odd) { border-left: 0; }
   .cartouche--hero > div:nth-child(-n+2) { border-top: 0; }

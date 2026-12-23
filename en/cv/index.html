@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Théo Faget, CV</title>
+<meta name="description" content="CV of Théo Faget, energy and environment engineering student at EIGSI La Rochelle. PDF version available to download.">
+<link rel="canonical" href="https://theofaget.github.io/en/cv/">
+<link rel="alternate" hreflang="fr" href="https://theofaget.github.io/cv/">
+<link rel="alternate" hreflang="en" href="https://theofaget.github.io/en/cv/">
+<link rel="alternate" hreflang="x-default" href="https://theofaget.github.io/cv/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #E9EBEE; }
+  body {
+    font-family: "Inter", "Source Sans 3", "Lato", Arial, sans-serif;
+    font-size: 9.5pt; line-height: 1.36; color: #1E2328;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; margin: 10mm auto; background: #FFFFFF;
+    padding: 12mm 13mm 11mm; overflow: hidden;
+    display: grid; grid-template-columns: 47mm 1fr; grid-template-rows: auto 1fr;
+    column-gap: 7mm;
+  }
+  @media print {
+    html, body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* ---------- En-tête ---------- */
+  header {
+    grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 8mm; padding-bottom: 4mm; margin-bottom: 5mm; border-bottom: 1.5pt solid #1B2A41;
+  }
+  h1 { margin: 0; font-size: 24pt; font-weight: 700; letter-spacing: -0.3pt; line-height: 1.05; color: #1B2A41; }
+  .title { margin: 1.5mm 0 3mm; font-size: 12pt; font-weight: 500; color: #1B2A41; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 0 2.4mm; font-size: 8.8pt; color: #4A525C; }
+  .contacts span + span::before { content: "|"; margin-right: 2.4mm; color: #A3AAB3; }
+  .contacts a { color: inherit; text-decoration: none; }
+  .photo { width: 25mm; height: 25mm; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+
+  /* ---------- Titres de section (2 tailles max : h2 + h3) ---------- */
+  h2 {
+    margin: 0 0 2.6mm; font-size: 10.5pt; font-weight: 700; letter-spacing: 0.6pt;
+    text-transform: uppercase; color: #1B2A41;
+    padding-bottom: 1.2mm; border-bottom: 0.75pt solid #C8CDD4;
+  }
+  h3 { margin: 0; font-size: 10pt; font-weight: 600; color: #1E2328; }
+  section { margin-bottom: 4.5mm; }
+  section:last-child { margin-bottom: 0; }
+
+  /* ---------- Colonne latérale ---------- */
+  aside { font-size: 8.8pt; }
+  aside .group { margin-bottom: 2.8mm; }
+  aside .label { font-weight: 600; color: #1B2A41; margin-bottom: 0.4mm; }
+  aside p { margin: 0; color: #2F353C; }
+  aside ul { margin: 0; padding: 0; list-style: none; }
+  aside li { margin-bottom: 0.6mm; }
+  .lang li { display: flex; justify-content: space-between; gap: 2mm; }
+  .lang .lvl { color: #5A6270; }
+  .todo { background: #FFF3C4; color: #6B5300; padding: 0 1mm; border-radius: 1mm; }
+
+  /* ---------- Colonne principale ---------- */
+  .summary { margin: 0 0 4.5mm; font-size: 9.8pt; color: #1E2328; }
+  .item { margin-bottom: 3mm; }
+  .item:last-child { margin-bottom: 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .date { font-size: 9pt; color: #5A6270; white-space: nowrap; }
+  .org { color: #5A6270; font-size: 9.2pt; margin: 0.3mm 0 0.8mm; }
+  .tag {
+    display: inline-block; font-size: 7.8pt; font-weight: 600; letter-spacing: 0.3pt;
+    color: #FFFFFF; background: #1B2A41; padding: 0.2mm 1.6mm; border-radius: 0.8mm;
+    margin-left: 1.5mm; vertical-align: 1px;
+  }
+  ul.bul { margin: 0; padding-left: 4mm; }
+  ul.bul li { margin-bottom: 0.7mm; padding-left: 0.5mm; }
+  ul.bul li::marker { color: #1B2A41; }
+  .item p { margin: 0; }
+  strong { font-weight: 600; }
+
+  /* ---------- Sur le site : barre du haut et téléphone (rien de tout ça à l'impression) ---------- */
+  .cv-bar {
+    position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    width: min(210mm, 100% - 16px); margin: 0 auto; padding: 10px 0; background: #E9EBEE;
+    font-size: 14px; font-weight: 600;
+  }
+  .cv-bar a { color: #1B2A41; text-decoration: none; }
+  .cv-bar a:hover { text-decoration: underline; }
+  .cv-bar .cv-dl { padding: 9px 14px; border-radius: 4px; background: #1B2A41; color: #FFFFFF; }
+  .cv-bar .cv-dl:hover { text-decoration: none; background: #2C3F5C; }
+  .cv-bar a:focus-visible { outline: 2px solid #1B2A41; outline-offset: 3px; }
+  .cv-side { display: flex; align-items: center; gap: 16px; }
+  .cv-lang { display: flex; align-items: center; gap: 6px; }
+  .cv-lang a { color: #5A6270; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .cv-lang span[aria-current]:first-child::after { content: "|"; margin-left: 6px; color: #A3AAB3; font-weight: 400; }
+  .cv-lang span[aria-current]:last-child::before { content: "|"; margin-right: 6px; color: #A3AAB3; font-weight: 400; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 369px) { .cv-long { display: none; } }
+  @media screen { .page { margin-top: 0; zoom: var(--k, 1); box-shadow: 0 1px 4px rgba(27, 42, 65, .12); } }
+  @media print { .cv-bar { display: none; } }
+</style>
+</head>
+<body>
+<nav class="cv-bar" aria-label="CV">
+  <a href="../index.html">← Théo Faget</a>
+  <div class="cv-side">
+    <div class="cv-lang" role="group" aria-label="Language"><a href="../../cv/" hreflang="fr" lang="fr">FR<span class="sr"> · français</span></a><span aria-current="true">EN</span></div>
+    <a class="cv-dl" href="CV-Theo-Faget-EN.pdf" download="CV-Theo-Faget-EN.pdf"><span class="cv-long">Download the </span>PDF</a>
+  </div>
+</nav>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Théo Faget</h1>
+      <div class="title">Engineering Project Manager | Energy &amp; Environment</div>
+      <div class="contacts">
+        <span>+33 7 68 27 41 01</span>
+        <span>theo.faget.27@edu.eigsi.org</span>
+        <span><a href="https://linkedin.com/in/theofaget">linkedin.com/in/theofaget</a></span>
+        <span>Driver’s license</span>
+      </div>
+    </div>
+    <img class="photo" src="../../cv/photo.jpg" alt="Photo of Théo Faget" width="420" height="420">
+  </header>
+
+  <aside>
+    <section>
+      <h2>Skills</h2>
+      <div class="group">
+        <div class="label">Tools</div>
+        <p>Python, Matlab, SQL</p>
+        <p>Pléiades, DPEWIN, Revit, AutoCAD, Eagle, Perrenoud</p>
+        <p>Advanced Excel</p>
+        <p>Power Automate, Mistral AI API, Claude Code, Next.js, Supabase, Git</p>
+      </div>
+      <div class="group">
+        <div class="label">Expertise</div>
+        <ul>
+          <li>Modeling complex systems</li>
+          <li>Energy performance</li>
+          <li>Project management</li>
+          <li>Engineering calculations and technical reports</li>
+          <li>Data processing</li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="label">Management</div>
+        <ul>
+          <li>Technical project leadership</li>
+          <li>Leading a team of 5</li>
+          <li>Client relations, tenders</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <ul class="lang">
+        <li><span>French</span><span class="lvl">Native</span></li>
+        <li><span>English</span><span class="lvl">B2 (Cambridge)</span></li>
+        <li><span>Spanish</span><span class="lvl"></span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Award</h2>
+      <p><strong>UMN scholarship recipient, Nuclear Passport</strong> (2026)</p>
+      <p style="color:#5A6270">Université des Métiers du Nucléaire</p>
+    </section>
+
+    <section>
+      <h2>Interests</h2>
+      <p>Playing in a band, organizing concerts, festivals, long-distance hiking, travel</p>
+    </section>
+  </aside>
+
+  <main>
+    <p class="summary">General engineering student at EIGSI (graduating 2027), specializing in energy performance. Project manager of AdviCEMS and UMN scholarship recipient (Nuclear Passport), I bring together modeling, fieldwork and automation. Final-year internship at the <strong>CEA, Laser Mégajoule</strong> from February 2027.</p>
+
+    <section>
+      <h2>Professional experience</h2>
+
+      <div class="item">
+        <div class="head"><h3>Project management internship, CEA Laser Mégajoule<span class="tag">UPCOMING</span></h3><span class="date">2027</span></div>
+              </div>
+
+      <div class="item">
+        <div class="head"><h3>Founder and project manager, AdviCEMS</h3><span class="date">2026 to 2027</span></div>
+        <div class="org">Innovation and entrepreneurship project (EIGSI) · Energy performance consulting</div>
+        <ul class="bul">
+          <li>Founded the project and led a <strong>team of 5 engineering students</strong>: scoping, specifications, Gantt chart and milestones, client prospecting.</li>
+          <li>Modeled EIGSI’s Building B and made costed recommendations: controls, solar shading, photovoltaics, regulatory compliance.</li>
+          <li>Delivered a decision-support tool to help the client prioritize its investments.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="head"><h3>Assistant project engineer internship, G2E Ingénierie</h3><span class="date">May to August 2026</span></div>
+        <div class="org">Six-Fours-les-Plages, France · Energy and building services consultancy</div>
+        <ul class="bul">
+          <li>Carried out energy performance certificates (DPE) for condominiums, from site survey to DPEWIN modeling, and simulated retrofit scenarios (rating B to A).</li>
+          <li>Drew AutoCAD plans (elevations, sections, options) and helped draft the specifications (CCTP) and bill of quantities (DPGF) for an energy retrofit.</li>
+          <li>Streamlined invoice processing (Power Automate, Python, Mistral AI API) with human validation, and wrote the user guide.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="head"><h3>Substation technician internship, Enedis</h3><span class="date">2025</span></div>
+        <div class="org">AIS unit, Rodez, France</div>
+        <ul class="bul">
+          <li>Restructured the CMMS database of <strong>73 primary substations</strong>, making the regional asset data reliable.</li>
+          <li>Conducted field audits to check the diagrams against the actual installations.</li>
+          <li>Drew up an action plan to improve the management of CMMS updates.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="head"><h3>Carbon footprint, Formula Student</h3><span class="date">2024 to 2025</span></div>
+        <div class="org">International student motorsport competition</div>
+        <ul class="bul">
+          <li>Led the life cycle assessment (LCA) and carbon impact modeling of a single-seater race car.</li>
+          <li>Achieved a personal ranking of <strong>8<sup>th</sup> out of 45 teams</strong> in the first year of participation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <div class="item">
+        <div class="head"><h3>General engineering degree, Energy &amp; Environment</h3><span class="date">2022 to 2027</span></div>
+        <div class="org">EIGSI La Rochelle, member of the Conférence des Grandes Écoles</div>
+        <p>Master’s-level degree, specializing in energy and environmental performance; Format’érée training (CLER).</p>
+      </div>
+
+      <div class="item">
+        <div class="head"><h3>Erasmus exchange semester, NTNU</h3><span class="date">2025</span></div>
+        <div class="org">Ålesund, Norway</div>
+        <p>Smart buildings, energy storage, sales engineering and tenders.</p>
+      </div>
+    </section>
+  </main>
+
+</div>
+<script>
+  (function () {
+    var fit = function () {
+      var k = Math.min(1, (document.documentElement.clientWidth - 16) / 794);
+      document.documentElement.style.setProperty('--k', k.toFixed(4));
+    };
+    fit(); window.addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>

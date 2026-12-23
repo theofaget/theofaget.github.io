@@ -6,6 +6,9 @@
 <title>Théo Faget, CV</title>
 <meta name="description" content="CV de Théo Faget, élève ingénieur énergie et environnement à l'EIGSI La Rochelle. Version PDF à télécharger.">
 <link rel="canonical" href="https://theofaget.github.io/cv/">
+<link rel="alternate" hreflang="fr" href="https://theofaget.github.io/cv/">
+<link rel="alternate" hreflang="en" href="https://theofaget.github.io/en/cv/">
+<link rel="alternate" hreflang="x-default" href="https://theofaget.github.io/cv/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +95,13 @@
   .cv-bar .cv-dl { padding: 9px 14px; border-radius: 4px; background: #1B2A41; color: #FFFFFF; }
   .cv-bar .cv-dl:hover { text-decoration: none; background: #2C3F5C; }
   .cv-bar a:focus-visible { outline: 2px solid #1B2A41; outline-offset: 3px; }
+  .cv-side { display: flex; align-items: center; gap: 16px; }
+  .cv-lang { display: flex; align-items: center; gap: 6px; }
+  .cv-lang a { color: #5A6270; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .cv-lang span[aria-current]:first-child::after { content: "|"; margin-left: 6px; color: #A3AAB3; font-weight: 400; }
+  .cv-lang span[aria-current]:last-child::before { content: "|"; margin-right: 6px; color: #A3AAB3; font-weight: 400; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 369px) { .cv-long { display: none; } }
   @media screen { .page { margin-top: 0; zoom: var(--k, 1); box-shadow: 0 1px 4px rgba(27, 42, 65, .12); } }
   @media print { .cv-bar { display: none; } }
 </style>
@@ -99,7 +109,10 @@
 <body>
 <nav class="cv-bar" aria-label="CV">
   <a href="../index.html">← Théo Faget</a>
-  <a class="cv-dl" href="CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">Télécharger le PDF</a>
+  <div class="cv-side">
+    <div class="cv-lang" role="group" aria-label="Langue"><span aria-current="true">FR</span><a href="../en/cv/" hreflang="en" lang="en">EN<span class="sr"> · English</span></a></div>
+    <a class="cv-dl" href="CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf"><span class="cv-long">Télécharger le </span>PDF</a>
+  </div>
 </nav>
 <div class="page">
 

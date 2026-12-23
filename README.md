@@ -8,7 +8,8 @@ Direction artistique « planche technique » : voir `DESIGN.md`.
 ## Structure
 
 ```
-index.html                Accueil : accueil, projets (panneau CEA « Lancer le tir » + 6 cartes), compétences, profil, contact
+index.html                Accueil : accueil (THÉO / FAGET sur deux lignes, à côté du portrait), projets (panneau CEA
+                          « Lancer le tir » + 6 cartes), compétences, profil, contact
 dossiers/                 Une page par sujet
   cea-lmj.html            Stage de fin d'études au CEA/CESTA : le tir du Laser Mégajoule dessiné au défilement,
                           puis le stage (#stage)
@@ -22,11 +23,14 @@ dossiers/                 Une page par sujet
   stages.html, g2e.html, enedis.html
                           Anciennes adresses : elles renvoient vers experiences.html et la bonne fiche
                           (stages.html#cea et experiences.html#cea vers cea-lmj.html)
-en/                       La version anglaise : mêmes pages, mêmes noms (en/index.html, en/dossiers/…)
+en/                       La version anglaise : mêmes pages, mêmes noms (en/index.html, en/dossiers/…, en/cv/)
 cv/
-  index.html              Le CV en page web, avec « Télécharger le PDF »
+  index.html              Le CV en page web, avec FR | EN et « Télécharger le PDF »
   CV-Theo-Faget.pdf       Le même CV en PDF, imprimé depuis cv/index.html
-  photo.jpg               La photo du CV
+  photo.jpg               La photo du CV (le CV anglais utilise la même)
+en/cv/
+  index.html              Le CV en anglais, même mise en page
+  CV-Theo-Faget-EN.pdf    Son PDF, imprimé depuis en/cv/index.html
 css/
   tokens.css              LE design system : couleurs, typo, grille, mouvement
   fonts.css               Déclaration des polices
@@ -59,18 +63,22 @@ Chaque page existe en français (à la racine) et en anglais (dans `en/`).
 - Chaque `<head>` déclare les deux versions (`hreflang`), pour les moteurs de recherche.
 - Les textes écrits par les scripts (« Adresse copiée », « Aujourd'hui », les libellés et les valeurs du tir du laser)
   suivent la langue de la page (`<html lang>`).
-- Le CV n'existe qu'en français : les boutons anglais disent « Download CV (FR) ».
-- Restent en français dans les deux versions : le CV, le dépliant AdviCEMS, le schéma Pléiades, la capture de l'outil
+- Le CV existe dans les deux langues : les pages anglaises mènent à `en/cv/` et leurs boutons « Download CV »
+  donnent `en/cv/CV-Theo-Faget-EN.pdf`.
+- Restent en français dans les deux versions : le dépliant AdviCEMS, le schéma Pléiades, la capture de l'outil
   et celles de Startpage. Le rapport Formula Student (PDF) est en anglais.
 
 ## Le CV
 
-- `cv/index.html` est le CV en HTML. Le lien « CV » de l'en-tête ouvre cette page ; les boutons « Télécharger le CV »
-  donnent directement le PDF.
-- Pour le modifier : changer `cv/index.html`, puis refaire le PDF. Ouvrir la page dans Chrome, Ctrl+P,
+- `cv/index.html` est le CV en HTML, `en/cv/index.html` sa traduction anglaise, avec la même mise en page.
+  Le lien « CV » de l'en-tête ouvre la page de la langue du site ; les boutons « Télécharger le CV » donnent
+  directement le PDF. En haut de chaque CV, FR | EN passe à l'autre langue.
+- Pour le modifier : changer les deux fichiers, puis refaire les deux PDF. Ouvrir chaque page dans Chrome, Ctrl+P,
   destination « Enregistrer au format PDF », marges « Aucune », cocher « Graphiques d'arrière-plan »,
-  et enregistrer sous `cv/CV-Theo-Faget.pdf` (même nom). La barre du haut ne s'imprime pas.
-- Sur téléphone, la page A4 se réduit à la largeur de l'écran (petit script en bas de `cv/index.html`).
+  et enregistrer sous `cv/CV-Theo-Faget.pdf` et `en/cv/CV-Theo-Faget-EN.pdf` (mêmes noms). La barre du haut ne s'imprime pas.
+- **Chaque CV doit tenir sur sa page A4** : la feuille coupe sans prévenir ce qui dépasse en bas. Après un ajout,
+  vérifier que la dernière ligne (« Smart buildings… ») est toujours visible ; l'anglais, plus long, déborde plus vite.
+- Sur téléphone, la page A4 se réduit à la largeur de l'écran (petit script en bas de chaque CV).
 
 ## Travailler dans VSCode
 
@@ -154,6 +162,7 @@ Si l'adresse change, remplacer `https://theofaget.github.io` dans les balises `c
 - HTML sémantique, navigation au clavier, lien d'évitement, focus visible jaune et encre.
 - `prefers-reduced-motion` : animations, curseur, rideau et défilement fluide désactivés ; la roue et la maquette ne bougent plus seules ;
   le tir du laser devient une image fixe au-dessus du texte des six étapes. Sans JavaScript, il reste le texte des six étapes.
-- Le téléphone a ses propres compositions : nom vertical, frises en pistes, fiches de stage empilées, barre fixe CV, e-mail, appel.
+- Le téléphone a ses propres compositions : nom sur deux lignes sous le portrait, frises en pistes, fiches de stage empilées,
+  barre fixe CV, e-mail, appel.
 - Une zone `data-theme="encre"` fait passer l'en-tête en clair sur fond noir quand elle passe dessous.
 - Polices auto-hébergées. Seules GSAP et Lenis passent par un CDN, en version figée ; la page du CV charge Inter chez Google Fonts.

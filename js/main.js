@@ -17,7 +17,7 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ------------------------------------------------ 1. Séquence d'ouverture */
-  var heroLetters = $$('.hero-name span');
+  var heroLetters = $$('.hero-name .l');
   heroLetters.forEach(function (el, i) { el.style.setProperty('--i', i); });
 
   // Titre de page projet : découpé en lettres, comme FAGET. Le texte reste lu d'un bloc.
@@ -60,21 +60,31 @@
     Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(ready);
   } else { ready(); }
 
-  /* ------------------------------------- 2. FAGET : ajustement + lentille */
+  /* ------------------------------ 2. THÉO / FAGET : ajustement + lentille */
   var nameEl = $('.hero-name');
   var W_MIN = 260, W_MAX = 880;
 
-  // Le nom occupe exactement la largeur de la planche, quelle que soit la graisse.
+  // Le mot le plus long prend la largeur de sa colonne (jusqu'au portrait), même à graisse maximale.
+  // Les deux lignes restent dans la place laissée entre la phrase d'accroche et le cartouche.
   function fitName() {
     if (!nameEl) return;
-    if (mobile.matches) { nameEl.style.fontSize = ''; return; }
     var saved = heroLetters.map(function (l) { return l.style.getPropertyValue('--w'); });
     heroLetters.forEach(function (l) { l.style.setProperty('--w', W_MAX); });
-    nameEl.style.fontSize = '';
-    var current = parseFloat(getComputedStyle(nameEl).fontSize);
-    var total = heroLetters.reduce(function (s, l) { return s + l.getBoundingClientRect().width; }, 0);
-    var available = nameEl.clientWidth * 0.965;
-    nameEl.style.fontSize = (current * available / total) + 'px';
+    nameEl.style.fontSize = '100px';
+    var widest = 0;
+    $$('.hero-word', nameEl).forEach(function (w) { widest = Math.max(widest, w.getBoundingClientRect().width); });
+    var size = 100 * nameEl.clientWidth * 0.985 / widest;
+    var cap;
+    if (mobile.matches) {
+      cap = window.innerHeight * 0.14;
+    } else {
+      var hero = nameEl.parentNode, intro = $('.hero-intro', hero), cart = $('.cartouche--hero', hero);
+      var top = intro.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+      var free = window.innerHeight - top - cart.getBoundingClientRect().height - parseFloat(getComputedStyle(hero).paddingBottom);
+      // 1.75 em : deux lignes de .74 em, l'écart de .07 em et l'accent du É au-dessus
+      cap = (free - window.innerHeight * 0.05) / 1.75;
+    }
+    nameEl.style.fontSize = Math.max(Math.min(size, cap), 48) + 'px';
     heroLetters.forEach(function (l, i) { l.style.setProperty('--w', saved[i] || ''); });
   }
 
@@ -105,7 +115,8 @@
   if (caseTitle && !reduced) lens(caseTitle, caseLetters, 620, false);
 
   // Lentille : les lettres s'épaississent sous le curseur, ou dérivent très lentement.
-  function lens(el, letters, base, verticalOnMobile) {
+  // driftOnMobile : au téléphone, la dérive continue (le nom) ; sinon la graisse reste fixe (titre de page projet).
+  function lens(el, letters, base, driftOnMobile) {
     var weights = letters.map(function () { return base; });
     var pointer = null;           // position du curseur, null = dérive lente
     var visible = true, running = false;
@@ -123,28 +134,29 @@
 
     function tick(now) {
       if (!visible) { running = false; return; }
-      if (mobile.matches && !verticalOnMobile) {
+      if (mobile.matches && !driftOnMobile) {
         // titre sur deux lignes : la graisse reste fixe
         letters.forEach(function (l) { l.style.removeProperty('--w'); });
         requestAnimationFrame(tick);
         return;
       }
-      var vertical = mobile.matches;
       var rects = letters.map(function (l) { return l.getBoundingClientRect(); });
-      var first = rects[0], last = rects[rects.length - 1];
-      var span = vertical ? Math.abs(first.bottom - last.top) : last.right - first.left;
+      // le nom tient sur deux lignes : on prend toute sa largeur, de la lettre la plus à gauche à la plus à droite
+      var left = Math.min.apply(null, rects.map(function (r) { return r.left; }));
+      var right = Math.max.apply(null, rects.map(function (r) { return r.right; }));
+      var span = right - left;
       var focus;
-      if (pointer && !vertical) {
+      if (pointer) {
         focus = pointer.x;
       } else {
         // dérive extrêmement lente : un aller-retour toutes les 28 s
         var t = (now - start) / 1000;
         var p = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 / 28);
-        focus = vertical ? first.bottom - p * span : first.left + p * span;
+        focus = left + p * span;
       }
       letters.forEach(function (l, i) {
         var r = rects[i];
-        var c = vertical ? r.top + r.height / 2 : r.left + r.width / 2;
+        var c = r.left + r.width / 2;
         var d = (c - focus) / (span * 0.28);
         var target = W_MIN + (W_MAX - W_MIN) * Math.exp(-d * d);
         weights[i] += (target - weights[i]) * 0.045;
