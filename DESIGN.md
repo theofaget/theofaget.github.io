@@ -130,7 +130,8 @@ index.html
  02 Compétences 5 domaines reliés aux projets, roue des logiciels
  03 Profil     qui je suis, Gantt du parcours, après le stage
  04 Contact    e-mail, téléphone, CV, LinkedIn
-dossiers/experiences.html  couverture avec frise 2025–2027, puis une fiche par stage (CEA, G2E, Enedis)
+dossiers/cea-lmj.html      le stage CEA : couverture, le tir du laser au défilement, puis le stage
+dossiers/experiences.html  couverture avec frise 2025–2027, puis une fiche par stage (G2E, Enedis)
 dossiers/advicems.html     maquette 3D de l'école, dépliant, capture de l'outil
 dossiers/formula-student.html  photos, puis mon rapport à télécharger
 dossiers/startpage.html    l'appli, puis comment elle est faite (schéma, chiffres, technologies)
@@ -140,13 +141,13 @@ en/                        la version anglaise, page pour page
 ```
 
 - **Une fiche de stage = un écran** (`.xp1`, `css/textes.css`) : en-tête (numéro, nom, sous-titre, période / durée / lieu)
-  à gauche, image à droite (chambre du LMJ et faisceaux, mosaïque G2E, transformateur et 73 carrés), puis 4 phases
-  et le résultat. Réglée pour 1440 × 900 et 1366 × 768 ; la fiche CEA reste sur fond encre.
-- **Le hall noir disparaît** avec la page CEA et le tir du laser : l'infrarouge et l'ultraviolet n'existent plus sur le site.
-  Le jaune signal reste l'unique accent.
+  à gauche, image à droite (mosaïque G2E, transformateur et 73 carrés), puis 4 phases et le résultat.
+  Réglée pour 1440 × 900 et 1366 × 768.
+- **Le hall noir reste** : la page CEA garde le tir du laser, avec ses deux couleurs conventionnelles (infrarouge, ultraviolet).
+  Elle passe sur les textes de décembre : couverture CEA/CESTA, le tir, l'objectif, puis « Ce que je vais faire ».
 - **Navigation** : Projets, Profil, CV (la page du CV, avec le PDF à télécharger), Contact, puis FR | EN.
   Les boutons « Télécharger le CV » donnent le PDF directement.
-- **Retirés** : le tir du laser, le DPE de l'Esterel, « Ce qui m'alimente », le détail écrit du bilan carbone,
+- **Retirés** : le DPE de l'Esterel, « Ce qui m'alimente », le détail écrit du bilan carbone,
   la section IA et les captures du portfolio. Ils restent dans le commit `716d80d`.
 - **Mêmes conventions pour les ajouts** : filets, cartouche, radius 0, images en gris qui reprennent leurs couleurs au survol.
 

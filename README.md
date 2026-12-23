@@ -8,16 +8,19 @@ Direction artistique « planche technique » : voir `DESIGN.md`.
 ## Structure
 
 ```
-index.html                Accueil : accueil, projets (panneau CEA + 6 cartes), compétences, profil, contact
+index.html                Accueil : accueil, projets (panneau CEA « Lancer le tir » + 6 cartes), compétences, profil, contact
 dossiers/                 Une page par sujet
-  experiences.html        Les trois stages : frise, puis une fiche par stage, un écran chacune
-                          (CEA/CESTA #cea, G2E Ingénierie #g2e, Enedis #enedis)
+  cea-lmj.html            Stage de fin d'études au CEA/CESTA : le tir du Laser Mégajoule dessiné au défilement,
+                          puis le stage (#stage)
+  experiences.html        Les stages G2E Ingénierie (#g2e) et Enedis (#enedis) : frise 2025-2027 (le CEA y renvoie
+                          à sa page), puis une fiche par stage, un écran chacune
   advicems.html           AdviCEMS : l'EIGSI en maquette 3D, ce que nous avons fait, le dépliant, l'outil (#outil)
   formula-student.html    Formula Student, puis mon rapport à télécharger (#rapport)
   startpage.html          Startpage, mon appli de gestion : ce qu'elle fait, puis comment elle est faite
   ce-site.html            Ce portfolio : la vue éclatée, couleurs, caractères, la roue en petit
-  stages.html, cea-lmj.html, g2e.html, enedis.html
+  stages.html, g2e.html, enedis.html
                           Anciennes adresses : elles renvoient vers experiences.html et la bonne fiche
+                          (stages.html#cea et experiences.html#cea vers cea-lmj.html)
 en/                       La version anglaise : mêmes pages, mêmes noms (en/index.html, en/dossiers/…)
 cv/
   index.html              Le CV en page web, avec « Télécharger le PDF »
@@ -28,12 +31,15 @@ css/
   fonts.css               Déclaration des polices
   main.css                Composants et mises en page
   profil.css              Section Profil de l'accueil
+  laser.css               Page CEA : le hall noir et le tir au défilement
   textes.css              Ajouts de décembre 2026 : fiches de stage, mosaïque, maquette 3D, dépliant, rapport,
                           schéma de Startpage, cartes sur 3 colonnes, petite roue, sélecteur FR | EN
   ce-site.css             Page « Ce portfolio » : vue éclatée, couleurs, caractères
 js/
   main.js                 Interactions, Lenis, rideau entre les pages, faisceaux, tally, roue des logiciels,
                           repère « Aujourd'hui » des frises, copie de l'adresse
+  laser.js                Le tir du laser, dessiné sur un canvas au défilement (rythme : tableau T en tête de fichier ;
+                          libellés anglais : tableau EN)
   maquette.js             La maquette 3D d'AdviCEMS, en WebGL, sans bibliothèque
   ce-site.js              La vue éclatée
 fonts/                    Archivo et Newsreader, auto-hébergées (licence OFL)
@@ -50,7 +56,8 @@ Chaque page existe en français (à la racine) et en anglais (dans `en/`).
 - Les pages anglaises utilisent les mêmes images, CSS et JS, avec un `../` de plus dans les chemins.
 - Le sélecteur FR | EN de l'en-tête (`.lang`) mène à la même page dans l'autre langue ; l'ancre suit (`#g2e`, `#outil`…).
 - Chaque `<head>` déclare les deux versions (`hreflang`), pour les moteurs de recherche.
-- Les textes écrits par le script (« Adresse copiée », « Aujourd'hui ») suivent la langue de la page (`<html lang>`).
+- Les textes écrits par les scripts (« Adresse copiée », « Aujourd'hui », les libellés et les valeurs du tir du laser)
+  suivent la langue de la page (`<html lang>`).
 - Le CV n'existe qu'en français : les boutons anglais disent « Download CV (FR) ».
 - Restent en français dans les deux versions : le CV, le dépliant AdviCEMS, le schéma Pléiades, la capture de l'outil
   et celles de Startpage. Le rapport Formula Student (PDF) est en anglais.
@@ -75,10 +82,14 @@ Chaque page existe en français (à la racine) et en anglais (dans `en/`).
 
 - **Une carte de projet** : section `id="projets"` de `index.html`. Le panneau noir du CEA, puis 6 cartes `<a class="pj">`
   (type, nom, deux lignes, lien) dans `.pj-grid--3`, 3 par ligne sur ordinateur.
-- **Un stage** : un bloc `<section class="xp1" id="…">` de `dossiers/experiences.html` : numéro, nom, sous-titre,
+- **Le stage CEA** : `dossiers/cea-lmj.html`. Couverture, le tir, puis l'objectif (`id="stage"`) et « Ce que je vais faire ».
+  La page entière est sur fond encre (`<body class="case case--laser" data-theme="encre">`).
+- **Le tir du laser** : textes des six étapes dans la section `.laser-run` de `dossiers/cea-lmj.html` (et de la page anglaise) ;
+  dessin, rythme (tableau `T`) et libellés du dessin dans `js/laser.js`. Les chiffres viennent de la description publique
+  de l'installation par le CEA, citée en bas de page.
+- **Un stage G2E ou Enedis** : un bloc `<section class="xp1" id="…">` de `dossiers/experiences.html` : numéro, nom, sous-titre,
   période / durée / lieu, image, 4 cases « Ce que j'ai fait », puis résultat (facultatif) et outils.
-  `data-theme="encre"` met la fiche sur fond noir. Chaque fiche est réglée pour tenir dans un écran d'ordinateur :
-  garder les textes courts.
+  Chaque fiche est réglée pour tenir dans un écran d'ordinateur : garder les textes courts.
 - **La frise des stages** : couverture de `dossiers/experiences.html`. Chaque barre porte `--from` et `--to` en années
   depuis 2025 (0,42 = début juin 2025) ; `data-from="2025"` et `data-years="3"` règlent le repère « Aujourd'hui ».
 - **Une page projet** : même plan partout. Couverture et cartouche, l'essentiel, « Ce que nous avons fait » (2 à 4 actions),
@@ -116,7 +127,7 @@ Dans une page projet, chaque action a une image, dans un bloc `<figure class="ac
 
 ## Droits et confidentialité
 
-- **Stage CEA** : le site de Le Barp est un site de défense. Faire valider la fiche `id="cea"` de `dossiers/experiences.html` par le tuteur.
+- **Stage CEA** : le site de Le Barp est un site de défense. Faire valider `dossiers/cea-lmj.html` par le tuteur.
 - **Photos du LMJ** : autorisation confirmée par Théo le 1er novembre 2026. Elles viennent de www-lmj.cea.fr et www-dam.cea.fr, créditées © CEA. Garder la trace de cet accord.
 - **Photos Formula Student** : elles viennent du site de l'EIGSI Formula Team, dont les mentions légales demandent une autorisation écrite de l'association.
 - **Rapport Formula Student** : la carte des fournisseurs du PDF porte un filigrane de banque d'images (123RF).
@@ -140,7 +151,8 @@ Si l'adresse change, remplacer `https://theofaget.github.io` dans les balises `c
 ## Qualité
 
 - HTML sémantique, navigation au clavier, lien d'évitement, focus visible jaune et encre.
-- `prefers-reduced-motion` : animations, curseur, rideau et défilement fluide désactivés ; la roue et la maquette ne bougent plus seules.
+- `prefers-reduced-motion` : animations, curseur, rideau et défilement fluide désactivés ; la roue et la maquette ne bougent plus seules ;
+  le tir du laser devient une image fixe au-dessus du texte des six étapes. Sans JavaScript, il reste le texte des six étapes.
 - Le téléphone a ses propres compositions : nom vertical, frises en pistes, fiches de stage empilées, barre fixe CV, e-mail, appel.
 - Une zone `data-theme="encre"` fait passer l'en-tête en clair sur fond noir quand elle passe dessous.
 - Polices auto-hébergées. Seules GSAP et Lenis passent par un CDN, en version figée ; la page du CV charge Inter chez Google Fonts.

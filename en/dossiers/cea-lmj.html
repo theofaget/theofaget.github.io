@@ -2,13 +2,177 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Work experience — Théo Faget</title>
-  <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://theofaget.github.io/en/dossiers/experiences.html">
-  <meta http-equiv="refresh" content="0; url=experiences.html#cea">
-  <script>location.replace('experiences.html#cea')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CEA/CESTA, Laser Mégajoule — Théo Faget</title>
+  <meta name="description" content="My final-year internship at CEA/CESTA, on the Laser Mégajoule, starting February 2027: technical project management for a study.">
+  <link rel="canonical" href="https://theofaget.github.io/en/dossiers/cea-lmj.html">
+  <link rel="alternate" hreflang="fr" href="https://theofaget.github.io/dossiers/cea-lmj.html">
+  <link rel="alternate" hreflang="en" href="https://theofaget.github.io/en/dossiers/cea-lmj.html">
+  <link rel="alternate" hreflang="x-default" href="https://theofaget.github.io/dossiers/cea-lmj.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="CEA/CESTA, Laser Mégajoule — Théo Faget">
+  <meta property="og:description" content="The Laser Mégajoule shot, drawn as you scroll, and my final-year internship starting February 2027.">
+  <meta property="og:url" content="https://theofaget.github.io/en/dossiers/cea-lmj.html">
+  <meta property="og:image" content="https://theofaget.github.io/og-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta name="theme-color" content="#101722">
+  <link rel="preload" href="../../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/laser.css">
+  <link rel="stylesheet" href="../../css/textes.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
-<body>
-  <p><a href="experiences.html#cea">This page is now part of the Work experience page.</a></p>
+<body class="case case--laser" data-theme="encre">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="frame" aria-hidden="true">
+    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
+    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
+  </div>
+  <div class="case-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
+    </a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a class="link" href="../index.html#projets">Projects</a>
+      <a class="link" href="../index.html#profil">Profile</a>
+      <a class="link only-wide" href="../../cv/" hreflang="fr">CV</a>
+      <a class="link only-wide" href="../index.html#contact">Contact</a>
+      <div class="lang" role="group" aria-label="Language"><a href="../../dossiers/cea-lmj.html" hreflang="fr" lang="fr">FR<span class="sr"> · français</span></a><span aria-current="true">EN</span></div>
+    </nav>
+  </header>
+
+  <nav class="quickbar" aria-label="Quick links">
+    <a href="../../cv/" hreflang="fr">CV</a>
+    <a href="mailto:theo.faget.27@edu.eigsi.org">Email</a>
+    <a href="tel:+33768274101">Call</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ======================================================== COUVERTURE -->
+    <section class="case-cover" aria-labelledby="case-title">
+      <img class="cover-photo" src="../../images/lmj/chambre.jpg" alt="Inside the Laser Mégajoule target chamber" width="1600" height="833" fetchpriority="high">
+      <svg class="beams" data-beams data-cx="500" data-cy="220" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <a class="case-back link" href="../index.html#projets">All projects</a>
+      <h1 class="case-title" id="case-title" style="--case-title-size: 19vw">CEA/CESTA</h1>
+      <p class="case-lead">My final-year internship, at the Laser Mégajoule. First, what this facility does: one shot, from the first nanojoule to the target.</p>
+      <div class="case-graphic"><p class="photo-credit">Photo © CEA</p></div>
+      <a class="laser-cue link" href="#stage">Skip to the internship</a>
+      <dl class="cartouche">
+        <div class="cartouche-key"><dt>Final-year internship</dt><dd>2027, upcoming</dd></div>
+        <div><dt>Dates</dt><dd>From February 1, 2027</dd></div>
+        <div><dt>Length</dt><dd>About 6 months</dd></div>
+        <div><dt>Location</dt><dd>Le Barp, near Bordeaux</dd></div>
+      </dl>
+    </section>
+
+    <!-- ======================================================== LE TIR
+         Textes des six étapes. Le dessin est dans js/laser.js, les styles dans css/laser.css. -->
+    <section class="laser-run" id="sequence" aria-label="The Laser Mégajoule shot, step by step">
+      <div class="laser-stage">
+        <canvas class="laser-canvas" aria-hidden="true"></canvas>
+        <div class="laser-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <a class="laser-skip link" href="#stage">Skip to the internship</a>
+        <div class="laser-read" aria-hidden="true">
+          <p class="laser-read-v"><span data-read-v>1</span><small data-read-u>nJ</small></p>
+          <p class="laser-read-l" data-read-l>Beam energy, infrared</p>
+        </div>
+        <ol class="laser-steps">
+          <li class="laser-step">
+            <figure class="laser-step-fig"><img src="../../images/lmj/source.jpg" alt="Electronics rack holding a laser source" width="453" height="275" loading="lazy"><figcaption>Electronics rack holding a source. © CEA</figcaption></figure>
+            <div class="laser-step-text">
+              <span class="laser-step-n">1 of 6</span>
+              <h2>The source</h2>
+              <p>An infrared beam of about 1 nanojoule is born in the source. The preamplifier shapes it and raises it to 0.5 joule.</p>
+            </div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><img src="../../images/lmj/chaines.jpg" alt="Amplifier chains in a laser hall" width="453" height="275" loading="lazy"><figcaption>Amplifier chains in a hall. © CEA</figcaption></figure>
+            <div class="laser-step-text">
+              <span class="laser-step-n">2 of 6</span>
+              <h2>Amplification</h2>
+              <p>Along a 100 m chain, through two amplifiers and two spatial filters, it makes two round trips and exceeds 15,000 joules.</p>
+            </div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><img src="../../images/lmj/hall-laser.jpg" alt="A laser hall seen from above" width="453" height="275" loading="lazy"><figcaption>A laser hall. © CEA</figcaption></figure>
+            <div class="laser-step-text">
+              <span class="laser-step-n">3 of 6</span>
+              <h2>176 beams</h2>
+              <p>The facility is designed for 176 beams, arranged in 22 rows of 8. Once amplified, each beam is 40 cm square.</p>
+            </div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><img src="../../images/lmj/miroirs.jpg" alt="Beam transport mirror assemblies" width="453" height="275" loading="lazy"><figcaption>Transport mirror assemblies. © CEA</figcaption></figure>
+            <div class="laser-step-text">
+              <span class="laser-step-n">4 of 6</span>
+              <h2>Transport</h2>
+              <p>Mirrors carry them in groups of 4 to the target chamber, a sphere 10 m in diameter.</p>
+            </div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><img src="../../images/lmj/scf.jpg" alt="Final optics assembly in its handling frame" width="453" height="275" loading="lazy"><figcaption>Final optics assembly in its frame. © CEA</figcaption></figure>
+            <div class="laser-step-text">
+              <span class="laser-step-n">5 of 6</span>
+              <h2>Ultraviolet</h2>
+              <p>At the end of the chain, each beam is converted from infrared to ultraviolet, at 7,500 joules, then focused on the target, 8 m away.</p>
+            </div>
+          </li>
+          <li class="laser-step">
+            <figure class="laser-step-fig"><img src="../../images/lmj/cible.jpg" alt="Three measurement diagnostics aimed at a target in the center of the target chamber" width="453" height="275" loading="lazy"><figcaption>3 diagnostics aimed at a target. © CEA</figcaption></figure>
+            <div class="laser-step-text">
+              <span class="laser-step-n">6 of 6</span>
+              <h2>Impact</h2>
+              <p>The beams hit the target together, within 0.04 billionths of a second. In the full configuration, more than 1 million joules. The diagnostics collect the data.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="laser-note">Schematic diagram, not to scale, conventional colors.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================== LE STAGE -->
+    <section class="brief" id="stage" aria-label="My internship">
+      <dl class="brief-lines">
+        <div><dt>Goal</dt><dd>A complete study, tests included, to launch the implementation.</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" aria-labelledby="missions-title">
+      <h2 class="section-title" id="missions-title">What I will do</h2>
+      <ul class="phases phases--4">
+        <li class="is-key"><strong>Project management</strong><span>Planning, milestones, risks, coordination and deliverables.</span></li>
+        <li><strong>Supervision</strong><span>Supervising an intern.</span></li>
+        <li><strong>The study</strong><span>Prototyping a tool to locate people working on site: current setup, needs, technology choice, tests in a laser hall.</span></li>
+        <li><strong>Handover</strong><span>Report, defense and handover file.</span></li>
+      </ul>
+      <p class="laser-note">Photos © CEA. Figures: <a href="https://www-lmj.cea.fr/lmj-description.html" target="_blank" rel="noopener">the CEA's description of the facility</a>. Shot diagram: schematic, not to scale, conventional colors.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <dl class="cartouche">
+      <div><dt>Author</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
+      <div><dt>Email</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27<wbr>@edu.eigsi.org</a></dd></div>
+      <div><dt>Phone</dt><dd><a class="link" href="tel:+33768274101">+33 7 68 27 41 01</a></dd></div>
+      <div><dt>This site</dt><dd><a class="link" href="ce-site.html">How it is made</a></dd></div>
+    </dl>
+    <p class="site-credit">Designed by me, written with Claude Code</p>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/laser.js" defer></script>
 </body>
 </html>
