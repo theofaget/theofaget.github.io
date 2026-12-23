@@ -155,7 +155,7 @@ en/                        la version anglaise, page pour page, CV compris (en/c
 - **Navigation** : Projets, Profil, CV (la page du CV, avec le PDF à télécharger), Contact, puis FR | EN.
   Les boutons « Télécharger le CV » donnent le PDF directement.
 - **Retirés** : le DPE de l'Esterel, « Ce qui m'alimente », le détail écrit du bilan carbone,
-  la section IA et les captures du portfolio. Ils restent dans le commit `716d80d`.
+  la section IA et les captures du portfolio. Ils restent dans le commit `aa98fa9`.
 - **Mêmes conventions pour les ajouts** : filets, cartouche, radius 0, images en gris qui reprennent leurs couleurs au survol.
 
 ## 6. Revue contre les poncifs
