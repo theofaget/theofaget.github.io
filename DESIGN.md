@@ -142,7 +142,8 @@ en/                        la version anglaise, page pour page, CV compris (en/c
 ```
 
 - **Le nom, sur deux lignes** (23/12) : THÉO au-dessus de FAGET, à la même taille, en Archivo étroit (62 %),
-  dans les 8 colonnes à gauche du portrait. FAGET ne traverse plus la page et le prénom n'est plus un petit libellé.
+  dans les 8 colonnes à gauche du portrait, centré en hauteur entre les boutons et le cartouche (rangées 2 à 4).
+  FAGET ne traverse plus la page et le prénom n'est plus un petit libellé.
   `main.js` règle la taille : le mot le plus long remplit sa colonne, sans empiéter sur la phrase et le cartouche.
   Les lettres montent toujours de leur masque, ligne par ligne, et s'épaississent sous le curseur.
   Au téléphone, les deux lignes passent sous le portrait, à l'horizontale.

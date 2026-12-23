@@ -152,14 +152,15 @@ html[data-scrolled] .site-header { background: var(--ui-bg); border-bottom-color
 .hero-portrait figcaption { top: auto; bottom: 100%; padding-bottom: .5rem; }
 .hero-portrait figcaption span { margin-left: .6rem; color: var(--fg); }
 
-/* Le nom : THÉO / FAGET à la même taille, sur deux lignes, à gauche du portrait.
+/* Le nom : THÉO / FAGET à la même taille, sur deux lignes, à gauche du portrait,
+   centré en hauteur dans l'espace libre entre les boutons et le cartouche (rangées 2 à 4).
    main.js règle la taille : le mot le plus long prend la largeur de la colonne, sans manquer de place en hauteur. */
 .hero-name {
-  grid-column: 1 / span 8; grid-row: 4; align-self: center; z-index: 2; position: relative;
+  grid-column: 1 / span 8; grid-row: 2 / 5; align-self: center; z-index: 2; position: relative;
   display: flex; flex-direction: column; align-items: flex-start; row-gap: .07em;
   font-size: clamp(4rem, 16vw, 18rem); font-stretch: var(--wdth-condensed); font-weight: 560;
   line-height: .74; letter-spacing: 0;
-  margin-bottom: -.035em;
+  margin: .2em 0 0;   /* la place de l'accent du É : le nom paraît centré, accent compris */
   pointer-events: none; user-select: none;
 }
 .hero-word { display: flex; }
