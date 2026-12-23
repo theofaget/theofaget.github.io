@@ -14,196 +14,184 @@
   <meta property="og:title" content="Startpage — Théo Faget">
   <meta property="og:description" content="My personal organizer app, live online: what it does and how it is built.">
   <meta property="og:url" content="https://theofaget.github.io/en/dossiers/startpage.html">
-  <meta property="og:image" content="https://theofaget.github.io/og-en.jpg">
+  <meta property="og:image" content="https://theofaget.github.io/images/startpage/accueil.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-  <meta name="theme-color" content="#F4F4F2">
-  <link rel="preload" href="../../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#E4E5E0">
   <link rel="preload" href="../../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../css/fonts.css">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/dossier.css">
-  <link rel="stylesheet" href="../../css/startpage.css">
-
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/textes.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
-<body>
+<body class="case">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top" data-top>
-    <a class="top-brand" href="../index.html"><i aria-hidden="true">TF</i><span>Théo Faget</span></a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="../index.html#profil">Profile</a>
-      <details class="menu" data-menu>
-        <summary>Projects</summary>
-        <div class="menu-panel">
-          <a href="experiences.html"><img src="../../images/lmj/chambre.jpg" alt="" width="1600" height="833" loading="lazy"><span><b>Work experience</b><small>CEA/CESTA, G2E, Enedis · 2025-2027</small></span></a>
-          <a href="advicems.html"><img src="../../images/advicems/equipe.jpg" alt="" width="1800" height="1012" loading="lazy"><span><b>AdviCEMS</b><small>Energy and solar PV · 2026-2027</small></span></a>
-          <a href="formula-student.html"><img src="../../images/formula-student/piste.jpg" alt="" width="1500" height="1000" loading="lazy"><span><b>Formula Student</b><small>Carbon footprint · 2025</small></span></a>
-          <a href="startpage.html" aria-current="page"><img src="../../images/startpage/accueil.jpg" alt="" width="1600" height="1000" loading="lazy"><span><b>Startpage</b><small>Personal web app · 2026</small></span></a>
-          <a href="ce-site.html"><img src="../../images/ce-site/vitrine-en.jpg" alt="" width="1100" height="688" loading="lazy"><span><b>This portfolio</b><small>Claude Code · 2026</small></span></a>
-        </div>
-      </details>
+  <div class="frame" aria-hidden="true">
+    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
+    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
+  </div>
+  <div class="case-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
+    </a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a class="link" href="../index.html#projets">Projects</a>
+      <a class="link" href="../index.html#profil">Profile</a>
+      <a class="link only-wide" href="../../cv/" hreflang="fr">CV</a>
+      <a class="link only-wide" href="../index.html#contact">Contact</a>
       <div class="lang" role="group" aria-label="Language"><a href="../../dossiers/startpage.html" hreflang="fr" lang="fr">FR<span class="sr"> · français</span></a><span aria-current="true">EN</span></div>
-      <a class="btn btn--dark" href="../../cv/CV-Theo-Faget.pdf" hreflang="fr" download="CV-Theo-Faget.pdf">CV</a>
     </nav>
   </header>
+
+  <nav class="quickbar" aria-label="Quick links">
+    <a href="../../cv/" hreflang="fr">CV</a>
+    <a href="mailto:theo.faget.27@edu.eigsi.org">Email</a>
+    <a href="tel:+33768274101">Call</a>
+  </nav>
 
   <main id="main">
 
     <!-- ======================================================== COUVERTURE -->
-    <section class="wrap case-hero" aria-labelledby="case-title">
-      <a class="case-back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
-      <p class="kicker">Personal project · 2026</p>
-      <h1 class="case-title" id="case-title">Startpage</h1>
-      <p class="case-lead">My personal organizer app: projects, tasks, calendar, notes and documents in one place. Online, and installable on a phone.</p>
-      <dl class="case-meta">
+    <section class="case-cover" aria-labelledby="case-title">
+      <a class="case-back link" href="../index.html#projets">All projects</a>
+      <h1 class="case-title" id="case-title" style="--case-title-size: 15vw">Startpage</h1>
+      <p class="case-lead case-lead--large">My personal organizer app: projects, tasks, calendar, notes and documents in one place. Online, and installable on a phone.</p>
+      <dl class="cartouche">
+        <div class="cartouche-key"><dt>Personal project</dt><dd>2026</dd></div>
         <div><dt>Role</dt><dd>Design, feature choices and testing</dd></div>
         <div><dt>Tools</dt><dd>Claude Code, Next.js, Supabase, Vercel</dd></div>
         <div><dt>Online</dt><dd>theofaget.vercel.app, private access</dd></div>
         <div><dt>Versions</dt><dd>50 commits, from November 10 to December 15, 2026</dd></div>
       </dl>
-      <figure class="case-cover sp-cover" data-reveal>
-        <div class="bw">
-          <div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">theofaget.vercel.app</span></div>
-          <img class="shot-img" src="../../images/startpage/accueil.jpg" alt="The Startpage home screen, in French: the greeting, the search bar and the Shortcuts, Calendar, Budget, Weather and Recent files widgets, over an illustrated landscape. Personal widget content is blurred." width="1600" height="1000" fetchpriority="high">
-        </div>
-        <figcaption>The home screen, on the app's default landscape (in French). Personal widget content is blurred.</figcaption>
-      </figure>
     </section>
+
     <!-- ======================================================== L'ESSENTIEL -->
-    <section class="wrap brief" aria-label="At a glance">
-      <dl class="brief-grid" data-reveal>
+    <section class="brief" data-theme="encre" aria-label="At a glance">
+      <dl class="brief-lines">
         <div><dt>Context</dt><dd>It started as a page of links to my school tools. It became the place where I run my projects, my classes and my internships.</dd></div>
         <div><dt>My role</dt><dd>Design, feature choices and testing. The code is written with Claude Code, Anthropic's AI agent.</dd></div>
         <div><dt>Result</dt><dd>Live on Vercel, with a Supabase database: 50 commits from November 10 to December 15, 2026.</dd></div>
       </dl>
     </section>
+
+    <figure class="plate plate--shot" data-reveal>
+      <img src="../../images/startpage/accueil.jpg" alt="The Startpage home screen, in French: the greeting, the search bar and the Shortcuts, Calendar, Budget, Weather and Recent files widgets, over an illustrated landscape. Personal widget content is blurred." width="1600" height="1000" loading="lazy">
+      <span class="cote-line" data-reveal></span>
+      <figcaption>The home screen, on the app's default landscape (in French). Personal widget content is blurred.</figcaption>
+    </figure>
+
     <!-- ======================================================== CE QUE J'AI FAIT -->
-    <section class="wrap case-section" aria-labelledby="fait-title">
-      <h2 class="case-h2" id="fait-title">What the app does</h2>
-      <div class="work">
-        <article class="work-item">
-          <figure class="work-fig work-fig--shot" data-reveal>
-            <div class="work-media"><img src="../../images/startpage/planning.jpg" alt="The Gantt schedule of the AdviCEMS project, in French: numbered phases and tasks, bars colored by team, dependency arrows and a today line. Some names are blurred." width="1600" height="1000" loading="lazy"></div>
+    <section class="actions" aria-labelledby="fait-title">
+      <h2 class="section-title" id="fait-title">What the app does</h2>
+      <div class="action-list">
+        <article class="action">
+          <figure class="action-fig action-fig--drawing" data-reveal>
+            <div class="action-media"><img src="../../images/startpage/planning.jpg" alt="The Gantt schedule of the AdviCEMS project, in French: numbered phases and tasks, bars colored by team, dependency arrows and a today line. Some names are blurred." width="1600" height="1000" loading="lazy"></div>
             <figcaption>The AdviCEMS schedule, by month (in French). Names blurred.</figcaption>
           </figure>
-          <div class="work-text" data-reveal style="--d:.08s">
-            <p class="work-n" aria-hidden="true">01</p>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">01</p>
             <h3>Projects and their schedules</h3>
             <p>Each project has its own tabs, chosen from 29 modules, and a Gantt schedule drawn by the app: phases, milestones, dependencies. Drag a bar to reschedule, and the app offers to shift what follows.</p>
-          <ul class="tags" aria-label="Tools"><li>SVG Gantt chart</li><li>Drag and drop</li></ul>
+            <p class="action-tools">SVG Gantt, drag and drop</p>
           </div>
         </article>
-
-        <article class="work-item">
-          <figure class="work-fig work-fig--shot" data-reveal>
-            <div class="work-media"><img src="../../images/startpage/palette.jpg" alt="The search palette open over the home screen, in French: projects, quick links and search prefixes. One row is blurred." width="1600" height="1000" loading="lazy"></div>
+        <article class="action">
+          <figure class="action-fig action-fig--drawing" data-reveal>
+            <div class="action-media"><img src="../../images/startpage/palette.jpg" alt="The search palette open over the home screen, in French: projects, quick links and search prefixes. One row is blurred." width="1600" height="1000" loading="lazy"></div>
             <figcaption>The palette, opened with Ctrl+K (in French). One row blurred.</figcaption>
           </figure>
-          <div class="work-text" data-reveal style="--d:.08s">
-            <p class="work-n" aria-hidden="true">02</p>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">02</p>
             <h3>Search</h3>
             <p>Ctrl+K searches everywhere, even inside PDF text, and tolerates typos. It also turns a plain sentence into a task, date and time included.</p>
-          <ul class="tags" aria-label="Tools"><li>Fuzzy search</li><li>pdf.js</li></ul>
+            <p class="action-tools">Fuzzy search, pdf.js</p>
           </div>
         </article>
-
-        <article class="work-item">
-          <figure class="work-fig work-fig--phones" data-reveal>
-            <div class="work-media">
-              <img src="../../images/startpage/tel-agenda.jpg" alt="The December calendar on a phone, a free day, with the bottom tabs and the + button" width="640" height="1385" loading="lazy">
-              <img src="../../images/startpage/tel-projet.jpg" alt="The AdviCEMS project page on a phone: dates, 100% progress, 32 of 32 tasks done and milestones reached" width="640" height="1385" loading="lazy">
-            </div>
+        <article class="action">
+          <figure class="action-fig action-fig--drawing action-fig--phones" data-reveal>
+            <div class="action-media"><img src="../../images/startpage/tel-agenda.jpg" alt="The December calendar on a phone, a free day, with the bottom tabs and the + button" width="640" height="1385" loading="lazy"><img src="../../images/startpage/tel-projet.jpg" alt="The AdviCEMS project page on a phone: dates, 100% progress, 32 of 32 tasks done and milestones reached" width="640" height="1385" loading="lazy"></div>
             <figcaption>The calendar and the AdviCEMS page, on a phone (in French)</figcaption>
           </figure>
-          <div class="work-text" data-reveal style="--d:.08s">
-            <p class="work-n" aria-hidden="true">03</p>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">03</p>
             <h3>On the phone</h3>
             <p>It installs like a native app. Tabs at the bottom, and a + button to jot down a task or send a photo to the inbox.</p>
-          <ul class="tags" aria-label="Tools"><li>PWA</li><li>Service worker</li></ul>
+            <p class="action-tools">PWA, service worker</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ======================================================== LES AUTRES MODULES -->
-    <section class="wrap case-section" aria-labelledby="modules-title">
-      <h2 class="case-h2" id="modules-title">And also</h2>
-      <ul class="sp-mods" data-reveal>
-          <li><b>Notes</b><span>A rich-text editor, notes for each project, and a Day button to plan time slots.</span></li>
-          <li><b>Budget</b><span>Accounts, categories and limits. An Apple Pay purchase comes in on its own through an iPhone shortcut.</span></li>
-          <li><b>Well-being</b><span>Rate the day in a few clicks, and see the year in colors, one square per day.</span></li>
-          <li><b>After CEA</b><span>Decision support for after the internship: options, scenarios, a map and deadlines.</span></li>
-          <li><b>Gadgets</b><span>A Pomodoro timer tied to a task, countdowns, an energy and carbon converter, ZIP backup.</span></li>
-          <li><b>Microsoft Planner</b><span>The AdviCEMS team's tasks come in from Planner through Power Automate.</span></li>
+    <section class="case-section" aria-labelledby="modules-title">
+      <h2 class="section-title" id="modules-title">And also</h2>
+      <ul class="phases">
+        <li><strong>Notes</strong><span>A rich-text editor, notes for each project, and a Day button to plan time slots.</span></li>
+        <li><strong>Budget</strong><span>Accounts, categories and limits. An Apple Pay purchase comes in on its own through an iPhone shortcut.</span></li>
+        <li><strong>Well-being</strong><span>Rate the day in a few clicks, and see the year in colors, one square per day.</span></li>
+        <li><strong>After CEA</strong><span>Decision support for after the internship: options, scenarios, a map and deadlines.</span></li>
+        <li><strong>Gadgets</strong><span>A Pomodoro timer tied to a task, countdowns, an energy and carbon converter, ZIP backup.</span></li>
+        <li><strong>Microsoft Planner</strong><span>The AdviCEMS team's tasks come in from Planner through Power Automate.</span></li>
       </ul>
     </section>
 
-    <!-- ======================================================== COMMENT C'EST FAIT
-         Schéma en HTML : trois blocs reliés, et dessous ce qui se branche sur chacun. -->
-    <section class="wrap case-section" id="architecture" aria-labelledby="archi-title">
-      <h2 class="case-h2" id="archi-title">How it is built</h2>
-      <figure class="archi" data-reveal>
-        <div class="archi-flow">
-          <div class="archi-node">
-            <p class="archi-k">The browser</p>
-            <h3>Computer and phone</h3>
-            <ul><li>React 19, the interface updates without waiting for the server</li><li>Installable as an app (PWA)</li><li>Offline: the interface only, never the data</li></ul>
-          </div>
-          <p class="archi-link"><i aria-hidden="true"></i><span>HTTPS, session cookie</span></p>
-          <div class="archi-node is-dark">
-            <p class="archi-k">Vercel</p>
-            <h3>Next.js 16</h3>
-            <ul><li>Pages are rendered on the server</li><li>Every write goes through a server action: 109 in all</li><li>A proxy checks the session before every page</li></ul>
-          </div>
-          <p class="archi-link"><i aria-hidden="true"></i><span>Supabase SSR, the user's token</span></p>
-          <div class="archi-node">
-            <p class="archi-k">Supabase</p>
-            <h3>Database, accounts and files</h3>
-            <ul><li>Postgres: 35 tables</li><li>Each row restricted to its owner, through row-level security</li><li>Files in private storage, opened through short-lived signed links</li></ul>
-          </div>
+    <!-- ======================================================== COMMENT C'EST FAIT -->
+    <section class="case-section" id="architecture" aria-labelledby="archi-title">
+      <h2 class="section-title" id="archi-title">How it is built</h2>
+      <div class="archi1">
+        <div class="archi1-node">
+          <p class="archi1-k">The browser</p>
+          <h3>Computer and phone</h3>
+          <ul><li>React 19, the interface updates without waiting for the server</li><li>Installable as an app (PWA)</li><li>Offline: the interface only, never the data</li></ul>
         </div>
-        <div class="archi-side">
-          <div class="archi-group">
-            <p>Open services, called by the browser</p>
-            <ul><li>Weather: Open-Meteo</li><li>Maps: OpenFreeMap, MapLibre</li><li>Addresses: IGN, Nominatim</li></ul>
-          </div>
-          <div class="archi-group">
-            <p>Key-protected entry points, no session</p>
-            <ul><li>Power Automate: the AdviCEMS team's Microsoft Planner tasks</li><li>iPhone Shortcuts: Apple Pay purchases</li><li>A read-only desktop widget</li></ul>
-          </div>
-          <div class="archi-group">
-            <p>Sign-in and deployment</p>
-            <ul><li>A code checked by the server, locked after 5 failed attempts</li><li>git push to GitHub: live on Vercel in 1 to 2 minutes</li></ul>
-          </div>
+        <p class="archi1-link"><span>HTTPS, session cookie</span></p>
+        <div class="archi1-node is-key">
+          <p class="archi1-k">Vercel</p>
+          <h3>Next.js 16</h3>
+          <ul><li>Pages are rendered on the server</li><li>Every write goes through a server action: 109 in all</li><li>A proxy checks the session before every page</li></ul>
         </div>
-      </figure>
-
-      <dl class="sp-nums" data-reveal>
+        <p class="archi1-link"><span>Supabase SSR, the user's token</span></p>
+        <div class="archi1-node">
+          <p class="archi1-k">Supabase</p>
+          <h3>Database, accounts and files</h3>
+          <ul><li>Postgres: 35 tables</li><li>Each row restricted to its owner, through row-level security</li><li>Files in private storage, opened through short-lived signed links</li></ul>
+        </div>
+      </div>
+      <div class="archi1-side">
+        <div><h3>Open services, called by the browser</h3><ul><li>Weather: Open-Meteo</li><li>Maps: OpenFreeMap, MapLibre</li><li>Addresses: IGN, Nominatim</li></ul></div>
+        <div><h3>Key-protected entry points, no session</h3><ul><li>Power Automate: the AdviCEMS team's Microsoft Planner tasks</li><li>iPhone Shortcuts: Apple Pay purchases</li><li>A read-only desktop widget</li></ul></div>
+        <div><h3>Sign-in and deployment</h3><ul><li>A code checked by the server, locked after 5 failed attempts</li><li>git push to GitHub: live on Vercel in 1 to 2 minutes</li></ul></div>
+      </div>
+      <dl class="sp1-nums">
         <div><dt>Commits</dt><dd>50</dd></div>
         <div><dt>Lines of code</dt><dd>35&#160;000</dd></div>
         <div><dt>Server actions</dt><dd>109</dd></div>
         <div><dt>Tables</dt><dd>35</dd></div>
         <div><dt>Widgets</dt><dd>28</dd></div>
       </dl>
-      <ul class="tags sp-stack" aria-label="Technologies"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS 4</li><li>Supabase</li><li>Vercel</li><li>MapLibre</li><li>Tiptap</li><li>pdf.js</li></ul>
+      <ul class="sp1-stack" aria-label="Technologies"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS 4</li><li>Supabase</li><li>Vercel</li><li>MapLibre</li><li>Tiptap</li><li>pdf.js</li></ul>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <span>Théo Faget, <span data-year>2026</span></span>
-      <nav class="foot-links" aria-label="Contact">
-        <a href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a>
-        <a href="tel:+33768274101">+33 7 68 27 41 01</a>
-        <a href="https://www.linkedin.com/in/theofaget" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
-    </div>
+  <footer class="site-footer">
+    <dl class="cartouche">
+      <div><dt>Author</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
+      <div><dt>Email</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27<wbr>@edu.eigsi.org</a></dd></div>
+      <div><dt>Phone</dt><dd><a class="link" href="tel:+33768274101">+33 7 68 27 41 01</a></dd></div>
+      <div><dt>This site</dt><dd><a class="link" href="ce-site.html">How it is made</a></dd></div>
+    </dl>
+    <p class="site-credit">Designed by me, written with Claude Code</p>
   </footer>
 
-  <script src="../../js/site.js" defer></script>
-  <script src="../../js/versions.js" defer></script>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="../../js/main.js" defer></script>
 </body>
 </html>

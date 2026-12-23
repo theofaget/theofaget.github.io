@@ -18,211 +18,195 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta name="theme-color" content="#F4F4F2">
-  <link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#E4E5E0">
   <link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/dossier.css">
-  <link rel="stylesheet" href="../css/experiences.css">
-  <link rel="expect" href="#xp-fin" blocking="render">
-  <script>
-    /* Depuis l'accueil, seule la fenêtre du stage visé se pose sur sa couverture ;
-       au retour, c'est la couverture à l'écran qui reprend sa place de fenêtre. */
-    addEventListener('pagereveal', () => {
-      const s = document.getElementById(location.hash.slice(1));
-      const w = s && s.querySelector('[data-vt]');
-      if (w) w.style.viewTransitionName = w.dataset.vt;
-    });
-    addEventListener('pageswap', () => {
-      const ws = [...document.querySelectorAll('[data-vt]')];
-      ws.forEach(w => { w.style.viewTransitionName = ''; });
-      const w = ws.find(w => { const r = w.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
-      if (w) w.style.viewTransitionName = w.dataset.vt;
-    });
-  </script>
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/textes.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
-<body>
+<body class="case">
   <a class="skip" href="#main">Aller au contenu</a>
 
-  <header class="top" data-top>
-    <a class="top-brand" href="../index.html"><i aria-hidden="true">TF</i><span>Théo Faget</span></a>
-    <nav class="top-nav" aria-label="Navigation principale">
-      <a href="../index.html#profil">Profil</a>
-      <details class="menu" data-menu>
-        <summary>Projets</summary>
-        <div class="menu-panel">
-          <a href="experiences.html" aria-current="page"><img src="../images/lmj/chambre.jpg" alt="" width="1600" height="833" loading="lazy"><span><b>Expériences professionnelles</b><small>CEA/CESTA, G2E, Enedis · 2025-2027</small></span></a>
-          <a href="advicems.html"><img src="../images/advicems/equipe.jpg" alt="" width="1800" height="1012" loading="lazy"><span><b>AdviCEMS</b><small>Énergie et photovoltaïque · 2026-2027</small></span></a>
-          <a href="formula-student.html"><img src="../images/formula-student/piste.jpg" alt="" width="1500" height="1000" loading="lazy"><span><b>Formula Student</b><small>Bilan carbone · 2025</small></span></a>
-          <a href="startpage.html"><img src="../images/startpage/accueil.jpg" alt="" width="1600" height="1000" loading="lazy"><span><b>Startpage</b><small>Appli web personnelle · 2026</small></span></a>
-          <a href="ce-site.html"><img src="../images/ce-site/vitrine.jpg" alt="" width="1100" height="688" loading="lazy"><span><b>Ce portfolio</b><small>Claude Code · 2026</small></span></a>
-        </div>
-      </details>
+  <div class="frame" aria-hidden="true">
+    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
+    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
+  </div>
+  <div class="case-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
+    </a>
+    <nav class="header-links" aria-label="Navigation principale">
+      <a class="link" href="../index.html#projets">Projets</a>
+      <a class="link" href="../index.html#profil">Profil</a>
+      <a class="link only-wide" href="../cv/">CV</a>
+      <a class="link only-wide" href="../index.html#contact">Contact</a>
       <div class="lang" role="group" aria-label="Langue"><span aria-current="true">FR</span><a href="../en/dossiers/experiences.html" hreflang="en" lang="en">EN<span class="sr"> · English</span></a></div>
-      <a class="btn btn--dark" href="../cv/CV-Theo-Faget.pdf" download="CV-Theo-Faget.pdf">CV</a>
     </nav>
   </header>
 
+  <nav class="quickbar" aria-label="Accès rapides">
+    <a href="../cv/">CV</a>
+    <a href="mailto:theo.faget.27@edu.eigsi.org">E-mail</a>
+    <a href="tel:+33768274101">Appeler</a>
+  </nav>
+
   <main id="main">
 
-    <!-- ======================================================== EN-TÊTE -->
-    <section class="wrap case-hero xp-hero" aria-labelledby="case-title">
-      <a class="case-back" href="../index.html"><span aria-hidden="true">←</span> Accueil</a>
-      <p class="kicker">2025 – 2027</p>
-      <h1 class="case-title xp-title" id="case-title">Expériences <em>professionnelles</em></h1>
+    <!-- ======================================================== COUVERTURE -->
+    <section class="case-cover" aria-labelledby="case-title">
+      <a class="case-back link" href="../index.html#projets">Tous les projets</a>
+      <h1 class="case-title" id="case-title">Expériences professionnelles</h1>
       <p class="case-lead">Trois stages, de la maintenance des postes sources au Laser Mégajoule.</p>
-
-      <!-- La frise : un stage par ligne, à sa place dans le temps. Le repère « Aujourd'hui » est posé par js/site.js. -->
-      <nav class="xp-frise" aria-label="Les trois stages dans le temps" data-reveal>
-        <div class="xp-plot" data-frise="2025-01-01/2028-01-01">
-          <ol class="xp-years" aria-hidden="true"><li>2025</li><li>2026</li><li>2027</li></ol>
-          <ol class="xp-rows">
-            <li class="is-plan is-left" style="--s: 69.50%; --e: 85.94%; --d: 0.00s"><a href="#cea"><i></i><span><b>CEA/CESTA</b><small>Dès février 2027, prévu</small></span></a></li>
-            <li  style="--s: 45.84%; --e: 53.24%; --d: 0.15s"><a href="#g2e"><i></i><span><b>G2E Ingénierie</b><small>Mai à août 2026</small></span></a></li>
-            <li  style="--s: 13.88%; --e: 18.72%; --d: 0.30s"><a href="#enedis"><i></i><span><b>Enedis</b><small>Juin et juillet 2025</small></span></a></li>
-          </ol>
-          <p class="xp-now" aria-hidden="true" hidden><span>Aujourd'hui</span></p>
+      <div class="case-graphic">
+        <div class="gantt gantt--annees xp1-frise" style="--years: 3" data-from="2025" data-years="3" role="list" aria-label="Les trois stages, de 2025 à 2027">
+          <div class="gantt-scale" aria-hidden="true">
+            <span></span>
+            <ol><li>2025</li><li>2026</li><li>2027</li></ol>
+          </div>
+          <div class="g-row" role="listitem">
+            <p class="g-label"><strong><a class="g-link" href="#enedis">Enedis</a></strong><span>Stage technicien, postes sources</span></p>
+            <div class="g-track"><span class="g-bar is-mission" style="--from:0.42;--to:0.56" data-reveal></span><span class="sr">2025</span></div>
+          </div>
+          <div class="g-row" role="listitem">
+            <p class="g-label"><strong><a class="g-link" href="#g2e">G2E Ingénierie</a></strong><span>Assistant ingénieur d'affaires</span></p>
+            <div class="g-track"><span class="g-bar is-mission" style="--from:1.38;--to:1.6" data-reveal></span><span class="sr">2026</span></div>
+          </div>
+          <div class="g-row" role="listitem">
+            <p class="g-label"><strong><a class="g-link" href="#cea">CEA/CESTA</a></strong><span>Stage de fin d'études, prévu</span></p>
+            <div class="g-track"><span class="g-bar is-prevu" style="--from:2.08;--to:2.58" data-reveal></span><span class="sr">2027</span></div>
+          </div>
         </div>
-      </nav>
+      </div>
+      <dl class="cartouche">
+        <div class="cartouche-key"><dt>Expériences</dt><dd>2025 – 2027</dd></div>
+        <div><dt>Stage de fin d'études · 2027</dt><dd><a class="link" href="#cea">CEA/CESTA</a></dd></div>
+        <div><dt>Stage · 2026</dt><dd><a class="link" href="#g2e">G2E Ingénierie</a></dd></div>
+        <div><dt>Stage · 2025</dt><dd><a class="link" href="#enedis">Enedis</a></dd></div>
+      </dl>
     </section>
 
     <!-- ======================================================== CEA/CESTA -->
-    <article class="wrap xp" id="cea" aria-labelledby="cea-title">
-      <div class="xp-sheet is-night">
-        <div class="xp-top">
-          <div class="xp-intro" data-reveal>
-            <header class="xp-head">
-              <p class="kicker"><span class="xp-num">01</span> Stage de fin d'études · 2027 <span class="xp-badge">Prévu</span></p>
-              <h2 class="xp-name" id="cea-title">CEA/CESTA</h2>
-              <p class="xp-sub">Laser Mégajoule · gestion de projet technique</p>
-            </header>
-            <dl class="xp-facts">
-              <div><dt>Période</dt><dd>À partir du 1<sup>er</sup> février 2027</dd></div>
-              <div><dt>Durée</dt><dd>Environ 6&#160;mois</dd></div>
-              <div><dt>Lieu</dt><dd>Le Barp (33)</dd></div>
-            </dl>
-            <div class="xp-foot">
-              <p class="xp-result"><b>Objectif</b><span>Une étude complète, essais compris, pour engager la mise en œuvre.</span></p>
-            </div>
-          </div>
-      <figure class="case-cover" data-reveal>
-        <div class="bw" data-vt="p-cea">
-          <div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">theofaget.github.io/experiences#cea</span></div>
-          <div class="bw-media"><img src="../images/lmj/chambre.jpg" alt="L'intérieur de la chambre d'expériences du Laser Mégajoule" width="1600" height="833" fetchpriority="high"></div>
+    <section class="xp1" id="cea" data-theme="encre" aria-labelledby="cea-title">
+      <div class="xp1-head">
+        <p class="xp1-k"><span class="xp1-n" aria-hidden="true">01</span><span>Stage de fin d'études · 2027</span><span class="xp1-badge">Prévu</span></p>
+        <h2 class="xp1-name" id="cea-title">CEA/CESTA</h2>
+        <p class="xp1-sub">Laser Mégajoule · gestion de projet technique</p>
+        <dl class="xp1-facts">
+          <div><dt>Période</dt><dd>À partir du 1<sup>er</sup> février 2027</dd></div>
+          <div><dt>Durée</dt><dd>Environ 6&#160;mois</dd></div>
+          <div><dt>Lieu</dt><dd>Le Barp (33)</dd></div>
+        </dl>
+      </div>
+      <figure class="xp1-media">
+        <div class="xp1-photo">
+          <img src="../images/lmj/chambre.jpg" alt="L'intérieur de la chambre d'expériences du Laser Mégajoule" width="1600" height="833" loading="lazy">
+          <svg class="beams" data-beams data-cx="500" data-cy="250" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
         </div>
         <figcaption>Photo © CEA</figcaption>
       </figure>
-        </div>
-        <h3 class="xp-h3">Ce que je vais faire</h3>
-        <ol class="xp-cards">
-          <li data-reveal style="--d: 0.00s"><span aria-hidden="true">01</span><h4>Gestion de projet</h4><p>Planification, jalons, risques, coordination et livrables.</p></li>
-          <li data-reveal style="--d: 0.07s"><span aria-hidden="true">02</span><h4>Encadrement</h4><p>L'encadrement d'un stagiaire.</p></li>
-          <li data-reveal style="--d: 0.14s"><span aria-hidden="true">03</span><h4>L'étude</h4><p>Le maquettage d'un outil de localisation des intervenants&#160;: existant, besoins, choix technologique, essais dans un hall laser.</p></li>
-          <li data-reveal style="--d: 0.21s"><span aria-hidden="true">04</span><h4>Restitution</h4><p>Rapport, soutenance et dossier de passation.</p></li>
-        </ol>
+      <div class="xp1-work">
+        <h3 class="xp1-h">Ce que je vais faire</h3>
+        <ul class="phases phases--4">
+          <li><strong>Gestion de projet</strong><span>Planification, jalons, risques, coordination et livrables.</span></li>
+          <li><strong>Encadrement</strong><span>L'encadrement d'un stagiaire.</span></li>
+          <li><strong>L'étude</strong><span>Le maquettage d'un outil de localisation des intervenants&#160;: existant, besoins, choix technologique, essais dans un hall laser.</span></li>
+          <li><strong>Restitution</strong><span>Rapport, soutenance et dossier de passation.</span></li>
+        </ul>
       </div>
-    </article>
+      <div class="xp1-foot">
+        <p class="xp1-result"><b>Objectif</b>Une étude complète, essais compris, pour engager la mise en œuvre.</p>
+      </div>
+    </section>
 
     <!-- ======================================================== G2E INGÉNIERIE -->
-    <article class="wrap xp" id="g2e" aria-labelledby="g2e-title">
-      <div class="xp-sheet">
-        <div class="xp-top">
-          <div class="xp-intro" data-reveal>
-            <header class="xp-head">
-              <p class="kicker"><span class="xp-num">02</span> Stage · 2026</p>
-              <h2 class="xp-name" id="g2e-title">G2E Ingénierie</h2>
-              <p class="xp-sub">Bureau d'études énergie · assistant ingénieur d'affaires</p>
-            </header>
-            <dl class="xp-facts">
-              <div><dt>Période</dt><dd>18 mai au 7 août 2026</dd></div>
-              <div><dt>Durée</dt><dd>12 semaines</dd></div>
-              <div><dt>Lieu</dt><dd>Six-Fours-les-Plages (83)</dd></div>
-            </dl>
-            <div class="xp-foot">
-              <ul class="tags" aria-label="Outils"><li>Perrenoud</li><li>AutoCAD</li><li>Power Automate</li><li>Python</li><li>Mistral AI</li></ul>
-            </div>
-          </div>
-      <figure class="case-cover" data-reveal>
-        <div class="bw" data-vt="p-g2e">
-          <div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">theofaget.github.io/experiences#g2e</span></div>
-          <div class="bw-mosaic">
-            <img src="../images/g2e/bureau-g2e.jpg" alt="Le plateau du bureau d'études G2E Ingénierie à Six-Fours-les-Plages" width="875" height="657" loading="lazy">
-            <img src="../images/g2e/visite-isolant.jpg" alt="Isolant en sous-face du plafond d'un parking, relevé pendant une visite" width="726" height="545" loading="lazy">
-            <img src="../images/g2e/visite-mesure.jpg" alt="Mesure de l'épaisseur de l'isolant au mètre ruban" width="568" height="533" loading="lazy">
-          </div>
+    <section class="xp1" id="g2e" aria-labelledby="g2e-title">
+      <div class="xp1-head">
+        <p class="xp1-k"><span class="xp1-n" aria-hidden="true">02</span><span>Stage · 2026</span></p>
+        <h2 class="xp1-name" id="g2e-title">G2E Ingénierie</h2>
+        <p class="xp1-sub">Bureau d'études énergie · assistant ingénieur d'affaires</p>
+        <dl class="xp1-facts">
+          <div><dt>Période</dt><dd>18 mai au 7 août 2026</dd></div>
+          <div><dt>Durée</dt><dd>12 semaines</dd></div>
+          <div><dt>Lieu</dt><dd>Six-Fours-les-Plages (83)</dd></div>
+        </dl>
+      </div>
+      <figure class="xp1-media mosaic">
+        <div class="mosaic-grid">
+          <img src="../images/g2e/bureau-g2e.jpg" alt="Le plateau du bureau d'études G2E Ingénierie à Six-Fours-les-Plages" width="875" height="657" loading="lazy">
+          <img src="../images/g2e/visite-isolant.jpg" alt="Isolant en sous-face du plafond d'un parking, relevé pendant une visite" width="726" height="545" loading="lazy">
+          <img src="../images/g2e/visite-mesure.jpg" alt="Mesure de l'épaisseur de l'isolant au mètre ruban" width="568" height="533" loading="lazy">
         </div>
         <figcaption>Le bureau d'études à Six-Fours-les-Plages, et deux relevés sur site</figcaption>
       </figure>
-        </div>
-        <h3 class="xp-h3">Ce que j'ai fait</h3>
-        <ol class="xp-cards">
-          <li data-reveal style="--d: 0.00s"><span aria-hidden="true">01</span><h4>Visites</h4><p>Relevés sur site&#160;: murs, menuiseries, toitures, chauffage et eau chaude sanitaire.</p></li>
-          <li data-reveal style="--d: 0.07s"><span aria-hidden="true">02</span><h4>Modélisation</h4><p>DPE v5 sous Perrenoud, puis simulation de scénarios de travaux.</p></li>
-          <li data-reveal style="--d: 0.14s"><span aria-hidden="true">03</span><h4>Pièces écrites</h4><p>Plans AutoCAD, CCTP et DPGF.</p></li>
-          <li data-reveal style="--d: 0.21s"><span aria-hidden="true">04</span><h4>Automatisation</h4><p>Un outil qui lit les factures et remplit le suivi. La validation reste humaine.</p></li>
-        </ol>
+      <div class="xp1-work">
+        <h3 class="xp1-h">Ce que j'ai fait</h3>
+        <ul class="phases phases--4">
+          <li><strong>Visites</strong><span>Relevés sur site&#160;: murs, menuiseries, toitures, chauffage et eau chaude sanitaire.</span></li>
+          <li><strong>Modélisation</strong><span>DPE v5 sous Perrenoud, puis simulation de scénarios de travaux.</span></li>
+          <li><strong>Pièces écrites</strong><span>Plans AutoCAD, CCTP et DPGF.</span></li>
+          <li><strong>Automatisation</strong><span>Un outil qui lit les factures et remplit le suivi. La validation reste humaine.</span></li>
+        </ul>
       </div>
-    </article>
+      <div class="xp1-foot">
+        <ul class="xp1-tags" aria-label="Outils"><li>Perrenoud</li><li>AutoCAD</li><li>Power Automate</li><li>Python</li><li>Mistral AI</li></ul>
+      </div>
+    </section>
 
     <!-- ======================================================== ENEDIS -->
-    <article class="wrap xp" id="enedis" aria-labelledby="enedis-title">
-      <div class="xp-sheet">
-        <div class="xp-top">
-          <div class="xp-intro" data-reveal>
-            <header class="xp-head">
-              <p class="kicker"><span class="xp-num">03</span> Stage · 2025</p>
-              <h2 class="xp-name" id="enedis-title">Enedis</h2>
-              <p class="xp-sub">Postes sources · données de maintenance de 73 postes</p>
-            </header>
-            <dl class="xp-facts">
-              <div><dt>Période</dt><dd>2 juin au 25 juillet 2025</dd></div>
-              <div><dt>Durée</dt><dd>8 semaines</dd></div>
-              <div><dt>Lieu</dt><dd>AIS de Rodez (12)</dd></div>
-            </dl>
-            <div class="xp-foot">
-              <p class="xp-result"><b>Résultat</b><span>Des données corrigées, des outils de suivi et un plan d'action remis à l'équipe.</span></p>
-              <ul class="tags" aria-label="Outils"><li>eGMAOPS</li><li>Maximo</li><li>draw.io</li><li>Excel</li></ul>
-            </div>
-          </div>
-      <figure class="case-cover" data-reveal>
-        <div class="bw" data-vt="p-enedis">
-          <div class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">theofaget.github.io/experiences#enedis</span></div>
-          <div class="bw-split">
-            <img src="../images/enedis/transformateur.jpg" alt="Transformateur de puissance dans un poste source" width="809" height="606" loading="lazy">
-            <div class="bw-panel">
-              <div class="tally" data-tally="73" aria-hidden="true"></div>
-              <p>73 postes sources, un carré par poste</p>
-            </div>
-          </div>
-        </div>
-      </figure>
-        </div>
-        <h3 class="xp-h3">Ce que j'ai fait</h3>
-        <ol class="xp-cards">
-          <li data-reveal style="--d: 0.00s"><span aria-hidden="true">01</span><h4>Terrain</h4><p>Trois semaines de formation, puis visites et recherches de défauts avec les techniciens.</p></li>
-          <li data-reveal style="--d: 0.07s"><span aria-hidden="true">02</span><h4>Données</h4><p>Une arborescence de référence pour la GMAO, puis les corrections dans Maximo.</p></li>
-          <li data-reveal style="--d: 0.14s"><span aria-hidden="true">03</span><h4>Schémas</h4><p>Les schémas unifilaires refaits sous draw.io, vérifiés par les techniciens.</p></li>
-          <li data-reveal style="--d: 0.21s"><span aria-hidden="true">04</span><h4>Suivi</h4><p>Un outil Excel et une fiche par poste, avec le planning jusqu'en décembre 2025 et une notice.</p></li>
-        </ol>
+    <section class="xp1" id="enedis" aria-labelledby="enedis-title">
+      <div class="xp1-head">
+        <p class="xp1-k"><span class="xp1-n" aria-hidden="true">03</span><span>Stage · 2025</span></p>
+        <h2 class="xp1-name" id="enedis-title">Enedis</h2>
+        <p class="xp1-sub">Postes sources · données de maintenance de 73 postes</p>
+        <dl class="xp1-facts">
+          <div><dt>Période</dt><dd>2 juin au 25 juillet 2025</dd></div>
+          <div><dt>Durée</dt><dd>8 semaines</dd></div>
+          <div><dt>Lieu</dt><dd>AIS de Rodez (12)</dd></div>
+        </dl>
       </div>
-    </article>
-    <div id="xp-fin"></div>
+      <figure class="xp1-media">
+        <div class="xp1-split">
+          <img src="../images/enedis/transformateur.jpg" alt="Transformateur de puissance dans un poste source" width="809" height="606" loading="lazy">
+          <div class="xp1-tally">
+            <p class="xp1-count"><b>73</b><span>postes sources</span></p>
+            <div class="tally" data-n="73" data-cols="15" aria-hidden="true"></div>
+          </div>
+        </div>
+        <figcaption>Un transformateur de puissance dans un poste source. Un carré par poste suivi</figcaption>
+      </figure>
+      <div class="xp1-work">
+        <h3 class="xp1-h">Ce que j'ai fait</h3>
+        <ul class="phases phases--4">
+          <li><strong>Terrain</strong><span>Trois semaines de formation, puis visites et recherches de défauts avec les techniciens.</span></li>
+          <li><strong>Données</strong><span>Une arborescence de référence pour la GMAO, puis les corrections dans Maximo.</span></li>
+          <li><strong>Schémas</strong><span>Les schémas unifilaires refaits sous draw.io, vérifiés par les techniciens.</span></li>
+          <li><strong>Suivi</strong><span>Un outil Excel et une fiche par poste, avec le planning jusqu'en décembre 2025 et une notice.</span></li>
+        </ul>
+      </div>
+      <div class="xp1-foot">
+        <p class="xp1-result"><b>Résultat</b>Des données corrigées, des outils de suivi et un plan d'action remis à l'équipe.</p><ul class="xp1-tags" aria-label="Outils"><li>eGMAOPS</li><li>Maximo</li><li>draw.io</li><li>Excel</li></ul>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <span>Théo Faget, <span data-year>2026</span></span>
-      <nav class="foot-links" aria-label="Contact">
-        <a href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a>
-        <a href="tel:+33768274101">07 68 27 41 01</a>
-        <a href="https://www.linkedin.com/in/theofaget" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
-    </div>
+  <footer class="site-footer">
+    <dl class="cartouche">
+      <div><dt>Auteur</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
+      <div><dt>E-mail</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27<wbr>@edu.eigsi.org</a></dd></div>
+      <div><dt>Téléphone</dt><dd><a class="link" href="tel:+33768274101">07 68 27 41 01</a></dd></div>
+      <div><dt>Ce site</dt><dd><a class="link" href="ce-site.html">Comment il est fait</a></dd></div>
+    </dl>
+    <p class="site-credit">Conçu par moi, écrit avec Claude Code</p>
   </footer>
 
-  <script src="../js/site.js" defer></script>
-  <script src="../js/versions.js" defer></script>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>

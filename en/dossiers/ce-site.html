@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>This portfolio — Théo Faget</title>
-  <meta name="description" content="How this portfolio is made: the site in an exploded view and its brand guidelines, built with Claude Code.">
+  <meta name="description" content="How this portfolio is made: the site in exploded view, its art direction and its code, built with Claude Code.">
   <link rel="canonical" href="https://theofaget.github.io/en/dossiers/ce-site.html">
   <link rel="alternate" hreflang="fr" href="https://theofaget.github.io/dossiers/ce-site.html">
   <link rel="alternate" hreflang="en" href="https://theofaget.github.io/en/dossiers/ce-site.html">
@@ -12,316 +12,226 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="This portfolio — Théo Faget">
-  <meta property="og:description" content="This portfolio in an exploded view, with its brand guidelines.">
+  <meta property="og:description" content="This portfolio in exploded view, with its art direction.">
   <meta property="og:url" content="https://theofaget.github.io/en/dossiers/ce-site.html">
   <meta property="og:image" content="https://theofaget.github.io/og-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-  <meta name="theme-color" content="#F4F4F2">
-  <link rel="preload" href="../../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#E4E5E0">
   <link rel="preload" href="../../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../css/fonts.css">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/dossier.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/main.css">
   <link rel="stylesheet" href="../../css/ce-site.css">
-
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../../css/textes.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
-<body>
+<body class="case">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top" data-top>
-    <a class="top-brand" href="../index.html"><i aria-hidden="true">TF</i><span>Théo Faget</span></a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="../index.html#profil">Profile</a>
-      <details class="menu" data-menu>
-        <summary>Projects</summary>
-        <div class="menu-panel">
-          <a href="experiences.html"><img src="../../images/lmj/chambre.jpg" alt="" width="1600" height="833" loading="lazy"><span><b>Work experience</b><small>CEA/CESTA, G2E, Enedis · 2025-2027</small></span></a>
-          <a href="advicems.html"><img src="../../images/advicems/equipe.jpg" alt="" width="1800" height="1012" loading="lazy"><span><b>AdviCEMS</b><small>Energy and solar PV · 2026-2027</small></span></a>
-          <a href="formula-student.html"><img src="../../images/formula-student/piste.jpg" alt="" width="1500" height="1000" loading="lazy"><span><b>Formula Student</b><small>Carbon footprint · 2025</small></span></a>
-          <a href="startpage.html"><img src="../../images/startpage/accueil.jpg" alt="" width="1600" height="1000" loading="lazy"><span><b>Startpage</b><small>Personal web app · 2026</small></span></a>
-          <a href="ce-site.html" aria-current="page"><img src="../../images/ce-site/vitrine-en.jpg" alt="" width="1100" height="688" loading="lazy"><span><b>This portfolio</b><small>Claude Code · 2026</small></span></a>
-        </div>
-      </details>
+  <div class="frame" aria-hidden="true">
+    <span class="frame-edge frame-edge--t"></span><span class="frame-edge frame-edge--r"></span>
+    <span class="frame-edge frame-edge--b"></span><span class="frame-edge frame-edge--l"></span>
+  </div>
+  <div class="case-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TF</span><span class="brand-name">Théo Faget</span>
+    </a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a class="link" href="../index.html#projets">Projects</a>
+      <a class="link" href="../index.html#profil">Profile</a>
+      <a class="link only-wide" href="../../cv/" hreflang="fr">CV</a>
+      <a class="link only-wide" href="../index.html#contact">Contact</a>
       <div class="lang" role="group" aria-label="Language"><a href="../../dossiers/ce-site.html" hreflang="fr" lang="fr">FR<span class="sr"> · français</span></a><span aria-current="true">EN</span></div>
-      <a class="btn btn--dark" href="../../cv/CV-Theo-Faget.pdf" hreflang="fr" download="CV-Theo-Faget.pdf">CV</a>
     </nav>
   </header>
+
+  <nav class="quickbar" aria-label="Quick links">
+    <a href="../../cv/" hreflang="fr">CV</a>
+    <a href="mailto:theo.faget.27@edu.eigsi.org">Email</a>
+    <a href="tel:+33768274101">Call</a>
+  </nav>
 
   <main id="main">
 
     <!-- ======================================================== COUVERTURE -->
-    <section class="wrap case-hero" aria-labelledby="case-title">
-      <a class="case-back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
-      <p class="kicker">Personal project · 2026</p>
-      <h1 class="case-title" id="case-title">This portfolio</h1>
+    <section class="case-cover" aria-labelledby="case-title">
+      <a class="case-back link" href="../index.html#projets">All projects</a>
+      <h1 class="case-title" id="case-title" style="--case-title-size: 14vw">This portfolio</h1>
       <p class="case-lead">Designed by me, built with Claude Code, Anthropic's AI agent. A static site, no framework, hosted for free.</p>
-      <div class="case-actions">
-        <a class="btn btn--dark" href="#charte">See the brand guidelines <span class="arrow" aria-hidden="true">↓</span></a>
-      </div>
-      <dl class="case-meta">
+      <dl class="cartouche">
+        <div class="cartouche-key"><dt>Personal project</dt><dd>2026</dd></div>
         <div><dt>Role</dt><dd>Design, content and review</dd></div>
-        <div><dt>Tools</dt><dd>Claude Code, VSCode, HTML, CSS, JavaScript</dd></div>
+        <div><dt>Tools</dt><dd>Claude Code, VSCode, HTML, CSS, JavaScript, GSAP, Lenis</dd></div>
         <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
       </dl>
-
     </section>
 
     <!-- ======================================================== LA VUE ÉCLATÉE
-         Le dessin est décoratif : la liste dessous dit la même chose et se pilote au clavier.
+         Le dessin est décoratif : la liste de droite dit la même chose et se pilote au clavier.
          Styles dans css/ce-site.css, script dans js/ce-site.js. -->
     <section class="eclate" data-eclate aria-labelledby="eclate-title">
-      <div class="wrap eclate-head">
+      <header class="eclate-head">
+        <h2 class="section-title" id="eclate-title">The site, in an exploded view</h2>
+        <p class="eclate-note">Four stacked layers, like an assembly drawing. Spread them apart, or pick one.</p>
+      </header>
+      <div class="eclate-body">
+        <div class="eclate-view">
+          <div class="eclate-stage" aria-hidden="true">
+            <div class="eclate-scene">
+              <i class="eclate-axis" style="--sx: -1; --sy: -1"></i>
+              <i class="eclate-axis" style="--sx: 1; --sy: -1"></i>
+              <i class="eclate-axis" style="--sx: 1; --sy: 1"></i>
+              <i class="eclate-axis" style="--sx: -1; --sy: 1"></i>
+              <div class="eclate-plate eclate-plate--html" data-plate="1" style="--i: 0">
+                <b class="eclate-tag">1</b>
+                <span>&lt;header&gt;</span><span>&lt;main&gt;</span><span>&lt;section&gt;</span><span>&lt;footer&gt;</span>
+              </div>
+              <div class="eclate-plate eclate-plate--css" data-plate="2" style="--i: 1">
+                <b class="eclate-tag">2</b>
+                <p class="eclate-type"><b>Aa</b><i>Aa</i></p>
+                <div class="eclate-chips">
+                  <span style="--c: #E4E5E0"></span><span style="--c: #101722"></span><span style="--c: #FFC20E"></span><span style="--c: #575E69"></span><span style="--c: #B7BAB3"></span>
+                </div>
+              </div>
+              <div class="eclate-plate eclate-plate--js" data-plate="3" style="--i: 2">
+                <b class="eclate-tag">3</b>
+                <svg viewBox="0 0 160 100" preserveAspectRatio="none">
+                  <line x1="0" y1="10" x2="80" y2="50"/><line x1="0" y1="30" x2="80" y2="50"/><line x1="0" y1="50" x2="80" y2="50"/><line x1="0" y1="70" x2="80" y2="50"/><line x1="0" y1="90" x2="80" y2="50"/>
+                  <line x1="160" y1="10" x2="80" y2="50"/><line x1="160" y1="30" x2="80" y2="50"/><line x1="160" y1="50" x2="80" y2="50"/><line x1="160" y1="70" x2="80" y2="50"/><line x1="160" y1="90" x2="80" y2="50"/>
+                  <line x1="40" y1="0" x2="80" y2="50"/><line x1="80" y1="0" x2="80" y2="50"/><line x1="120" y1="0" x2="80" y2="50"/>
+                  <line x1="40" y1="100" x2="80" y2="50"/><line x1="80" y1="100" x2="80" y2="50"/><line x1="120" y1="100" x2="80" y2="50"/>
+                  <rect x="78" y="48" width="4" height="4" fill="#FFC20E"/>
+                </svg>
+              </div>
+              <div class="eclate-plate eclate-plate--page" data-plate="4" style="--i: 3">
+                <b class="eclate-tag">4</b>
+                <img src="../../images/ce-site/accueil.jpg" alt="" width="1100" height="688" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
         <div>
-          <h2 class="case-h2" id="eclate-title">The site, in an exploded view</h2>
-          <p class="lead">Four stacked layers, like an assembly drawing. Spread them apart, or pick one.</p>
+          <div class="eclate-range">
+            <label for="eclate-x">Spread</label>
+            <input id="eclate-x" type="range" min="0" max="100" step="1" value="70" data-eclate-range>
+            <span data-eclate-out aria-hidden="true">70%</span>
+          </div>
+          <ul class="eclate-list" aria-label="The site's four layers">
+            <li><button type="button" data-layer="4" aria-pressed="false"><b aria-hidden="true">4</b><strong>The page</strong><span>What you see: the home page and 5 project pages.</span></button></li>
+            <li><button type="button" data-layer="3" aria-pressed="false"><b aria-hidden="true">3</b><strong>Motion</strong><span>JavaScript: the software wheel, the 3D model, this exploded view, the crosshair cursor. Turned off if you prefer less motion.</span></button></li>
+            <li><button type="button" data-layer="2" aria-pressed="false"><b aria-hidden="true">2</b><strong>The look</strong><span>CSS: 5 colors, 2 typefaces, 12 columns, no rounded corners. Change one value in tokens.css and it changes everywhere.</span></button></li>
+            <li><button type="button" data-layer="1" aria-pressed="false"><b aria-hidden="true">1</b><strong>The structure</strong><span>Semantic HTML, no framework, no build step: the content stays readable if nothing else loads.</span></button></li>
+          </ul>
         </div>
-        <div class="eclate-range">
-          <label for="eclate-x">Spread</label>
-          <input id="eclate-x" type="range" min="0" max="100" step="1" value="70" data-eclate-range>
-          <span data-eclate-out aria-hidden="true">70%</span>
-        </div>
-      </div>
-
-      <div class="eclate-stage" aria-hidden="true">
-        <div class="eclate-scene">
-          <i class="eclate-axis" style="--sx: -1; --sy: -1"></i>
-          <i class="eclate-axis" style="--sx: 1; --sy: -1"></i>
-          <i class="eclate-axis" style="--sx: 1; --sy: 1"></i>
-          <i class="eclate-axis" style="--sx: -1; --sy: 1"></i>
-          <div class="eclate-plate eclate-plate--html" data-plate="1" style="--i: 0">
-            <div class="eclate-bar"><i></i><i></i><i></i><span>index.html</span></div>
-            <div class="eclate-body"><span>&lt;header&gt;</span><span>&lt;main&gt;</span><span>&lt;section&gt;</span><span>&lt;footer&gt;</span></div>
-            <b class="eclate-tag">1</b>
-          </div>
-          <div class="eclate-plate eclate-plate--css" data-plate="2" style="--i: 1">
-            <div class="eclate-bar"><i></i><i></i><i></i><span>base.css</span></div>
-            <div class="eclate-body">
-              <p class="eclate-type"><span class="t-serif">Aa</span><span class="t-sans">Aa</span></p>
-              <div class="eclate-chips"><span style="--c: #F4F4F2"></span><span style="--c: #FFFFFF"></span><span style="--c: #6E6C68"></span><span style="--c: #2D2A28"></span><span style="--c: #1C1B1A"></span></div>
-            </div>
-            <b class="eclate-tag">2</b>
-          </div>
-          <div class="eclate-plate eclate-plate--js" data-plate="3" style="--i: 2">
-            <div class="eclate-bar"><i></i><i></i><i></i><span>maquette.js</span></div>
-            <div class="eclate-body">
-              <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet"><path class="g" d="M80.0,14.0L4.0,58.0"/><path class="g" d="M89.5,19.5L13.5,63.5"/><path class="g" d="M99.0,25.0L23.0,69.0"/><path class="g" d="M108.5,30.5L32.5,74.5"/><path class="g" d="M118.0,36.0L42.0,80.0"/><path class="g" d="M127.5,41.5L51.5,85.5"/><path class="g" d="M137.0,47.0L61.0,91.0"/><path class="g" d="M146.5,52.5L70.5,96.5"/><path class="g" d="M156.0,58.0L80.0,102.0"/><path class="g" d="M80.0,14.0L156.0,58.0"/><path class="g" d="M70.5,19.5L146.5,63.5"/><path class="g" d="M61.0,25.0L137.0,69.0"/><path class="g" d="M51.5,30.5L127.5,74.5"/><path class="g" d="M42.0,36.0L118.0,80.0"/><path class="g" d="M32.5,41.5L108.5,85.5"/><path class="g" d="M23.0,47.0L99.0,91.0"/><path class="g" d="M13.5,52.5L89.5,96.5"/><path class="g" d="M4.0,58.0L80.0,102.0"/><path class="w" d="M59.1,31.6L80.0,43.7L80.0,53.6L59.1,41.5Z M80.0,43.7L93.3,36.0L93.3,45.9L80.0,53.6Z"/><path class="f" d="M72.4,23.9L93.3,36.0L80.0,43.7L59.1,31.6Z"/><path class="w" d="M74.3,45.9L87.6,53.6L87.6,66.8L74.3,59.1Z M87.6,53.6L116.1,37.1L116.1,50.3L87.6,66.8Z"/><path class="f" d="M102.8,29.4L116.1,37.1L87.6,53.6L74.3,45.9Z"/><path class="w" d="M61.0,52.5L80.0,63.5L80.0,84.4L61.0,73.4Z M80.0,63.5L93.3,55.8L93.3,76.7L80.0,84.4Z"/><path class="f" d="M74.3,44.8L93.3,55.8L80.0,63.5L61.0,52.5Z"/></svg>
-            </div>
-            <b class="eclate-tag">3</b>
-          </div>
-          <div class="eclate-plate eclate-plate--page" data-plate="4" style="--i: 3">
-            <div class="eclate-bar"><i></i><i></i><i></i><span>theofaget.github.io</span></div>
-            <div class="eclate-body"><img src="../../images/ce-site/vitrine-en.jpg" alt="" width="1100" height="688" loading="lazy"></div>
-            <b class="eclate-tag">4</b>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap">
-        <ul class="eclate-list" aria-label="The site's four layers">
-          <li><button type="button" data-layer="4" aria-pressed="false"><b aria-hidden="true">4</b><strong>The page</strong><span>What you see: the home page and 5 pages.</span></button></li>
-          <li><button type="button" data-layer="3" aria-pressed="false"><b aria-hidden="true">3</b><strong>Motion</strong><span>JavaScript: the 3D model, this exploded view, the internship timeline. Turned off if you prefer reduced motion.</span></button></li>
-          <li><button type="button" data-layer="2" aria-pressed="false"><b aria-hidden="true">2</b><strong>The look</strong><span>CSS: whites, blacks and two typefaces. Change a value in base.css and it changes everywhere.</span></button></li>
-          <li><button type="button" data-layer="1" aria-pressed="false"><b aria-hidden="true">1</b><strong>The structure</strong><span>Semantic HTML, no framework, no build step: the content stays readable if nothing else loads.</span></button></li>
-        </ul>
       </div>
     </section>
 
-    <!-- ======================================================== LA CHARTE GRAPHIQUE
-         Les valeurs viennent de css/base.css ; les contrastes sont calculés (WCAG 2). -->
-    <section class="charte" id="charte" aria-labelledby="charte-title">
-      <div class="wrap">
-        <div class="charte-head">
-          <div>
-            <p class="kicker">Brand guidelines</p>
-            <h2 class="case-h2" id="charte-title">One identity, few rules</h2>
+    <!-- ======================================================== CE QUE J'AI FAIT -->
+    <section class="actions" aria-labelledby="fait-title">
+      <h2 class="section-title" id="fait-title">What I did</h2>
+      <div class="action-list">
+        <article class="action">
+          <figure class="action-fig action-fig--spec" aria-label="The five colors of the site">
+            <div class="action-media">
+              <ul class="swatches">
+                <li style="--c: #E4E5E0">Tracing paper<span>#E4E5E0</span></li>
+                <li style="--c: #101722; --t: #E4E5E0">Ink<span>#101722</span></li>
+                <li style="--c: #FFC20E">Signal<span>#FFC20E</span></li>
+                <li style="--c: #575E69; --t: #fff">Graphite<span>#575E69</span></li>
+                <li style="--c: #B7BAB3">Line<span>#B7BAB3</span></li>
+              </ul>
+            </div>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">01</p>
+            <h3>A single accent</h3>
+            <p>Industrial safety yellow rather than the expected blueprint blue: the yellow of substations, halls and safety signs.</p>
           </div>
-          <p class="lead">One black, a few whites, two typefaces. The whole site follows from these rules, written once in base.css.</p>
-        </div>
+        </article>
 
-        <!-- 01 · Logo -->
-        <div class="ch-block">
-          <header class="ch-label"><span>01</span><h3>Logo</h3><p>The TF monogram, in Newsreader, and the name in spaced capitals, in Archivo.</p></header>
-          <div class="ch-logo-grid">
-            <figure class="ch-card ch-card--hero">
-              <div class="ch-lockup" aria-hidden="true"><span class="ch-mono" style="--s: 4.6rem">TF</span><span class="ch-word">Théo Faget</span></div>
-              <figcaption>Primary version</figcaption>
-            </figure>
-            <figure class="ch-card ch-card--night">
-              <div class="ch-lockup ch-lockup--rev" aria-hidden="true"><span class="ch-mono" style="--s: 4.6rem">TF</span><span class="ch-word">Théo Faget</span></div>
-              <figcaption>Reversed version, on Night</figcaption>
-            </figure>
-            <figure class="ch-card">
-              <div class="ch-zone" aria-hidden="true"><span class="ch-mono" style="--s: 4rem">TF</span><i>½</i><i>½</i></div>
-              <figcaption>Clear space: half a diameter all around</figcaption>
-            </figure>
-            <figure class="ch-card">
-              <div class="ch-sizes" aria-hidden="true">
-                <span><span class="ch-mono" style="--s: 64px">TF</span><small>64 px</small></span>
-                <span><span class="ch-mono" style="--s: 26px">TF</span><small>Header, 26 px</small></span>
-                <span><span class="ch-mono ch-mono--fav" style="--s: 16px">TF</span><small>Favicon, 16 px</small></span>
-              </div>
-              <figcaption>Sizes in use</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- 02 · Couleurs -->
-        <div class="ch-block">
-          <header class="ch-label"><span>02</span><h3>Colors</h3><p>Seven values, no bright colors. White dominates, ink structures, gray supports.</p></header>
-          <div>
-            <ol class="ch-swatches">
-            <li class="ch-swatch">
-              <div class="ch-chip ch-chip--dark" style="--c: #F4F4F2"><span>--bg</span></div>
-              <h4>Background</h4>
-              <p>The background of every page</p>
-              <dl><div><dt>HEX</dt><dd>#F4F4F2</dd></div><div><dt>RGB</dt><dd>244 244 242</dd></div></dl>
-              
-            </li>
-            <li class="ch-swatch">
-              <div class="ch-chip ch-chip--dark" style="--c: #FFFFFF"><span>--paper</span></div>
-              <h4>Paper</h4>
-              <p>Windows, cards and menus</p>
-              <dl><div><dt>HEX</dt><dd>#FFFFFF</dd></div><div><dt>RGB</dt><dd>255 255 255</dd></div></dl>
-              
-            </li>
-            <li class="ch-swatch">
-              <div class="ch-chip ch-chip--light" style="--c: #1C1B1A"><span>--ink</span></div>
-              <h4>Ink</h4>
-              <p>Headings and text</p>
-              <dl><div><dt>HEX</dt><dd>#1C1B1A</dd></div><div><dt>RGB</dt><dd>28 27 26</dd></div></dl>
-              <p class="ch-contrast"><b>15.6:1</b> on Background · AAA</p>
-            </li>
-            <li class="ch-swatch">
-              <div class="ch-chip ch-chip--light" style="--c: #6E6C68"><span>--ink-2</span></div>
-              <h4>Secondary ink</h4>
-              <p>Captions, supporting text</p>
-              <dl><div><dt>HEX</dt><dd>#6E6C68</dd></div><div><dt>RGB</dt><dd>110 108 104</dd></div></dl>
-              <p class="ch-contrast"><b>4.8:1</b> on Background · AA</p>
-            </li>
-            <li class="ch-swatch">
-              <div class="ch-chip ch-chip--dark" style="--c: #E3E2DE"><span>--line</span></div>
-              <h4>Rule</h4>
-              <p>Dividers and outlines</p>
-              <dl><div><dt>HEX</dt><dd>#E3E2DE</dd></div><div><dt>RGB</dt><dd>227 226 222</dd></div></dl>
-              
-            </li>
-            <li class="ch-swatch">
-              <div class="ch-chip ch-chip--light" style="--c: #2D2A28"><span>--dark</span></div>
-              <h4>Dark</h4>
-              <p>Buttons and panels</p>
-              <dl><div><dt>HEX</dt><dd>#2D2A28</dd></div><div><dt>RGB</dt><dd>45 42 40</dd></div></dl>
-              <p class="ch-contrast"><b>14.3:1</b> white text · AAA</p>
-            </li>
-            <li class="ch-swatch">
-              <div class="ch-chip ch-chip--light" style="--c: #121212"><span>--night</span></div>
-              <h4>Night</h4>
-              <p>Black backgrounds, reversed logo</p>
-              <dl><div><dt>HEX</dt><dd>#121212</dd></div><div><dt>RGB</dt><dd>18 18 18</dd></div></dl>
-              <p class="ch-contrast"><b>15.7:1</b> light text · AAA</p>
-            </li>
-            </ol>
-            <div class="ch-balance" aria-hidden="true"><span style="--f: 46; --c: #F4F4F2"></span><span style="--f: 24; --c: #FFFFFF"></span><span style="--f: 6; --c: #E3E2DE"></span><span style="--f: 8; --c: #6E6C68"></span><span style="--f: 9; --c: #1C1B1A"></span><span style="--f: 4; --c: #2D2A28"></span><span style="--f: 3; --c: #121212"></span></div>
-          </div>
-        </div>
-
-        <!-- 03 · Typographie -->
-        <div class="ch-block">
-          <header class="ch-label"><span>03</span><h3>Typography</h3><p>Two open-source typefaces, served by the site itself: Newsreader for the voice, Archivo for information.</p></header>
-          <div>
-            <div class="ch-fonts">
-              <div class="ch-card ch-font ch-font--serif">
-                <p class="ch-font-aa" aria-hidden="true">Aa</p>
-                <h4>Newsreader</h4>
-                <p class="ch-font-use">Headings, figures, quotes · 300, 400, <em>italic</em></p>
-                <p class="ch-font-glyphs" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 éèàçœ « » € % → ·</p>
-              </div>
-              <div class="ch-card ch-font ch-font--sans">
-                <p class="ch-font-aa" aria-hidden="true">Aa</p>
-                <h4>Archivo</h4>
-                <p class="ch-font-use">Text, interface, labels · 400, 500, 600</p>
-                <p class="ch-font-glyphs" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 éèàçœ « » € % → ·</p>
+        <article class="action">
+          <figure class="action-fig action-fig--spec" aria-label="Type specimens: Archivo condensed, Archivo expanded and Newsreader">
+            <div class="action-media">
+              <div class="specimen" aria-hidden="true">
+                <p class="specimen-a"><small>Archivo, width 62%</small>73 substations</p>
+                <p class="specimen-b"><small>Archivo, width 118%</small>Scale, revision</p>
+                <p class="specimen-c"><small>Newsreader</small>from model to field</p>
               </div>
             </div>
-            <ol class="ch-scale">
-            <li><span class="ch-scale-l">Page title</span><p class="ch-s1">This portfolio</p><span class="ch-scale-s">Newsreader 400 · 51 to 120 px · line height 0.95 · tracking −3.5%</span></li>
-            <li><span class="ch-scale-l">Section title</span><p class="ch-s2">The site, in an exploded view</p><span class="ch-scale-s">Newsreader 400 · 32 to 51 px · line height 1.05 · tracking −2%</span></li>
-            <li><span class="ch-scale-l">Subtitle</span><p class="ch-s3">Modeling the building</p><span class="ch-scale-s">Newsreader 400 · 27 to 37 px · line height 1.1 · tracking −1.5%</span></li>
-            <li><span class="ch-scale-l">Lead</span><p class="ch-s4">Measuring our race car's carbon footprint for the first time.</p><span class="ch-scale-s">Archivo 400 · 18 to 22 px · line height 1.55</span></li>
-            <li><span class="ch-scale-l">Body</span><p class="ch-s5">Simulate the building, check the model against the school's bills, then compare three scenarios.</p><span class="ch-scale-s">Archivo 400 · 16 px · line height 1.6</span></li>
-            <li><span class="ch-scale-l">Eyebrow</span><p class="ch-s6">Project · 2026-2027</p><span class="ch-scale-s">Archivo 600 · 12 px · capitals · tracking +18%</span></li>
-            </ol>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">02</p>
+            <h3>One variable font</h3>
+            <p>Archivo goes from ultra-condensed for figures to expanded for metadata. No need for a third typeface.</p>
           </div>
-        </div>
+        </article>
 
-        <!-- 04 · Composants -->
-        <div class="ch-block">
-          <header class="ch-label"><span>04</span><h3>Components</h3><p>Few parts, always the same: the browser window, the button, the tag.</p></header>
-          <div class="ch-comp">
-            <figure class="ch-card ch-anatomy">
-              <div class="ch-anatomy-in" aria-hidden="true">
-                <div class="bw">
-                  <div class="bw-bar"><i></i><i></i><i></i><span class="bw-url">theofaget.github.io/en/advicems</span></div>
-                  <div class="bw-media"><img src="../../images/advicems/equipe.jpg" alt="" width="1800" height="1012" loading="lazy"></div>
-                </div>
-                <b class="ch-pin" style="--x: 5%; --y: 6%">1</b><b class="ch-pin" style="--x: 50%; --y: 6%">2</b><b class="ch-pin" style="--x: 50%; --y: 58%">3</b>
+        <article class="action">
+          <figure class="action-fig action-fig--spec" aria-label="73 squares, one per primary substation">
+            <div class="action-media"><div class="tally" data-n="73" data-cols="12" style="max-width: none; margin: 0" aria-hidden="true"></div></div>
+            <figcaption>73 primary substations become 73 squares</figcaption>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">03</p>
+            <h3>Figures you can see</h3>
+            <p>The drawing frame, the title block and the dimension lines come from technical drawing: here, quantities are drawn.</p>
+          </div>
+        </article>
+
+        <article class="action">
+          <figure class="action-fig action-fig--spec action-fig--wheel">
+            <div class="action-media">
+              <div class="wheel wheel--mini" data-wheel role="group" aria-label="Software I can use">
+                <span class="wheel-ring" aria-hidden="true"></span>
+                <span class="wheel-mark" aria-hidden="true"></span>
+                <div class="wheel-center" aria-hidden="true"><strong data-wheel-name>Python</strong><span data-wheel-use></span></div>
+                <ul class="wheel-items">
+                  <li><button class="wheel-item" type="button" data-name="Python" data-use="Automating invoice tracking, at G2E"><span class="wheel-logo"><img src="../../images/logos/python.svg" alt="" width="40" height="40" loading="lazy"></span><span>Python</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="Pléiades" data-use="Model of the EIGSI building, for AdviCEMS"><span class="wheel-logo">Pl</span><span>Pléiades</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="EnergyPlus" data-use="Building energy simulation"><span class="wheel-logo"><img src="../../images/logos/energyplus.png" alt="" width="40" height="40" loading="lazy"></span><span>EnergyPlus</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="OpenStudio" data-use="Building energy model"><span class="wheel-logo">OS</span><span>OpenStudio</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="AutoCAD" data-use="Sections and elevations, at G2E"><span class="wheel-logo"><img src="../../images/logos/autodesk.svg" alt="" width="40" height="40" loading="lazy"></span><span>AutoCAD</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="Perrenoud" data-use="DPE v5 energy ratings, at G2E"><span class="wheel-logo"><img src="../../images/logos/perrenoud.png" alt="" width="40" height="40" loading="lazy"></span><span>Perrenoud</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="Maximo" data-use="Substation CMMS, at Enedis"><span class="wheel-logo"><img src="../../images/logos/ibm.svg" alt="" width="40" height="40" loading="lazy"></span><span>Maximo</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="Power Automate" data-use="Collecting invoices, at G2E"><span class="wheel-logo"><img src="../../images/logos/powerautomate.svg" alt="" width="40" height="40" loading="lazy"></span><span>Power Automate</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="Advanced Excel" data-use="Update tool, at Enedis"><span class="wheel-logo"><img src="../../images/logos/excel.svg" alt="" width="40" height="40" loading="lazy"></span><span>Advanced Excel</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="Matlab" data-use="Analysis and computation"><span class="wheel-logo"><img src="../../images/logos/matlab.svg" alt="" width="40" height="40" loading="lazy"></span><span>Matlab</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="SQL" data-use="Data analysis"><span class="wheel-logo"><img src="../../images/logos/sql.svg" alt="" width="40" height="40" loading="lazy"></span><span>SQL</span></button></li>
+                  <li><button class="wheel-item" type="button" data-name="Claude Code" data-use="Startpage and this portfolio"><span class="wheel-logo">CC</span><span>Claude Code</span></button></li>
+                </ul>
               </div>
-              <figcaption><b>Browser window</b> · 1 bar and dots · 2 address · 3 content. 12 px radius, three-layer drop shadow.</figcaption>
-            </figure>
-            <figure class="ch-card ch-ui">
-              <div class="ch-ui-row" aria-hidden="true"><span class="btn btn--dark">Download CV <span class="arrow">↓</span></span><span class="btn">See the project</span></div>
-              <ul class="tags" aria-hidden="true"><li>Pléiades</li><li>AutoCAD</li><li>Excel</li></ul>
-              <figcaption><b>Buttons and tags</b> · a pill, 999 px radius. Dark for the main action, light for the rest.</figcaption>
-            </figure>
-            <figure class="ch-card ch-tokens">
-              <div class="ch-radii" aria-hidden="true"><span style="--r: 12px">12</span><span style="--r: 16px">16</span><span style="--r: 22px">22</span><span style="--r: 999px">999</span></div>
-              <div class="ch-shadows" aria-hidden="true"><span class="ch-sh-soft">Soft</span><span class="ch-sh">Drop</span></div>
-              <figcaption><b>Measurements</b> · radii in px, two shadows. Content up to 1,240 px wide, margins from 20 to 64 px.</figcaption>
-            </figure>
+            </div>
+            <figcaption>The home page wheel, small: hover over it</figcaption>
+          </figure>
+          <div class="action-text">
+            <p class="action-n" aria-hidden="true">04</p>
+            <h3>A wheel, a crosshair</h3>
+            <p>A software wheel that follows the mouse, a crosshair pointer like in AutoCAD. All of it switches off if the visitor prefers less motion.</p>
           </div>
-        </div>
-
-        <!-- 05 · Mouvement -->
-        <div class="ch-block">
-          <header class="ch-label"><span>05</span><h3>Motion</h3><p>One curve for the whole site: a sharp start, a very soft landing.</p></header>
-          <div class="ch-motion">
-            <figure class="ch-card ch-ease">
-              <svg viewBox="-12 -12 224 224" aria-hidden="true">
-                <path class="ch-ease-grid" d="M0 0H200V200H0Z M0 100H200 M100 0V200"/>
-                <path class="ch-ease-handle" d="M0 200L40 60 M200 0L0 0"/>
-                <path class="ch-ease-curve" d="M0 200C40 60 0 0 200 0"/>
-                <circle cx="40" cy="60" r="4"/><circle cx="0" cy="0" r="4"/>
-              </svg>
-              <div class="ch-ease-track" aria-hidden="true"><i></i></div>
-              <figcaption><code>cubic-bezier(.2, .7, 0, 1)</code></figcaption>
-            </figure>
-            <dl class="ch-card ch-durations">
-              <div><dt>Reveal on scroll</dt><dd>1 s</dd></div>
-              <div><dt>Page to page</dt><dd>0.7 s</dd></div>
-              <div><dt>Hover</dt><dd>0.3 to 0.5 s</dd></div>
-              <div><dt>Reduced motion requested</dt><dd>everything stops</dd></div>
-            </dl>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <span>Théo Faget, <span data-year>2026</span></span>
-      <nav class="foot-links" aria-label="Contact">
-        <a href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27@edu.eigsi.org</a>
-        <a href="tel:+33768274101">+33 7 68 27 41 01</a>
-        <a href="https://www.linkedin.com/in/theofaget" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
-    </div>
+  <footer class="site-footer">
+    <dl class="cartouche">
+      <div><dt>Author</dt><dd>Théo Faget, <span data-year>2026</span></dd></div>
+      <div><dt>Email</dt><dd><a class="link" href="mailto:theo.faget.27@edu.eigsi.org">theo.faget.27<wbr>@edu.eigsi.org</a></dd></div>
+      <div><dt>Phone</dt><dd><a class="link" href="tel:+33768274101">+33 7 68 27 41 01</a></dd></div>
+      <div><dt>This site</dt><dd>You are here</dd></div>
+    </dl>
+    <p class="site-credit">Designed by me, written with Claude Code</p>
   </footer>
 
-  <script src="../../js/site.js" defer></script>
-  <script src="../../js/versions.js" defer></script>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="../../js/main.js" defer></script>
   <script src="../../js/ce-site.js" defer></script>
 </body>
 </html>
