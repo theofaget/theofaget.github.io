@@ -13,7 +13,8 @@ dossiers/                 Une page par sujet
   cea-lmj.html            Stage de fin d'études au CEA/CESTA : le tir du Laser Mégajoule dessiné au défilement,
                           puis le stage (#stage)
   experiences.html        Les stages G2E Ingénierie (#g2e) et Enedis (#enedis) : frise 2025-2027 (le CEA y renvoie
-                          à sa page), puis une fiche par stage, un écran chacune
+                          à sa page), puis une fiche par stage, un écran chacune, et en bas le bandeau
+                          « Laser Mégajoule » vers la page CEA
   advicems.html           AdviCEMS : l'EIGSI en maquette 3D, ce que nous avons fait, le dépliant, l'outil (#outil)
   formula-student.html    Formula Student, puis mon rapport à télécharger (#rapport)
   startpage.html          Startpage, mon appli de gestion : ce qu'elle fait, puis comment elle est faite

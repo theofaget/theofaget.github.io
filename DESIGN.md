@@ -131,7 +131,8 @@ index.html
  03 Profil     qui je suis, Gantt du parcours, après le stage
  04 Contact    e-mail, téléphone, CV, LinkedIn
 dossiers/cea-lmj.html      le stage CEA : couverture, le tir du laser au défilement, puis le stage
-dossiers/experiences.html  couverture avec frise 2025–2027, puis une fiche par stage (G2E, Enedis)
+dossiers/experiences.html  couverture avec frise 2025–2027, puis une fiche par stage (G2E, Enedis),
+                           puis le bandeau de fin (.case-next, fond encre) « Laser Mégajoule » vers la page CEA
 dossiers/advicems.html     maquette 3D de l'école, dépliant, capture de l'outil
 dossiers/formula-student.html  photos, puis mon rapport à télécharger
 dossiers/startpage.html    l'appli, puis comment elle est faite (schéma, chiffres, technologies)
