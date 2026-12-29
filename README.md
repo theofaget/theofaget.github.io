@@ -102,7 +102,8 @@ Chaque page existe en français (à la racine) et en anglais (dans `en/`).
 - **La frise des stages** : couverture de `dossiers/experiences.html`. Chaque barre porte `--from` et `--to` en années
   depuis 2025 (0,42 = début juin 2025) ; `data-from="2025"` et `data-years="3"` règlent le repère « Aujourd'hui ».
 - **Une page projet** : même plan partout. Couverture et cartouche, l'essentiel, « Ce que nous avons fait » (2 à 4 actions),
-  puis les photos. Pas de lien « projet suivant ».
+  puis les photos, et en bas le bandeau « Projet suivant » (`.case-next`). La suite fait le tour des six pages :
+  Expériences, CEA, AdviCEMS, Formula Student, Startpage, Ce portfolio, puis retour aux Expériences.
 - **Les compétences** : section `id="competences"` de `index.html`, mêmes intitulés que le CV (« Expertises », « Management »),
   chacun avec un lien vers le projet concerné. Si le CV change, les changer aussi ici, en français et en anglais.
 - **La roue des logiciels** : même section, un `<li>` par logiciel : les 16 outils du CV, dans le même ordre. `data-name` et `data-use`

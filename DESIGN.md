@@ -137,6 +137,7 @@ dossiers/advicems.html     maquette 3D de l'école, dépliant, capture de l'outi
 dossiers/formula-student.html  photos, puis mon rapport à télécharger
 dossiers/startpage.html    l'appli, puis comment elle est faite (schéma, chiffres, technologies)
 dossiers/ce-site.html      vue éclatée, couleurs, caractères, la roue en petit
+                           (ces cinq pages finissent aussi par le bandeau .case-next, vers la page suivante)
 cv/                        le CV en page web, et son PDF
 en/                        la version anglaise, page pour page, CV compris (en/cv/)
 ```

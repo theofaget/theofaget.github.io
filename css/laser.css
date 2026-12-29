@@ -76,6 +76,8 @@
 .case--laser .beams { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .75; }
 .case--laser .case-cover > *:not(.beams):not(.cover-photo) { position: relative; z-index: 1; }
 .case--laser .case-cover .cartouche { background: var(--encre); }
+/* Le bandeau « Projet suivant » : clair, pour se détacher de la page sombre */
+.case--laser .case-next { background: var(--calque); color: var(--encre); }
 .laser-cue { grid-column: 8 / -1; grid-row: 2; align-self: end; justify-self: end; font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; }
 
 /* ---------------------------------------------------------- Téléphone */
