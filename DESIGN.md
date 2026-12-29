@@ -104,7 +104,7 @@ le Gantt devient une pile de pistes, et une barre fixe garde le CV, l'e-mail et 
 index.html
  Accueil       phrase, 3 compétences, 2 boutons, portrait, FAGET, cartouche
  01 Projets    panneau CEA avec faisceaux, puis 4 cartes identiques (type, nom, mon rôle, résultat)
- 02 Compétences 5 domaines, chacun relié aux projets qui le prouvent
+ 02 Compétences celles du CV (expertises, management), chacune reliée à ses projets
  03 Profil     qui je suis, Gantt du parcours, ce qui m'alimente, après le stage
  04 Contact    e-mail, téléphone, CV, LinkedIn
 dossiers/*.html  couverture, contexte / mon rôle / résultat, ce que j'ai fait, photos, aller plus loin
@@ -127,7 +127,7 @@ index.html
  Accueil       phrase, 2 boutons, portrait, THÉO / FAGET sur deux lignes, cartouche
  01 Projets    panneau CEA avec faisceaux, puis 6 cartes identiques sur 3 colonnes :
                AdviCEMS, G2E, Enedis, Formula Student, Startpage, Ce portfolio
- 02 Compétences 5 domaines reliés aux projets, roue des logiciels
+ 02 Compétences les 8 du CV reliées aux projets, roue des 16 outils du CV
  03 Profil     qui je suis, Gantt du parcours, après le stage
  04 Contact    e-mail, téléphone, CV, LinkedIn
 dossiers/cea-lmj.html      le stage CEA : couverture, le tir du laser au défilement, puis le stage

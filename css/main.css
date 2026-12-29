@@ -1076,7 +1076,7 @@ html.lenis { scroll-behavior: auto; height: auto; }
 .skills-wrap .skills-proof { grid-column: 2; grid-row: 1; justify-content: flex-end; }
 .skills-wrap .skills h3 { font-size: clamp(1.6rem, 2.3vw, 2.4rem); }
 
-.wheel { position: relative; width: min(100%, 31rem); margin-inline: auto; --tile: clamp(2.6rem, 4.3vw, 3.9rem); --a: 0deg; }
+.wheel { position: relative; width: min(100%, 31rem); margin-inline: auto; --a: 0deg; }
 .wheel-ring, .wheel-mark, .wheel-center { display: none; }
 .wheel-items { display: flex; flex-wrap: wrap; gap: .6rem; }
 .wheel-item {
@@ -1086,8 +1086,8 @@ html.lenis { scroll-behavior: auto; height: auto; }
 .wheel-logo { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; font-stretch: var(--wdth-condensed); font-size: 1.3rem; font-weight: 700; }
 .wheel-logo img { width: 100%; height: 100%; object-fit: contain; }
 
-/* La roue, quand le script tourne */
-.wheel--on { aspect-ratio: 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* La roue, quand le script tourne. --tile : côté d'une case, en part de la roue ; 10,6 % = 16 outils sans chevauchement */
+.wheel--on { --tile: 10.6%; aspect-ratio: 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .wheel--on .wheel-items { display: block; position: absolute; inset: 0; }
 .wheel--on .wheel-item {
   position: absolute; left: 50%; top: 50%; width: var(--tile); height: var(--tile); min-width: 0; padding: 0; place-items: center; will-change: transform;
@@ -1165,7 +1165,6 @@ html.lenis { scroll-behavior: auto; height: auto; }
   .lmj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .wheel { --tile: 2.7rem; }
   .pj-strip { grid-template-columns: minmax(0, 1fr); row-gap: .3rem; }
   .laser-on .laser-steps { width: auto; }
   .laser-on .laser-step-fig img { aspect-ratio: 4 / 1; }

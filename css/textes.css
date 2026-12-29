@@ -111,6 +111,10 @@
 
 /* Compétences de l'accueil : le titre et les projets, sans description */
 .skills--court li h3 + .skills-proof { margin-top: .6rem; }
+.skills-wrap .skills--court li { padding-block: .6rem; }
+.skills-wrap .skills--court h3 { font-size: clamp(1.45rem, 2vw, 2.1rem); }
+.skills-label { margin-bottom: .55rem; font-stretch: var(--wdth-expanded); font-size: var(--fs-meta); font-weight: 600; color: var(--fg-2); }
+.skills + .skills-label { margin-top: 1.6rem; }
 
 /* ------------------------------------------------------------ Écrans */
 @media (max-width: 1099px) {
@@ -218,12 +222,12 @@
 
 /* ============================================================ Ce portfolio : la roue, en petit */
 .action-fig--wheel .action-media { display: grid; place-items: center; padding: clamp(.75rem, 1.5vw, 1.25rem); overflow: visible; }
-.wheel--mini { width: min(100%, 19rem); --tile: clamp(2.1rem, 2.7vw, 2.6rem); }
+.wheel--mini { width: min(100%, 21rem); }
 .wheel--mini .wheel-center strong { font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
 .wheel--mini .wheel-center span { font-size: .8rem; line-height: 1.2; }
 .wheel--mini .wheel-logo { font-size: .9rem; }
 @media (max-width: 700px) {
-  .wheel--mini { width: min(100%, 17rem); --tile: 2.3rem; }
+  .wheel--mini { width: min(100%, 19rem); }
 }
 
 

@@ -103,9 +103,12 @@ Chaque page existe en français (à la racine) et en anglais (dans `en/`).
   depuis 2025 (0,42 = début juin 2025) ; `data-from="2025"` et `data-years="3"` règlent le repère « Aujourd'hui ».
 - **Une page projet** : même plan partout. Couverture et cartouche, l'essentiel, « Ce que nous avons fait » (2 à 4 actions),
   puis les photos. Pas de lien « projet suivant ».
-- **La roue des logiciels** : section `id="competences"` de `index.html`, un `<li>` par logiciel. `data-name` et `data-use`
+- **Les compétences** : section `id="competences"` de `index.html`, mêmes intitulés que le CV (« Expertises », « Management »),
+  chacun avec un lien vers le projet concerné. Si le CV change, les changer aussi ici, en français et en anglais.
+- **La roue des logiciels** : même section, un `<li>` par logiciel : les 16 outils du CV, dans le même ordre. `data-name` et `data-use`
   remplissent le centre de la roue. Logos dans `images/logos/`. La petite roue de `dossiers/ce-site.html` est une copie :
-  la mettre à jour aussi.
+  la mettre à jour aussi. La taille des cases (`--tile`, 10,6 % de la roue, dans `css/main.css`) est réglée pour 16 outils :
+  la réduire si on en ajoute.
 - **La maquette 3D** (AdviCEMS) : `<div class="maquette" data-maquette="…/eigsi">`. Les lettres A, B, C sont
   des `<span data-bat>` : leur position 3D est dans `eigsi.json`, `js/maquette.js` les suit à l'écran.
   Sans WebGL, l'image fixe reste.
